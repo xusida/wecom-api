@@ -1,0 +1,25 @@
+[
+  {
+    "path": "/cgi-bin/sync/contact_sync_success",
+    "method": "GET",
+    "summary": "设置通讯录同步完成",
+    "description": "该API用于设置通讯录同步完成，解除通讯录锁定状态，同时使通讯录迁移access_token失效。\n文档ID: 14937\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90584\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90808\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "查询注册状态接口返回的access_token（跟注册完成回调事件的AccessToken参数一致，请注意与provider_access_token的区别）",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  }
+]

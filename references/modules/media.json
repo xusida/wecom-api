@@ -1,0 +1,228 @@
+[
+  {
+    "path": "/cgi-bin/media/upload_attachment",
+    "method": "POST",
+    "summary": "上传附件资源",
+    "description": "素材上传得到media_id，该media_id仅三天内有效\nmedia_id在同一企业内应用之间可以共享\n\n使用multipart/form-data POST上传文件， 文件标识名为\"media\"\n\n> 注：朋友圈附件类型：如果是客户端jsapi或者小程序接口使用，仅支持企业微信客户端版本在4.0.2及以上版本使用。不然可能显示异常。\n\nPOST的请求包中，form-data中媒体文件标识，应包含有 **filename**、filelength、content-type等信息\n\n> filename标识文件展示的名称。比如，使用该media_id发消息时，展示的文件名由该字段控制\n> 朋友圈附件类型，仅支持图片与视频\n\n**权限说明：**\n支持客户联系系统应用调用；\n自建应用需配置在客户联系可调用应用；\n代开发自建应用/第三方应用需具备企业客户权限；\n\n\n\n## **上传的媒体文件限制**\n\n所有文件size必须大于5个字节\n\n- 图片（image）：10MB，支持JPG,PNG格式，朋友圈类型图片不超过1440 x 1080\n- 视频（video） ：10MB，支持MP4格式，朋友圈类型视频时长不超过30秒\n- 文件（file） ：10MB\n\n> 注：目前 商品图册只支持图片类型； 朋友圈只支持图片、视频类型",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      },
+      {
+        "name": "media_type",
+        "in": "query",
+        "required": true,
+        "description": "媒体文件类型，分别有图片（image）、视频（video）、普通文件（file）",
+        "example": "TYPE"
+      },
+      {
+        "name": "attachment_type",
+        "in": "query",
+        "required": true,
+        "description": "附件类型，不同的附件类型用于不同的场景。1：朋友圈；2:商品图册",
+        "example": "1"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/media/get_upload_by_url_result",
+    "method": "POST",
+    "summary": "查询异步任务结果",
+    "description": "权限说明：\n\n客户联系权限\n\n### 任务结果常见错误码列表（`detail.errcode`）\n\n| 错误码 | 错误说明         | 排查方法                                          |\n| ------ | ---------------- | ------------------------------------------------- |\n| 830001 | url非法          | 确认url是否支持`Range`分块下载                    |\n| 830003 | url下载数据失败  | 确认url本身是否能正常访问                         |\n| 45001  | 文件大小超过限制 | 确认文件在5字节~200M范围内                        |\n| 301019 | 文件MD5不匹配    | 确认url对应的文件内容md5，跟所填的md5参数是否一致 |",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "jobid",
+        "type": "string",
+        "required": true,
+        "description": "任务id。最长为128字节，60分钟内有效"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/media/upload_by_url",
+    "method": "POST",
+    "summary": "生成异步上传任务",
+    "description": "权限说明：\n\n客户联系权限\n\n### **上传的媒体文件限制**\n\n所有文件size必须大于5个字节\n\n- 图片（image）：暂不支持\n- 语音（voice） ：暂不支持\n- 视频（video） ：**200MB**，仅支持MP4格式\n- 普通文件（file）：**200MB**",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "scene",
+        "type": "integer",
+        "required": true,
+        "description": "场景值。1-客户联系入群欢迎语素材（目前仅支持1）。 注意：每个场景值有对应的使用范围，详见上面的「使用场景说明」"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "媒体文件类型。目前仅支持video-视频，file-普通文件 不超过32字节。"
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "required": true,
+        "description": "文件名，标识文件展示的名称。比如，使用该media_id发消息时，展示的文件名由该字段控制。\n不超过128字节。"
+      },
+      {
+        "name": "url",
+        "type": "string",
+        "required": true,
+        "description": "文件cdn url。url要求支持Range分块下载 不超过1024字节。"
+      },
+      {
+        "name": "md5",
+        "type": "string",
+        "required": true,
+        "description": "\t文件md5。对比从url下载下来的文件md5是否一致。 不超过32字节。"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/media/upload",
+    "method": "POST",
+    "summary": "上传临时素材",
+    "description": "素材上传得到media_id，该media_id仅三天内有效\nmedia_id在同一企业内应用之间可以共享\n\nPOST的请求包中，form-data中媒体文件标识，应包含有 **filename**、filelength、content-type等信息\n\n> filename标识文件展示的名称。比如，使用该media_id发消息时，展示的文件名由该字段控制\n\n**请求示例：**\n\n```json\nPOST https://qyapi.weixin.qq.com/cgi-bin/media/upload?access_token=accesstoken001&type=file HTTP/1.1Content-Type: multipart/form-data; boundary=-------------------------acebdf13572468Content-Length: 220---------------------------acebdf13572468Content-Disposition: form-data; name=\"media\";filename=\"wework.txt\"; filelength=6Content-Type: application/octet-streammytext---------------------------acebdf13572468--\n```\n\n\n上传的媒体文件限制\n所有文件size必须大于5个字节\n\n图片（image）：2MB，支持JPG,PNG格式\n语音（voice） ：2MB，播放长度不超过60s，仅支持AMR格式\n视频（video） ：10MB，支持MP4格式\n普通文件（file）：20MB\n\n\n文档ID: 10112\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90253\nhttps://open.work.weixin.qq.com/api/doc/90001/90389\nhttps://open.work.weixin.qq.com/api/doc/90002/90871\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{ACCESS_TOKEN}}"
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": true,
+        "description": "媒体文件类型，分别有图片（image）、视频（video）、普通文件（file）",
+        "example": "{{TYPE}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/media/uploadimg",
+    "method": "POST",
+    "summary": "上传图片",
+    "description": "> 上传图片得到图片URL，该URL永久有效\n> 返回的图片URL，仅能用于[图文消息](https://open.work.weixin.qq.com/api/doc/90000/90135/90256#10167/图文消息)正文中的图片展示，或者给客户发送欢迎语等；若用于非企业微信环境下的页面，图片将被屏蔽。\n> 每个企业每天最多可上传100张图片\n\n使用multipart/form-data POST上传文件。\n\nPOST的请求包中，form-data中媒体文件标识，应包含有filename、content-type等信息\n\n**请求示例：**\n\n```\n---------------------------acebdf13572468Content-Disposition: form-data; name=\"fieldNameHere\"; filename=\"20180103195745.png\"Content-Type: image/pngContent-Length: 220<@INCLUDE *C:\\Users\\abelzhu\\Pictures\\企业微信截图_20180103195745.png*@>---------------------------acebdf13572468--\n```\n\n\n上传的图片大小限制:图片文件大小应在 5B ~ 2MB 之间\n文档ID: 13219\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90256\nhttps://open.work.weixin.qq.com/api/doc/90001/90392\nhttps://open.work.weixin.qq.com/api/doc/90002/90874\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/media/get",
+    "method": "GET",
+    "summary": "获取临时素材",
+    "description": "**权限说明：**\n完全公开，media_id在同一企业内所有应用之间可以共享。\n\n**返回说明 ：**\n正确时返回（和普通的http下载相同，请根据http头做相应的处理）：\n\n```\n   HTTP/1.1 200 OK   Connection: close   Content-Type: image/jpeg    Content-disposition: attachment; filename=\"MEDIA_ID.jpg\"   Date: Sun, 06 Jan 2013 10:20:18 GMT   Cache-Control: no-cache, must-revalidate   Content-Length: 339721   Xxxx\n```\n\n错误时返回（这里省略了HTTP首部）：\n\n```\n{   \"errcode\": 40007,   \"errmsg\": \"invalid media_id\"}\n```\n\n## 附注：支持断点下载（分块下载）\n\n本接口支持通过在http header里指定`Range`来分块下载。\n在文件很大，可能下载超时的情况下，推荐使用分块下载。\n以curl命令进行测试为例，假如我有一个2048字节的文件，\n下面是获取文件前1024字节：\n\n> curl ‘https://qyapi.weixin.qq.com/cgi-bin/media/get?access_token=ACCESS_TOKEN&media_id=MEDIA_ID’ -i -H “Range: bytes=0-1023”\n\n生成如下http请求：\n\n> GET /cgi-bin/media/get?access_token=ACCESS_TOKEN&media_id=MEDIA_ID HTTP/1.1\n> Host: qyapi.weixin.qq.com\n> Range: bytes 0-1023\n\n服务器端会返回状态码为 206 Partial Content 的响应：\n\n> HTTP/1.1 206 Partial Content\n> Accept-Ranges: bytes\n> Content-Range: bytes 0-1023/2048\n> Content-Length: 1024\n> …\n> (1024 Bites binary content)\n\n可以看到响应中有如下特点：\n\n- 状态码是`206 Partial Content`，而非`200 ok`\n- 返回的header中，`Accept-Ranges`首部表示可用于定义范围的单位\n- 返回的header中，`Content-Range`首部表示这一部分内容在整个资源中所处的位置\n\n更多协议详情参考[RFC: Range Requests](https://tools.ietf.org/html/rfc7233#section-4.1)\n\n\n\n\n文档ID: 10115\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90254\nhttps://open.work.weixin.qq.com/api/doc/90001/90390\nhttps://open.work.weixin.qq.com/api/doc/90002/90872\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "media_id",
+        "in": "query",
+        "required": false,
+        "description": "媒体文件id, 见上传临时素材",
+        "example": "media_id"
+      },
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/media/get/jssdk",
+    "method": "GET",
+    "summary": "获取高清语音素材",
+    "description": "可以使用本接口获取从JSSDK的uploadVoice接口上传的临时语音素材，格式为speex，16K采样率。该音频比上文的临时素材获取接口（格式为amr，8K采样率）更加清晰，适合用作语音识别等对音质要求较高的业务。\n\n> 仅企业微信2.4及以上版本支持。\n\n**权限说明：**\n完全公开，media_id在同一企业内所有应用之间可以共享。\n\n**返回说明 ：**\n正确时返回（和普通的http下载相同，请根据http头做相应的处理）：\n\n```\n   HTTP/1.1 200 OK   Connection: close   Content-Type: voice/speex    Content-disposition: attachment; filename=\"XXX\"   Date: Sun, 06 Jan 2013 10:20:18 GMT   Cache-Control: no-cache, must-revalidate   Content-Length: 339721   Xxxx\n```\n\n错误时返回（这里省略了HTTP首部）：\n\n```\n{   \"errcode\": 40007,   \"errmsg\": \"invalid media_id\"}\n```\n文档ID: 12250\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90255\nhttps://open.work.weixin.qq.com/api/doc/90001/90391\nhttps://open.work.weixin.qq.com/api/doc/90002/90873\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "media_id",
+        "in": "query",
+        "required": true,
+        "description": "通过JSSDK的uploadVoice接口上传的语音文件id",
+        "example": "media_id"
+      },
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  }
+]

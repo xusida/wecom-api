@@ -1,0 +1,66 @@
+[
+  {
+    "path": "/cgi-bin/pstncc/call",
+    "method": "POST",
+    "summary": "发起语音电话",
+    "description": "通过此接口发起语音电话，提醒员工查看应用推送的重要消息。\n文档ID: 16654\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/91627\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "callee_userid",
+        "type": "array",
+        "required": true,
+        "description": "需要呼叫的列表"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/pstncc/getstates",
+    "method": "POST",
+    "summary": "获取接听状态",
+    "description": "通过此接口，了解员工是否已接听语音电话。\n\ncallee_userid不能为空\ncallid 不能为空\n仅支持查询七天内的callid状态\n\nreason值含义：\n1: 振铃\n2: 接听\n3: 通话中\n4: 呼叫超时 – 用户挂机\n5: 不在服务区\n6: 欠费未接听\n7: 被叫拒接\n8: 被叫关机\n9: 空号\n10: 呼叫受限\n11: 线路错误\n12: 呼叫超时 – 系统挂机\n13: 呼叫超过限制（8分钟3次24小时8次）\n14: 线路超时未返回\n15: 超限（主叫超限，需要换号码呼叫）\n16: 线路繁忙-稍后在呼\n17: 呼叫取消通知\n20: 外呼超时未确认\n99: 其他\n\n文档ID: 16655\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/91628\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "callid",
+        "type": "string",
+        "required": true,
+        "description": "发起自动语音来电callid"
+      },
+      {
+        "name": "callee_userid",
+        "type": "string",
+        "required": true,
+        "description": "用户id"
+      }
+    ],
+    "need_auth": true
+  }
+]

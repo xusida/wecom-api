@@ -1,0 +1,3781 @@
+[
+  {
+    "path": "/cgi-bin/externalcontact/from_service_external_userid",
+    "method": "GET",
+    "summary": "external_userid转换",
+    "description": "将代开发应用或第三方应用获取的externaluserid转换成自建应用的externaluserid。\n\n**权限说明：**\n\n> 需要使用自建应用或基础应用的access_token\n> 客户的跟进人，或者用户所在客户群的群主，需要同时在access_token和source_agentid所对应应用的可见范围内",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "企业自建应用或基础应用的调用接口凭证。获取方法查看“[获取access_token](https://developer.work.weixin.qq.com/document/path/95884#15074)”",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "external_userid",
+        "type": "string",
+        "required": true,
+        "description": "服务商主体的external_userid，必须是source_agentid对应的应用所获取"
+      },
+      {
+        "name": "source_agentid",
+        "type": "integer",
+        "required": true,
+        "description": "企业授权的代开发自建应用或第三方应用的agentid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_follow_user_list",
+    "method": "GET",
+    "summary": "获取配置了客户联系功能的成员列表",
+    "description": "企业和第三方服务商可通过此接口获取配置了客户联系功能的成员列表。\n\n权限说明：\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）；\n第三方应用需具有“企业客户权限->客户基础信息”权限\n第三方/自建应用只能获取到可见范围内的配置了客户联系功能的成员。\n\n权限说明：返回结果：\n\n文档ID: 16683\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/92284\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/add_contact_way",
+    "method": "POST",
+    "summary": "配置客户联系「联系我」方式",
+    "description": "企业可以在管理后台-客户联系-加客户中配置成员的「联系我」的二维码或者小程序按钮，客户通过扫描二维码或点击小程序上的按钮，即可获取成员联系方式，主动联系到成员。\n企业可通过此接口为具有客户联系功能的成员生成专属的「联系我」二维码或者「联系我」按钮。\n如果配置的是「联系我」按钮，需要开发者的小程序接入[小程序插件](https://developer.work.weixin.qq.com/document/path/95724#15517)。\n\n**注意:**\n通过API添加的「联系我」不会在管理端进行展示，每个企业可通过API最多配置**50万**个「联系我」。\n用户需要妥善存储返回的config_id，**config_id丢失可能导致用户无法编辑或删除「联系我」**。\n临时会话模式不占用「联系我」数量，但每日最多添加**10万**个，并且仅支持单人。\n临时会话模式的二维码，添加好友完成后该二维码即刻失效。\n\n注意，每个联系方式最多配置100个使用成员（包含部门展开后的成员）\n当设置为临时会话模式时（即is_temp为true），联系人仅支持配置为单人，暂不支持多人\n使用unionid需要调用方（企业或服务商）的企业微信“客户联系”中已绑定微信开发者账户",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "type",
+        "type": "integer",
+        "required": true,
+        "description": "联系方式类型,1-单人, 2-多人"
+      },
+      {
+        "name": "scene",
+        "type": "integer",
+        "required": true,
+        "description": "场景，1-在小程序中联系，2-通过二维码联系"
+      },
+      {
+        "name": "style",
+        "type": "integer",
+        "required": true,
+        "description": "在小程序中联系时使用的控件样式，详见附表"
+      },
+      {
+        "name": "remark",
+        "type": "string",
+        "required": false,
+        "description": "联系方式的备注信息，用于助记，不超过30个字符"
+      },
+      {
+        "name": "skip_verify",
+        "type": "boolean",
+        "required": false,
+        "description": "外部客户添加时是否无需验证，默认为true"
+      },
+      {
+        "name": "state",
+        "type": "string",
+        "required": false,
+        "description": "企业自定义的state参数，用于区分不同的添加渠道，在调用“获取外部联系人详情”时会返回该参数值，不超过30个字符"
+      },
+      {
+        "name": "user",
+        "type": "array",
+        "required": false,
+        "description": "使用该联系方式的用户userID列表，在type为1时为必填，且只能有一个"
+      },
+      {
+        "name": "party",
+        "type": "array",
+        "required": false,
+        "description": "使用该联系方式的部门id列表，只在type为2时有效"
+      },
+      {
+        "name": "is_temp",
+        "type": "boolean",
+        "required": false,
+        "description": "是否临时会话模式，true表示使用临时会话模式，默认为false"
+      },
+      {
+        "name": "expires_in",
+        "type": "integer",
+        "required": false,
+        "description": "临时会话二维码有效期，以秒为单位。该参数仅在is_temp为true时有效，默认7天，最多为14天"
+      },
+      {
+        "name": "chat_expires_in",
+        "type": "integer",
+        "required": false,
+        "description": "临时会话有效期，以秒为单位。该参数仅在is_temp为true时有效，默认为添加好友后24小时，最多为14天"
+      },
+      {
+        "name": "unionid",
+        "type": "string",
+        "required": false,
+        "description": "可进行临时会话的客户unionid，该参数仅在is_temp为true时有效，如不指定则不进行限制"
+      },
+      {
+        "name": "is_exclusive",
+        "type": "boolean",
+        "required": false,
+        "description": "是否开启同一外部企业客户只能添加同一个员工，默认为否，开启后，同一个企业的客户会优先添加到同一个跟进人"
+      },
+      {
+        "name": "conclusions",
+        "type": "object",
+        "required": false,
+        "description": "结束语，会话结束时自动发送给客户，可参考“结束语定义”，仅在is_temp为true时有效"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_contact_way",
+    "method": "POST",
+    "summary": "获取企业已配置的「联系我」方式",
+    "description": "获取企业配置的「联系我」二维码和「联系我」小程序按钮。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "config_id",
+        "type": "string",
+        "required": true,
+        "description": "联系方式的配置id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/list_contact_way",
+    "method": "POST",
+    "summary": "获取企业已配置的「联系我」列表",
+    "description": "获取企业配置的「联系我」二维码和「联系我」小程序插件列表。不包含临时会话。\n注意，该接口仅可获取2021年7月10日以后创建的「联系我」\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "start_time",
+        "type": "integer",
+        "required": true,
+        "description": "「联系我」创建起始时间戳, 默认为90天前"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "「联系我」创建结束时间戳, 默认为当前时间"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": true,
+        "description": "分页查询使用的游标，为上次请求返回的 next_cursor"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": true,
+        "description": "每次查询的分页大小，默认为100条，最多支持1000条"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/close_temp_chat",
+    "method": "POST",
+    "summary": "结束临时会话",
+    "description": "将指定的企业成员和客户之前的临时会话断开，断开前会自动下发已配置的结束语。\n注意：请保证传入的企业成员和客户之间有仍然有效的临时会话, 通过其他方式的添加外部联系人无法通过此接口关闭会话。\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "企业成员的userid"
+      },
+      {
+        "name": "external_userid",
+        "type": "string",
+        "required": true,
+        "description": "客户的外部联系人userid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_strategy/list",
+    "method": "POST",
+    "summary": "客户联系规则组管理-获取规则组列表",
+    "description": "企业可通过此接口获取企业配置的所有客户规则组id列表。\n\n\n\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "分页查询游标，首次调用可不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "分页大小,默认为1000，最大不超过1000"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_strategy/get",
+    "method": "POST",
+    "summary": "客户联系规则组管理-获取规则组详情",
+    "description": "\n文档ID: 32023\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94883\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "strategy_id",
+        "type": "integer",
+        "required": true,
+        "description": "规则组id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_strategy/get_range",
+    "method": "POST",
+    "summary": "客户联系规则组管理-获取规则组管理范围",
+    "description": "\n企业可通过此接口获取某个客户规则组管理的成员和部门列表\n\n文档ID: 32023\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94883\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "分页游标"
+      },
+      {
+        "name": "strategy_id",
+        "type": "integer",
+        "required": true,
+        "description": "规则组id"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "每个分页的成员/部门节点数，默认为1000，最大为1000"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_strategy/create",
+    "method": "POST",
+    "summary": "客户联系规则组管理-创建新的规则组",
+    "description": "企业可通过此接口创建一个新的客户规则组。该接口仅支持串行调用，请勿并发创建规则组。\n文档ID: 32023\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94883\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "parent_id",
+        "type": "integer",
+        "required": true,
+        "description": "父规则组id"
+      },
+      {
+        "name": "strategy_name",
+        "type": "string",
+        "required": true,
+        "description": "规则组名称"
+      },
+      {
+        "name": "admin_list",
+        "type": "array",
+        "required": true,
+        "description": "规则组管理员userid列表，不可配置超级管理员，每个规则组最多可配置20个负责人"
+      },
+      {
+        "name": "privilege",
+        "type": "object",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "range",
+        "type": "array",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_strategy/edit",
+    "method": "POST",
+    "summary": "客户联系规则组管理-编辑规则组及其管理范围",
+    "description": "企业可通过此接口编辑规则组的基本信息和修改客户规则组管理范围。该接口仅支持串行调用，请勿并发修改规则组。\n\n\n文档ID: 32023\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94883\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "strategy_id",
+        "type": "integer",
+        "required": true,
+        "description": "规则组id"
+      },
+      {
+        "name": "strategy_name",
+        "type": "string",
+        "required": false,
+        "description": "规则组名称"
+      },
+      {
+        "name": "admin_list",
+        "type": "array",
+        "required": false,
+        "description": "管理员列表，如果为空则不对负责人做编辑，如果有则覆盖旧的负责人列表"
+      },
+      {
+        "name": "privilege",
+        "type": "object",
+        "required": false,
+        "description": "权限配置，如果为空则不对权限做编辑，如果有则覆盖旧的权限配置"
+      },
+      {
+        "name": "range_add",
+        "type": "array",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "range_del",
+        "type": "array",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_strategy/del",
+    "method": "POST",
+    "summary": "客户联系规则组管理-删除规则组",
+    "description": "企业可通过此接口删除某个规则组。\n文档ID: 32023\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94883\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "strategy_id",
+        "type": "integer",
+        "required": true,
+        "description": "规则组id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/list",
+    "method": "GET",
+    "summary": "获取客户列表",
+    "description": "企业可通过此接口获取指定成员添加的客户列表。客户是指配置了客户联系功能的成员所添加的外部联系人。没有配置客户联系功能的成员，所添加的外部联系人将不会作为客户返回。\n\n权限说明：\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）；\n第三方应用需具有“企业客户权限->客户基础信息”权限\n第三方/自建应用只能获取到可见范围内的配置了客户联系功能的成员。\n\n\n文档ID: 16684\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/92287\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{accesstoken}}"
+      },
+      {
+        "name": "userid",
+        "in": "query",
+        "required": true,
+        "description": "企业成员的userid",
+        "example": "{{USERID}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get",
+    "method": "GET",
+    "summary": "获取外部联系人详情",
+    "description": "学校可通过此接口，根据外部联系人的userid（如何获取?），拉取外部联系人详情。\n\n权限说明：\n学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）；\n第三方应用需拥有「家校沟通」使用权限。\n第三方应用调用时，返回的跟进人follow_user仅包含应用可见范围之内的成员。\n\n## 如何绑定微信开发者ID\n\n1. 登录企业的管理后台-家校沟通-联系家长-api，点击绑定去到微信公众平台进行授权，支持绑定公众号和小程序（需要同时绑定微信开放平台）；绑定的公众号或小程序主体需与企业微信主体一致，暂且支持绑定一个\n   ![img](https://p.qpic.cn/pic_wework/304783807/0c0a781c5cb5cc6bea2fbe226ef519b73ffa7009f0c750f8/0)\n\n2、绑定完成，即可通过接口获取微信联系人所对应的微信union id\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "external_userid",
+        "in": "query",
+        "required": true,
+        "description": "外部联系人的userid，注意不是学校成员的帐号",
+        "example": "{{external_userid}}"
+      },
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{access_token}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get",
+    "method": "POST",
+    "summary": "修改客户备注信息",
+    "description": "企业可通过此接口修改指定用户添加的客户的备注信息。\n\nremark_company只在此外部联系人为微信用户时有效。\nremark，description，remark_company，remark_mobiles和remark_pic_mediaid不可同时为空。\n如果填写了remark_mobiles，将会覆盖旧的备注手机号。\n如果要清除所有备注手机号,请在remark_mobiles填写一个空字符串(“”)。\nremark_pic_mediaid可以通过素材管理接口获得。\n\n权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n第三方应用需具有“企业客户权限->客户基础信息”权限",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{accesstoken}}"
+      },
+      {
+        "name": "external_userid",
+        "in": "query",
+        "required": true,
+        "description": "外部联系人的userid，注意不是企业成员的帐号",
+        "example": "{{EXTERNAL_USERID}}"
+      },
+      {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "上次请求返回的next_cursor",
+        "example": "{{CURSOR}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "企业成员的userid"
+      },
+      {
+        "name": "external_userid",
+        "type": "string",
+        "required": true,
+        "description": "外部联系人userid"
+      },
+      {
+        "name": "remark",
+        "type": "string",
+        "required": false,
+        "description": "此用户对外部联系人的备注，最多20个字符"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "此用户对外部联系人的描述，最多150个字符"
+      },
+      {
+        "name": "remark_company",
+        "type": "string",
+        "required": false,
+        "description": "此用户对外部联系人备注的所属公司名称，最多20个字符"
+      },
+      {
+        "name": "remark_mobiles",
+        "type": "array",
+        "required": false,
+        "description": "此用户对外部联系人备注的手机号"
+      },
+      {
+        "name": "remark_pic_mediaid",
+        "type": "string",
+        "required": false,
+        "description": "备注图片的mediaid，"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/batch/get_by_user",
+    "method": "POST",
+    "summary": "批量获取客户详情",
+    "description": "企业/第三方可通过此接口获取指定成员添加的客户信息列表。\n\n**权限说明：**\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/93010#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/93010#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/93010#10013/第三步：获取access_token)）；\n- 第三方应用需具有“企业客户权限->客户基础信息”权限\n- 第三方/自建应用调用此接口时，userid需要在相关应用的可见范围内。\n- 规则组标签仅可通过[“客户联系”](https://developer.work.weixin.qq.com/document/path/93010#13473/开始开发)获取。",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{accesstoken}}"
+      },
+      {
+        "name": "userid_list",
+        "in": "query",
+        "required": true,
+        "description": "企业成员的userid列表，字符串类型，最多支持100个",
+        "example": "{{userid_list}}"
+      },
+      {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填",
+        "example": "{{CURSOR}}"
+      },
+      {
+        "name": "limit\t",
+        "in": "query",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值100，默认值50，超过最大值时取最大值",
+        "example": "{{LIMIT}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值100，默认值50，超过最大值时取最大值"
+      },
+      {
+        "name": "userid_list",
+        "type": "array",
+        "required": true,
+        "description": "企业成员的userid列表，字符串类型，最多支持100个"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_corp_tag_list",
+    "method": "POST",
+    "summary": "管理企业标签-获取企业标签库",
+    "description": "企业可通过此接口获取企业客户标签详情。\n文档ID: 17298\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92117\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92696\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "group_id",
+        "type": "array",
+        "required": false,
+        "description": "要查询的标签组id，返回该标签组以及其下的所有标签信息"
+      },
+      {
+        "name": "tag_id",
+        "type": "array",
+        "required": false,
+        "description": "要查询的标签id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/add_corp_tag",
+    "method": "POST",
+    "summary": "管理企业标签-添加企业客户标签",
+    "description": "企业可通过此接口向客户标签库中添加新的标签组和标签，每个企业最多可配置3000个企业标签。\n注意:\n如果要向指定的标签组下添加标签，需要填写group_id参数；如果要创建一个全新的标签组以及标签，则需要通过group_name参数指定新标签组名称，如果填写的groupname已经存在，则会在此标签组下新建标签。\n如果填写了group_id参数，则group_name和标签组的order参数会被忽略。\n不支持创建空标签组。\n标签组内的标签不可同名，如果传入多个同名标签，则只会创建一个。\n\n\n文档ID: 17298\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92117\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92696\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      },
+      {
+        "name": "group_id",
+        "type": "string",
+        "required": false,
+        "description": "标签组id"
+      },
+      {
+        "name": "group_name",
+        "type": "string",
+        "required": false,
+        "description": "标签组名称，最长为30个字符"
+      },
+      {
+        "name": "tag",
+        "type": "array",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "order",
+        "type": "integer",
+        "required": false,
+        "description": "标签组次序值。order值大的排序靠前。有效的值范围是[0, 2^32)"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/edit_corp_tag",
+    "method": "POST",
+    "summary": "管理企业标签-编辑企业客户标签",
+    "description": "企业可通过此接口编辑客户标签/标签组的名称或次序值。\n注意:修改后的标签组不能和已有的标签组重名，标签也不能和同一标签组下的其他标签重名。\n\n文档ID: 17298\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92117\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92696\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "新的标签或标签组名称，最长为30个字符"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": "标签或标签组的id"
+      },
+      {
+        "name": "order",
+        "type": "integer",
+        "required": false,
+        "description": "标签/标签组的次序值。order值大的排序靠前。有效的值范围是[0, 2^32)"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/del_corp_tag",
+    "method": "POST",
+    "summary": "管理企业标签-删除企业客户标签",
+    "description": "企业可通过此接口删除客户标签库中的标签，或删除整个标签组。\n\ntag_id和group_id不可同时为空。\n如果一个标签组下所有的标签均被删除，则标签组会被自动删除。\n\n文档ID: 17298\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92117\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92696\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      },
+      {
+        "name": "group_id",
+        "type": "array",
+        "required": false,
+        "description": "标签组的id列表"
+      },
+      {
+        "name": "tag_id",
+        "type": "array",
+        "required": false,
+        "description": "标签的id列表"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_strategy_tag_list",
+    "method": "POST",
+    "summary": "管理企业规则组下的客户标签-获取指定规则组下的企业客户标签",
+    "description": "**权限说明**:\n\n- 仅可使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/94882#13473/开始开发)获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/94882#10013/第三步：获取access_token)）\n\n企业可通过此接口获取某个规则组内的企业客户标签详情\n\n若tag_id和group_id均为空，则返回所有标签。\n同时传递tag_id和group_id时，忽略tag_id，仅以group_id作为过滤条件。\n\n文档ID: 32022\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94882\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "group_id",
+        "type": "array",
+        "required": false,
+        "description": "要查询的标签组id，返回该标签组以及其下的所有标签信息"
+      },
+      {
+        "name": "strategy_id",
+        "type": "integer",
+        "required": false,
+        "description": "规则组id"
+      },
+      {
+        "name": "tag_id",
+        "type": "array",
+        "required": false,
+        "description": "要查询的标签id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/add_strategy_tag",
+    "method": "POST",
+    "summary": "管理企业规则组下的客户标签-为指定规则组创建企业客户标签",
+    "description": "企业可通过此接口向规则组中添加新的标签组和标签，每个企业的企业标签和规则组标签合计最多可配置3000个。\n\n注意:\n如果填写了group_id参数，则group_name和标签组的order参数会被忽略。\n如果填写的group_name和此规则组下的其他标签组同名，则会将相关标签加入已存在的同名标签组下\n不支持创建空标签组。\n标签组内的标签不可同名，如果传入多个同名标签，则只会创建一个。\n\n\n文档ID: 32022\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94882\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "strategy_id",
+        "type": "integer",
+        "required": true,
+        "description": "规则组id"
+      },
+      {
+        "name": "group_id",
+        "type": "string",
+        "required": false,
+        "description": "标签组id"
+      },
+      {
+        "name": "group_name",
+        "type": "string",
+        "required": false,
+        "description": "标签组名称，最长为30个字符"
+      },
+      {
+        "name": "order",
+        "type": "integer",
+        "required": false,
+        "description": "标签组次序值。order值大的排序靠前。有效的值范围是[0, 2^32)"
+      },
+      {
+        "name": "tag",
+        "type": "array",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/edit_strategy_tag",
+    "method": "POST",
+    "summary": "管理企业规则组下的客户标签-编辑指定规则组下的企业客户标签",
+    "description": "企业可通过此接口编辑指定规则组下的客户标签/标签组的名称或次序值，但不可重新指定标签/标签组所属规则组。\n\n注意:修改后的标签组不能和已有的标签组重名，标签也不能和同一标签组下的其他标签重名。\n\n\n文档ID: 32022\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94882\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "新的标签或标签组名称，最长为30个字符"
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "required": true,
+        "description": "标签或标签组的id"
+      },
+      {
+        "name": "order",
+        "type": "integer",
+        "required": false,
+        "description": "标签/标签组的次序值。order值大的排序靠前。有效的值范围是[0, 2^32)"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/del_strategy_tag",
+    "method": "POST",
+    "summary": "管理企业规则组下的客户标签-删除指定规则组下的企业客户标签",
+    "description": "企业可通过此接口删除某个规则组下的标签，或删除整个标签组。\n\n\n文档ID: 32022\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94882\n\n**参数说明**:\n\n> tag_id和group_id不可同时为空。\n> 如果一个标签组下所有的标签均被删除，则标签组会被自动删除。\n\n ",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "group_id",
+        "type": "array",
+        "required": false,
+        "description": "标签组的id列表"
+      },
+      {
+        "name": "tag_id",
+        "type": "array",
+        "required": false,
+        "description": "标签的id列表"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/mark_tag",
+    "method": "POST",
+    "summary": "编辑客户企业标签",
+    "description": "企业可通过此接口为指定成员的客户添加上由企业统一配置的标签。\n\n> 请确保`external_userid`是`userid`的外部联系人。\n> `add_tag`和`remove_tag`不可同时为空。\n> 同一个标签组下现已支持多个标签\n\n \n\n**权限说明：**\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/92697#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/92697#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/92697#10013/第三步：获取access_token)）\n- 第三方应用需具有“企业客户权限->客户基础信息”权限\n- 如果要使用某个规则组下的企业客户标签，则仅可使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/92697#13473/开始开发)来获取accesstoken进行调用，并且`userid`要在此规则组的管理范围内",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "external_userid",
+        "type": "string",
+        "required": true,
+        "description": "外部联系人userid"
+      },
+      {
+        "name": "add_tag",
+        "type": "array",
+        "required": false,
+        "description": "要标记的标签列表"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "添加外部联系人的userid"
+      },
+      {
+        "name": "remove_tag",
+        "type": "array",
+        "required": false,
+        "description": "要移除的标签列表"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/transfer_customer",
+    "method": "POST",
+    "summary": "分配在职成员的客户",
+    "description": "企业可通过此接口，转接在职成员的客户给其他成员\n\n> external_userid必须是handover_userid的客户（即[配置了客户联系功能](https://developer.work.weixin.qq.com/document/path/94096#13473/开始开发)的成员所添加的联系人）。\n> 为保障客户服务体验，90个自然日内，在职成员的每位客户仅可被转接2次。\n> 如果接替成员在转接前已成为客户好友，则不会触发[添加企业客户事件](https://developer.work.weixin.qq.com/document/path/94096#15260/添加企业客户事件)。\n> 如果客户曾经被接替成员转移给其他成员，其他成员再次将此客户转移给此接替成员时，不会触发[添加企业客户事件](https://developer.work.weixin.qq.com/document/path/94096#15260/添加企业客户事件)。\n\n**权限说明：**\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/94096#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/94096#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/94096#10013/第三步：获取access_token)）。\n- 第三方应用需拥有“企业客户权限->客户联系->在职继承”权限\n- 接替成员必须在此第三方应用或自建应用的可见范围内。\n- 接替成员需要[配置了客户联系功能](https://developer.work.weixin.qq.com/document/path/94096#13473/开始开发)。\n- 接替成员需要在企业微信激活且已经过实名认证。\n\n原接口[分配在职或离职成员的客户](https://developer.work.weixin.qq.com/document/path/94096#14020)后续将不再更新维护，请使用新接口",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "handover_userid",
+        "type": "string",
+        "required": true,
+        "description": "原跟进成员的userid"
+      },
+      {
+        "name": "external_userid",
+        "type": "array",
+        "required": true,
+        "description": "客户的external_userid列表，每次最多分配100个客户"
+      },
+      {
+        "name": "transfer_success_msg",
+        "type": "string",
+        "required": false,
+        "description": "转移成功后发给客户的消息，最多200个字符，不填则使用默认文案"
+      },
+      {
+        "name": "takeover_userid",
+        "type": "string",
+        "required": true,
+        "description": "接替成员的userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/transfer_result",
+    "method": "POST",
+    "summary": "查询客户接替状态",
+    "description": "企业和第三方可通过此接口查询在职成员的客户转接情况。\n\n权限说明：企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。 第三方应用需拥有“企业客户权限->客户联系->在职继承”权限 接替成员必须在此第三方应用或自建应用的可见范围内。\n\n原接口查询客户接替结果后续将不再更新维护，请使用新接口\n\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "handover_userid",
+        "type": "string",
+        "required": true,
+        "description": "原添加成员的userid"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "分页查询的cursor，每个分页返回的数据不会超过1000条；不填或为空表示获取第一个分页；"
+      },
+      {
+        "name": "takeover_userid",
+        "type": "string",
+        "required": true,
+        "description": "接替成员的userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/onjob_transfer",
+    "method": "POST",
+    "summary": "分配在职成员的客户群",
+    "description": "企业可通过此接口，将在职成员为群主的群，分配给另一个客服成员。\n\n**注意：**\n\n1. 继承给的新群主，必须是配置了客户联系功能的成员\n2. 继承给的新群主，必须有设置实名\n3. 继承给的新群主，必须有激活企业微信\n4. 同一个人的群，限制每天最多分配300个给新群主\n\n> 为保障客户服务体验，90个自然日内，在职成员的每个客户群仅可被转接2次。\n\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/95742#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95742#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95742#10013/第三步：获取access_token)）。\n- 第三方应用需拥有“企业客户权限->客户联系->分配在职成员的客户群”权限\n- 对于第三方/自建应用，群主必须在应用的可见范围。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chat_id_list",
+        "type": "array",
+        "required": true,
+        "description": "需要转群主的客户群ID列表。取值范围： 1 ~ 100"
+      },
+      {
+        "name": "new_owner",
+        "type": "string",
+        "required": true,
+        "description": "新群主ID"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_unassigned_list",
+    "method": "POST",
+    "summary": "获取待分配的离职成员列表",
+    "description": "企业和第三方可通过此接口，获取所有离职成员的客户列表，并可进一步调用[分配离职成员的客户](https://developer.work.weixin.qq.com/document/path/92273#27272)接口将这些客户重新分配给其他企业成员。\n\n**权限说明：**\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/92273#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/92273#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/92273#10013/第三步：获取access_token)）\n- 第三方应用需拥有“企业客户权限->客户联系->分配离职成员的客户”权限",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "page_id",
+        "type": "integer",
+        "required": true,
+        "description": "分页查询，要查询页号，从0开始"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": true,
+        "description": "分页查询游标，字符串类型，适用于数据量较大的情况，如果使用该参数则无需填写page_id，该参数由上一次调用返回"
+      },
+      {
+        "name": "page_size",
+        "type": "integer",
+        "required": true,
+        "description": "每次返回的最大记录数，默认为1000，最大值为1000"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/resigned/transfer_customer",
+    "method": "POST",
+    "summary": "分配离职成员的客户",
+    "description": "企业可通过此接口，分配离职成员的客户给其他成员。\n\n\nhandover_userid必须是已离职用户。\nexternal_userid必须是handover_userid的客户（即配置了客户联系功能的成员所添加的联系人）。\n\n权限说明：企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。 第三方应用需拥有“企业客户权限->客户联系->离职分配”权限 接替成员必须在此第三方应用或自建应用的可见范围内。 接替成员需要配置了客户联系功能。 接替成员需要在企业微信激活且已经过实名认证。\n\n\n\n文档ID: 27272\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94081\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94100\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "handover_userid",
+        "type": "string",
+        "required": true,
+        "description": "原跟进成员的userid"
+      },
+      {
+        "name": "external_userid",
+        "type": "array",
+        "required": true,
+        "description": "客户的external_userid列表，最多一次转移100个客户"
+      },
+      {
+        "name": "takeover_userid",
+        "type": "string",
+        "required": true,
+        "description": "接替成员的userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/resigned/transfer_result",
+    "method": "POST",
+    "summary": "查询客户接替状态",
+    "description": "权限说明：企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。 第三方应用需拥有“企业客户权限->客户联系->在职继承”权限 接替成员必须在此第三方应用或自建应用的可见范围内。\n\n文档ID: 27286\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94082\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94101\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "handover_userid",
+        "type": "string",
+        "required": true,
+        "description": "原添加成员的userid"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "分页查询的cursor，每个分页返回的数据不会超过1000条；不填或为空表示获取第一个分页"
+      },
+      {
+        "name": "takeover_userid",
+        "type": "string",
+        "required": true,
+        "description": "接替成员的userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/transfer",
+    "method": "POST",
+    "summary": "分配离职成员的客户群",
+    "description": "企业可通过此接口，将已离职成员为群主的群，分配给另一个客服成员。\n\n注意：：\n\n群主离职了的客户群，才可继承\n继承给的新群主，必须是配置了客户联系功能的成员\n继承给的新群主，必须有设置实名\n继承给的新群主，必须有激活企业微信\n同一个人的群，限制每天最多分配300个给新群主\n权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n第三方应用需拥有“企业客户权限->客户联系->分配离职成员的客户群”权限\n对于第三方/自建应用，群主必须在应用的可见范围。\n\n文档ID: 19416\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93242\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92127\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chat_id_list",
+        "type": "array",
+        "required": true,
+        "description": "需要转群主的客户群ID列表。取值范围： 1 ~ 100"
+      },
+      {
+        "name": "new_owner",
+        "type": "string",
+        "required": true,
+        "description": "新群主ID"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/list",
+    "method": "POST",
+    "summary": "获取客户群列表",
+    "description": "该接口用于获取配置过客户群管理的客户群列表。\n\n如果不指定 owner_filter，会拉取应用可见范围内的所有群主的数据，但是不建议这样使用。如果可见范围内人数超过1000人，为了防止数据包过大，会报错 81017。此时，调用方需通过指定 owner_filter 来缩小拉取范围\n旧版接口以offset+limit分页，要求offset+limit不能超过50000，该方案将废弃，请改用cursor+limit分页\n\n权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n第三方应用需具有“企业客户权限->客户基础信息”权限\n对于第三方/自建应用，群主必须在应用的可见范围。\n\n文档ID: 19409\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92120\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93414\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "status_filter",
+        "type": "integer",
+        "required": true,
+        "description": "{     \"status_filter\": 0,     \"owner_filter\": {         \"userid_list\": [\"abel\"]     },     \"cursor\" : \"r9FqSqsI8fgNbHLHE5QoCP50UIg2cFQbfma3l2QsmwI\",     \"limit\" : 10 }"
+      },
+      {
+        "name": "owner_filter",
+        "type": "object",
+        "required": false,
+        "description": "群主过滤。 如果不填，表示获取应用可见范围内全部群主的数据（但是不建议这么用，如果可见范围人数超过1000人，为了防止数据包过大，会报错 81017）"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": true,
+        "description": "分页，预期请求的数据量，取值范围 1 ~ 1000"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/get",
+    "method": "POST",
+    "summary": "获取客户群详情",
+    "description": "通过客户群ID，获取详情。包括群名、群成员列表、群成员入群时间、入群方式。（客户群是由具有客户群使用权限的成员创建的外部群）\n\n需注意的是，如果发生群信息变动，会立即收到群变更事件，但是部分信息是异步处理，可能需要等一段时间调此接口才能得到最新结果\n\n权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）\n第三方应用需具有“企业客户权限->客户基础信息”权限\n对于第三方/自建应用，群主必须在应用的可见范围。\n\n\n文档ID: 19412\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92122\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92707\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chat_id",
+        "type": "string",
+        "required": true,
+        "description": "客户群ID"
+      },
+      {
+        "name": "need_name",
+        "type": "integer",
+        "required": false,
+        "description": "是否需要返回群成员的名字group_chat.member_list.name。0-不返回；1-返回。默认不返回"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/opengid_to_chatid",
+    "method": "POST",
+    "summary": "客户群opengid转换",
+    "description": "用户在微信里的客户群里打开小程序时，某些场景下可以获取到群的opengid，如果该群是企业微信的客户群，则企业或第三方可以调用此接口将一个opengid转换为客户群chat_id\n\n权限说明：企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？） 第三方应用需具有“企业客户权限->客户基础信息”权限 对于第三方/自建应用，群主必须在应用的可见范围 仅支持企业服务人员创建的客户群 仅可转换出自己企业下的客户群chat_id\n\n文档ID: 31650\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94822\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "opengid",
+        "type": "string",
+        "required": true,
+        "description": "小程序在微信获取到的群ID，参见wx.getGroupEnterInfo"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/update_contact_way",
+    "method": "POST",
+    "summary": "更新企业已配置的「联系我」方式",
+    "description": "更新企业配置的「联系我」二维码和「联系我」小程序按钮中的信息，如使用人员和备注等。\n\n注意：已失效的临时会话联系方式无法进行编辑\n当临时会话模式时（即is_temp为true），联系人仅支持配置为单人，暂不支持多人",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "config_id",
+        "type": "string",
+        "required": true,
+        "description": "企业联系方式的配置id"
+      },
+      {
+        "name": "remark",
+        "type": "string",
+        "required": false,
+        "description": "联系方式的备注信息，不超过30个字符，将覆盖之前的备注"
+      },
+      {
+        "name": "skip_verify",
+        "type": "boolean",
+        "required": false,
+        "description": "外部客户添加时是否无需验证"
+      },
+      {
+        "name": "style",
+        "type": "integer",
+        "required": false,
+        "description": "样式，只针对“在小程序中联系”的配置生效"
+      },
+      {
+        "name": "state",
+        "type": "string",
+        "required": false,
+        "description": "企业自定义的state参数，用于区分不同的添加渠道，在调用“获取外部联系人详情”时会返回该参数值"
+      },
+      {
+        "name": "user",
+        "type": "array",
+        "required": false,
+        "description": "使用该联系方式的用户列表，将覆盖原有用户列表"
+      },
+      {
+        "name": "party",
+        "type": "array",
+        "required": false,
+        "description": "使用该联系方式的部门列表，将覆盖原有部门列表，只在配置的type为2时有效"
+      },
+      {
+        "name": "expires_in",
+        "type": "integer",
+        "required": false,
+        "description": "临时会话二维码有效期，以秒为单位，该参数仅在临时会话模式下有效"
+      },
+      {
+        "name": "chat_expires_in",
+        "type": "integer",
+        "required": false,
+        "description": "临时会话有效期，以秒为单位，该参数仅在临时会话模式下有效"
+      },
+      {
+        "name": "unionid",
+        "type": "string",
+        "required": false,
+        "description": "可进行临时会话的客户unionid，该参数仅在临时会话模式有效，如不指定则不进行限制"
+      },
+      {
+        "name": "conclusions",
+        "type": "object",
+        "required": false,
+        "description": "结束语，会话结束时自动发送给客户，可参考“结束语定义”，仅临时会话模式（is_temp为true）可设置"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/del_contact_way",
+    "method": "POST",
+    "summary": "删除企业已配置的「联系我」方式",
+    "description": "删除一个已配置的「联系我」二维码或者「联系我」小程序按钮。\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "config_id",
+        "type": "string",
+        "required": true,
+        "description": "企业联系方式的配置id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/add_join_way",
+    "method": "POST",
+    "summary": "配置客户群进群方式",
+    "description": "企业可以在管理后台-客户联系中配置「加入群聊」的二维码或者小程序按钮，客户通过扫描二维码或点击小程序上的按钮，即可加入特定的客户群。\n企业可通过此接口为具有客户联系功能的成员生成专属的二维码或者小程序按钮。\n如果配置的是小程序按钮，需要开发者的小程序接入小程序插件。\n注意:\n通过API添加的配置不会在管理端进行展示，每个企业可通过API最多配置50万个「加入群聊」(与「联系我」共用50万的额度)。\nroom_base_name 和 room_base_id 两个参数配合，用于指定自动新建群的群名\n例如，假如 room_base_name = \"销售客服群\", room_base_id = 10\n那么，自动创建的第一个群，群名为“销售客服群10”；自动创建的第二个群，群名为“销售客服群11”，依次类推",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "scene",
+        "type": "integer",
+        "required": true,
+        "description": "场景。 1 - 群的小程序插件 2 - 群的二维码插件"
+      },
+      {
+        "name": "remark",
+        "type": "string",
+        "required": false,
+        "description": "联系方式的备注信息，用于助记，超过30个字符将被截断"
+      },
+      {
+        "name": "auto_create_room",
+        "type": "integer",
+        "required": false,
+        "description": "当群满了后，是否自动新建群。0-否；1-是。 默认为1"
+      },
+      {
+        "name": "room_base_name",
+        "type": "string",
+        "required": false,
+        "description": "自动建群的群名前缀，当auto_create_room为1时有效。最长40个utf8字符"
+      },
+      {
+        "name": "room_base_id",
+        "type": "integer",
+        "required": false,
+        "description": "自动建群的群起始序号，当auto_create_room为1时有效"
+      },
+      {
+        "name": "chat_id_list",
+        "type": "array",
+        "required": true,
+        "description": "使用该配置的客户群ID列表，支持5个。见[客户群ID获取方法](https://developer.work.weixin.qq.com/document/path/92229#19330)"
+      },
+      {
+        "name": "state",
+        "type": "string",
+        "required": false,
+        "description": "企业自定义的state参数，用于区分不同的入群渠道。不超过30个UTF-8字符 如果有设置此参数，在调用获取客户群详情接口时会返回每个群成员对应的该参数值，详见文末[附录2](https://developer.work.weixin.qq.com/document/path/92229#附录2：获取客户群详情，返回state参数)"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/get_join_way",
+    "method": "POST",
+    "summary": "获取客户群进群方式配置",
+    "description": "获取企业配置的群二维码或小程序按钮。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "config_id",
+        "type": "string",
+        "required": true,
+        "description": "联系方式的配置id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/update_join_way",
+    "method": "POST",
+    "summary": "更新客户群进群方式配置",
+    "description": "更新进群方式配置信息。注意：使用覆盖的方式更新。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "config_id",
+        "type": "string",
+        "required": true,
+        "description": "企业联系方式的配置id"
+      },
+      {
+        "name": "scene",
+        "type": "integer",
+        "required": true,
+        "description": "场景。 1 - 群的小程序插件 2 - 群的二维码插件"
+      },
+      {
+        "name": "remark",
+        "type": "string",
+        "required": true,
+        "description": "联系方式的备注信息，用于助记，超过30个字符将被截断"
+      },
+      {
+        "name": "auto_create_room",
+        "type": "integer",
+        "required": true,
+        "description": "当群满了后，是否自动新建群。0-否；1-是。 默认为1"
+      },
+      {
+        "name": "room_base_name",
+        "type": "string",
+        "required": true,
+        "description": "自动建群的群名前缀，当auto_create_room为1时有效。最长40个utf8字符"
+      },
+      {
+        "name": "room_base_id",
+        "type": "integer",
+        "required": true,
+        "description": "自动建群的群起始序号，当auto_create_room为1时有效"
+      },
+      {
+        "name": "chat_id_list",
+        "type": "array",
+        "required": true,
+        "description": "使用该配置的客户群ID列表，支持5个。见[客户群ID获取方法](https://developer.work.weixin.qq.com/document/path/92229#19330)"
+      },
+      {
+        "name": "state",
+        "type": "string",
+        "required": true,
+        "description": "企业自定义的state参数，用于区分不同的入群渠道。不超过30个UTF-8字符 如果有设置此参数，在调用获取客户群详情接口时会返回每个群成员对应的该参数值，详见文末[附录2](https://developer.work.weixin.qq.com/document/path/92229#附录2：获取客户群详情，返回state参数)"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/del_join_way",
+    "method": "POST",
+    "summary": "删除客户群进群方式配置",
+    "description": "{\n\t\"config_id\":\"42b34949e138eb6e027c123cba77faaa\"\n}",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "config_id",
+        "type": "string",
+        "required": true,
+        "description": "企业联系方式的配置id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/add_moment_task",
+    "method": "POST",
+    "summary": "企业发表内容到客户的朋友圈-创建发表任务",
+    "description": "企业和第三方应用可通过该接口创建客户朋友圈的发表任务。\n\n**可见范围说明**\n\nvisible_range，分以下几种情况：\n\n1. 若只指定sender_list，则可见的客户范围为该部分执行者的客户，目前执行者支持传userid与部门id列表，注意不在应用可见范围内的执行者会被忽略。\n2. 若只指定external_contact_list，即指定了可见该朋友圈的目标客户，此时会将该发表任务推给这些目标客户的应用可见范围内的跟进人。\n3. 若同时指定sender_list以及external_contact_list，会将该发表任务推送给sender_list指定的且在应用可见范围内的执行者，执行者发表后仅external_contact_list指定的客户可见。\n4. 若未指定visible_range，则可见客户的范围为该应用可见范围内执行者的客户，执行者为应用可见范围内所有成员。\n\n*注*：若指定external_contact_list列表，则该条朋友圈为部分可见；否则为公开\n\n**权限说明：**\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/95095#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95095#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95095#10013/第三步：获取access_token)）。\n- 自建应用调用，只会返回应用可见范围内用户的发送情况。\n- 第三方应用或代开发自建应用调用需要企业授权**客户朋友圈**下**发表到成员客户的朋友圈**的权限\n- 企业每分钟创建朋友圈的频率：10条/分钟",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "text",
+        "type": "object",
+        "required": false,
+        "description": "文本消息"
+      },
+      {
+        "name": "attachments",
+        "type": "array",
+        "required": false,
+        "description": "附件，最多支持9个图片类型，或者1个视频，或者1个链接。类型只能三选一，若传了不同类型，报错’invalid attachments msgtype’"
+      },
+      {
+        "name": "visible_range",
+        "type": "object",
+        "required": false,
+        "description": "指定的发表范围；若未指定，则表示执行者为应用可见范围内所有成员"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_moment_task_result",
+    "method": "GET",
+    "summary": "企业发表内容到客户的朋友圈-获取任务创建结果",
+    "description": "由于发表任务的创建是异步执行的，应用需要再调用该接口以获取创建的结果。\n\n权限说明：只能查询已经提交过的历史任务。\n\n文档ID: 25254\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93443\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93333\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "jobid",
+        "in": "query",
+        "required": true,
+        "description": "异步任务id，最大长度为64字节，由创建发表内容到客户朋友圈任务接口获取",
+        "example": "{{jobid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_moment_list",
+    "method": "POST",
+    "summary": "获取客户朋友圈全部的发表记录-获取企业全部的发表列表",
+    "description": "企业和第三方应用可通过该接口获取企业全部的发表内容。\n补充说明:\n\n朋友圈记录的起止时间间隔不能超过1个月\nweb管理端会展示企业成员所有已经发表的朋友圈（包括已经删除朋友圈），而API接口将不会返回已经删除的朋友圈记录\n\n权限说明：\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n自建应用调用，只会返回应用可见范围内用户的发送情况。\n第三方应用调用需要企业授权客户朋友圈下获取企业全部的发表记录的权限\n\n文档ID: 25254\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93443\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93333\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      },
+      {
+        "name": "start_time",
+        "type": "integer",
+        "required": true,
+        "description": "朋友圈记录开始时间。Unix时间戳"
+      },
+      {
+        "name": "creator",
+        "type": "string",
+        "required": false,
+        "description": "朋友圈创建人的userid"
+      },
+      {
+        "name": "filter_type",
+        "type": "integer",
+        "required": false,
+        "description": "朋友圈类型。0：企业发表 1：个人发表 2：所有，包括个人创建以及企业创建，默认情况下为所有类型"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "朋友圈记录结束时间。Unix时间戳"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值100，默认值100，超过最大值时取默认值"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_moment_task",
+    "method": "POST",
+    "summary": "获取客户朋友圈全部的发表记录-获取客户朋友圈企业发表的列表",
+    "description": "企业和第三方应用可通过该接口获取企业发表的朋友圈成员执行情况\n权限说明：\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n自建应用调用，只会返回应用可见范围内用户的发送情况。\n第三方应用调用需要企业授权客户朋友圈下获取企业全部的发表记录的权限\n\n文档ID: 25254\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93443\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93333\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "moment_id",
+        "type": "string",
+        "required": true,
+        "description": "朋友圈id,仅支持企业发表的朋友圈id"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值1000，默认值500，超过最大值时取默认值"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_moment_customer_list",
+    "method": "POST",
+    "summary": "获取客户朋友圈全部的发表记录-获取客户朋友圈发表时选择的可见范围",
+    "description": "企业和第三方应用可通过该接口获取客户朋友圈创建时，选择的客户可见范围\n权限说明：\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n自建应用调用，只会返回应用可见范围内用户的发送情况。\n第三方应用调用需要企业授权客户朋友圈下获取企业全部的发表记录的权限\n\n文档ID: 25254\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93443\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93333\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "moment_id",
+        "type": "string",
+        "required": true,
+        "description": "朋友圈id"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值1000，默认值500，超过最大值时取默认值"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "企业发表成员userid，如果是企业创建的朋友圈，可以通过获取客户朋友圈企业发表的列表获取已发表成员userid，如果是个人创建的朋友圈，创建人userid就是企业发表成员userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_moment_send_result",
+    "method": "POST",
+    "summary": "获取客户朋友圈全部的发表记录-获取客户朋友圈发表后的可见客户列表",
+    "description": "企业和第三方应用可通过该接口获取客户朋友圈发表后，可在微信朋友圈中查看的客户列表\n\n权限说明：\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n自建应用调用，只会返回应用可见范围内用户的发送情况。\n第三方应用调用需要企业授权客户朋友圈下获取企业全部的发表记录的权限\n\n\n\n文档ID: 25254\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93443\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93333\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "moment_id",
+        "type": "string",
+        "required": true,
+        "description": "朋友圈id"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值5000，默认值3000，超过最大值时取默认值"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "企业发表成员userid，如果是企业创建的朋友圈，可以通过获取客户朋友圈企业发表的列表获取已发表成员userid，如果是个人创建的朋友圈，创建人userid就是企业发表成员userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_moment_comments",
+    "method": "POST",
+    "summary": "获取客户朋友圈全部的发表记录-获取客户朋友圈的互动数据",
+    "description": "企业和第三方应用可通过此接口获取客户朋友圈的互动数据。\n\n文档ID: 25254\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93443\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93333\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "moment_id",
+        "type": "string",
+        "required": true,
+        "description": "朋友圈id"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "企业发表成员userid，如果是企业创建的朋友圈，可以通过获取客户朋友圈企业发表的列表获取已发表成员userid，如果是个人创建的朋友圈，创建人userid就是企业发表成员userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/moment_strategy/list",
+    "method": "POST",
+    "summary": "客户朋友圈规则组管理-获取规则组列表",
+    "description": "企业可通过此接口获取企业配置的所有客户朋友圈规则组id列表。\n\n\n\n文档ID: 32104\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94890\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "分页查询游标，首次调用可不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "分页大小,默认为1000，最大不超过1000"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/moment_strategy/get",
+    "method": "POST",
+    "summary": "客户朋友圈规则组管理-获取规则组详情",
+    "description": "\n文档ID: 32104\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94890\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "strategy_id",
+        "type": "integer",
+        "required": true,
+        "description": "规则组id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/moment_strategy/get_range",
+    "method": "POST",
+    "summary": "客户朋友圈规则组管理-获取规则组管理范围",
+    "description": "企业可通过此接口获取某个朋友圈规则组管理的成员和部门列表\n文档ID: 32104\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94890\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "分页游标"
+      },
+      {
+        "name": "strategy_id",
+        "type": "integer",
+        "required": true,
+        "description": "规则组id"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "每个分页的成员/部门节点数，默认为1000，最大为1000"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/moment_strategy/create",
+    "method": "POST",
+    "summary": "客户朋友圈规则组管理-创建新的规则组",
+    "description": "企业可通过此接口创建一个新的客户朋友圈规则组。该接口仅支持串行调用，请勿并发创建规则组。\n\n如果要创建的规则组具有父规则组，则其管理范围必须是父规则组的子集，且将完全继承父规则组的权限配置(privilege将被忽略)\n管理组的最大层级为5层\n每个管理组的管理范围内最多支持3000个节点\n\n文档ID: 32104\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94890\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "parent_id",
+        "type": "integer",
+        "required": true,
+        "description": "父规则组id"
+      },
+      {
+        "name": "strategy_name",
+        "type": "string",
+        "required": true,
+        "description": "规则组名称"
+      },
+      {
+        "name": "admin_list",
+        "type": "array",
+        "required": true,
+        "description": "规则组管理员userid列表，不可配置超级管理员，每个规则组最多可配置20个负责人"
+      },
+      {
+        "name": "privilege",
+        "type": "object",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "range",
+        "type": "array",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/moment_strategy/edit",
+    "method": "POST",
+    "summary": "客户朋友圈规则组管理-编辑规则组及其管理范围",
+    "description": "企业可通过此接口编辑规则组的基本信息和修改客户朋友圈规则组管理范围。该接口仅支持串行调用，请勿并发修改规则组。\n\n如果规则组具有父规则组，则其管理范围必须是父规则组的子集，且将完全继承父规则组的权限配置(privilege将被忽略)\n每个管理组的管理范围内最多支持3000个节点\n\n文档ID: 32104\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94890\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "strategy_id",
+        "type": "integer",
+        "required": true,
+        "description": "规则组id"
+      },
+      {
+        "name": "strategy_name",
+        "type": "string",
+        "required": false,
+        "description": "规则组名称"
+      },
+      {
+        "name": "admin_list",
+        "type": "array",
+        "required": false,
+        "description": "管理员列表，如果为空则不对负责人做编辑，如果有则覆盖旧的负责人列表"
+      },
+      {
+        "name": "privilege",
+        "type": "object",
+        "required": false,
+        "description": "权限配置，如果为空则不对权限做编辑，如果有则覆盖旧的权限配置"
+      },
+      {
+        "name": "range_add",
+        "type": "array",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "range_del",
+        "type": "array",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/moment_strategy/del",
+    "method": "POST",
+    "summary": "客户朋友圈规则组管理-删除规则组",
+    "description": "企业可通过此接口删除某个客户朋友圈规则组。\n\n文档ID: 32104\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94890\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "strategy_id",
+        "type": "integer",
+        "required": true,
+        "description": "规则组id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/cancel_moment_task",
+    "method": "GET",
+    "summary": "停止发表企业朋友圈",
+    "description": "企业和第三方应用可调用此接口，停止尚未发送的企业朋友圈发送任务。\n\n**权限说明：**\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/97616#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97616#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97616#10013/第三步：获取access_token)）。\n- 第三方应用或代开发自建应用调用需要企业授权**客户朋友圈**下**发表到成员客户的朋友圈**的权限\n\n注意，此接口无法撤回已经发表到客户朋友圈的信息。\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "moment_id",
+        "type": "string",
+        "required": true,
+        "description": "朋友圈id，可通过获取客户朋友圈企业发表的列表接口获取朋友圈企业发表的列表"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_groupmsg_list_v2",
+    "method": "POST",
+    "summary": "获取企业的全部群发记录-获取群发记录列表",
+    "description": "企业和第三方应用可通过此接口获取企业与成员的群发记录。\n\n补充说明:\n\n群发任务记录的起止时间间隔不能超过1个月\n3.1.6版本之前不支持多附件，请参考获取群发记录列表接口获取群发记录列表\n\n权限说明：\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n自建应用调用，只会返回应用可见范围内用户的发送情况。\n第三方应用调用需要企业授权客户联系下群发消息给客户和客户群的权限\n\n文档ID: 25429\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93439\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93338\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chat_type",
+        "type": "string",
+        "required": true,
+        "description": "群发任务的类型，默认为single，表示发送给客户，group表示发送给客户群"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      },
+      {
+        "name": "start_time",
+        "type": "integer",
+        "required": true,
+        "description": "群发任务记录开始时间"
+      },
+      {
+        "name": "creator",
+        "type": "string",
+        "required": false,
+        "description": "群发任务创建人企业账号id"
+      },
+      {
+        "name": "filter_type",
+        "type": "integer",
+        "required": false,
+        "description": "创建人类型。0：企业发表 1：个人发表 2：所有，包括个人创建以及企业创建，默认情况下为所有类型"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "群发任务记录结束时间"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值100，默认值50，超过最大值时取默认值"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_groupmsg_task",
+    "method": "POST",
+    "summary": "获取企业的全部群发记录-获取群发成员发送任务列表",
+    "description": "\n\n权限说明:\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n自建应用调用，只会返回应用可见范围内用户的发送情况。\n第三方应用调用需要企业授权客户联系下群发消息给客户和客户群的权限\n\n2020-11-17日之前创建的消息无发送任务列表，请通过获取企业群发成员执行结果接口获取群发结果\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值1000，默认值500，超过最大值时取默认值"
+      },
+      {
+        "name": "msgid",
+        "type": "string",
+        "required": true,
+        "description": "群发消息的id，通过获取群发记录列表接口返回"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_groupmsg_send_result",
+    "method": "POST",
+    "summary": "获取企业的全部群发记录-获取企业群发成员执行结果",
+    "description": "权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n自建应用调用，只会返回应用可见范围内用户的发送情况。\n第三方应用调用需要企业授权客户联系下群发消息给客户和客户群的权限\n\n若为客户群群发，由于用户还未选择群，所以不返回未发送记录，只返回已发送记录\n2020-11-17日之前创建的消息请通过获取企业群发成员执行结果接口获取群发结果\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值1000，默认值500，超过最大值时取默认值"
+      },
+      {
+        "name": "msgid",
+        "type": "string",
+        "required": true,
+        "description": "群发消息的id，通过获取群发记录列表接口返回"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "发送成员userid，通过获取群发成员发送任务列表接口返回"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/add_msg_template",
+    "method": "POST",
+    "summary": "创建企业群发",
+    "description": "企业跟第三方应用可通过此接口添加企业群发消息的任务并通知成员发送给相关客户或客户群。（注：企业微信终端需升级到2.7.5版本及以上）\n**注意：调用该接口并不会直接发送消息给客户/客户群，需要成员确认后才会执行发送（客服人员的企业微信需要升级到2.7.5及以上版本）**\n**旧接口[创建企业群发](https://developer.work.weixin.qq.com/document/path/92698#27708/)已经废弃，接口升级后支持发送视频文件，并且支持最多同时发送9个附件。**\n**仅会推送给最后跟客户进行聊天互动的企业成员。**\n每位客户/每个客户群每天可接收1条群发消息，**可以是企业统一创建发送的，也可以是成员自己创建发送的**；超过接收上限的客户/客户群将无法再收到群发消息。\n\n> \\* text和attachments不能同时为空\n\n- attachments中每个附件信息必须与msgtype一致，例如，msgtype指定为image，则需要填写image.pic_url或者image.media_id，否则会报错。\n- media_id和pic_url只需填写一个，两者同时填写时使用media_id，二者不可同时为空\n\n \n\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/92698#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/92698#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/92698#10013/第三步：获取access_token)）。\n- 自建应用只能给应用可见范围内的成员进行推送。\n- 第三方应用需具有“企业客户权限->客户联系->群发消息给客户和客户群”权限。\n- 当只提供sender参数时，相当于选取了这个成员所有的客户。\n- 注意：2019-8-1之后，取消了 “无法向未回复消息的客户发送企业群发消息” 的限制。",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chat_type",
+        "type": "string",
+        "required": false,
+        "description": "群发任务的类型，默认为single，表示发送给客户，group表示发送给客户群"
+      },
+      {
+        "name": "external_userid",
+        "type": "array",
+        "required": false,
+        "description": "客户的外部联系人id列表，仅在chat_type为single时有效，不可与sender同时为空，最多可传入1万个客户"
+      },
+      {
+        "name": "attachments",
+        "type": "array",
+        "required": false,
+        "description": "附件，最多支持添加9个附件"
+      },
+      {
+        "name": "sender",
+        "type": "string",
+        "required": false,
+        "description": "发送企业群发消息的成员userid，当类型为发送给客户群时必填"
+      },
+      {
+        "name": "text",
+        "type": "object",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "allow_select",
+        "type": "boolean",
+        "required": false,
+        "description": "是否允许成员在待发送客户列表中重新进行选择，默认为false"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/send_welcome_msg",
+    "method": "POST",
+    "summary": "发送新客户欢迎语",
+    "description": "企业微信在向企业推送添加外部联系人事件时，会额外返回一个welcome_code，企业以此为凭据调用接口，即可通过成员向新添加的客户发送个性化的欢迎语。\n为了保证用户体验以及避免滥用，企业仅可在收到相关事件后20秒内调用，且只可调用一次。\n如果企业已经在管理端为相关成员配置了可用的欢迎语，则推送添加外部联系人事件时不会返回welcome_code。\n每次添加新客户时可能有多个企业自建应用/第三方应用收到带有welcome_code的回调事件，但仅有最先调用的可以发送成功。后续调用将返回41051（externaluser has started chatting）错误，请用户根据实际使用需求，合理设置应用可见范围，避免冲突。\n旧接口发送新客户欢迎语已经废弃，接口升级后支持发送视频文件，并且最多支持同时发送9个附件\n\n\n\ntext和attachments不能同时为空；\ntext与附件信息可以同时发送，此时将会以多条消息的形式触达客户\nattachments中每个附件信息必须与msgtype一致，例如，msgtype指定为image，则需要填写image.pic_url或者image.media_id，否则会报错。\nmedia_id和pic_url只需填写一个，两者同时填写时使用media_id，二者不可同时为空。\n权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n第三方应用需要拥有“企业客户权限->客户联系->给客户发送欢迎语”权限\n企业成员需在应用的可见范围内\n\n文档ID: 16489\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92137\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92599\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "welcome_code",
+        "type": "string",
+        "required": true,
+        "description": "通过添加外部联系人事件推送给企业的发送欢迎语的凭证，有效期为20秒"
+      },
+      {
+        "name": "text",
+        "type": "object",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "attachments",
+        "type": "array",
+        "required": true,
+        "description": "附件，最多可添加9个附件"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/remind_groupmsg_send",
+    "method": "POST",
+    "summary": "提醒成员群发",
+    "description": "企业和第三方应用可调用此接口，重新触发群发通知，提醒成员完成群发任务，24小时内每个群发最多触发三次提醒。\n\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/97613#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97613#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97613#10013/第三步：获取access_token)）。\n- 自建应用调用，只会返回应用可见范围内用户的发送情况。\n- 第三方应用调用需要企业授权**客户联系**下**群发消息给客户和客户群**的权限",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "msgid",
+        "type": "string",
+        "required": true,
+        "description": "群发消息的id，通过获取群发记录列表接口返回"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/cancel_groupmsg_send",
+    "method": "POST",
+    "summary": "停止企业群发",
+    "description": "企业和第三方应用可调用此接口，停止无需成员继续发送的企业群发\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/97614#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97614#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97614#10013/第三步：获取access_token)）。\n- 自建应用调用，只会返回应用可见范围内用户的发送情况。\n- 第三方应用调用需要企业授权**客户联系**下**群发消息给客户和客户群**的权限\n\n注意，此接口无法撤回已经群发给客户的消息。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "msgid",
+        "type": "string",
+        "required": true,
+        "description": "群发消息的id，通过获取群发记录列表接口返回"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/statistic",
+    "method": "POST",
+    "summary": "获取「群聊数据统计」数据-按群主聚合的方式",
+    "description": "\n文档ID: 19418\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92133\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93476\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "day_begin_time",
+        "type": "integer",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "day_end_time",
+        "type": "integer",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "owner_filter",
+        "type": "object",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "order_by",
+        "type": "integer",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "order_asc",
+        "type": "integer",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "offset",
+        "type": "integer",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/statistic_group_by_day",
+    "method": "POST",
+    "summary": "获取「群聊数据统计」数据-按自然日聚合的方式",
+    "description": "\n文档ID: 19418\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92133\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93476\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_user_behavior_data",
+    "method": "POST",
+    "summary": "获取「联系客户统计」数据",
+    "description": "\n文档ID: 16392\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92132\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92275\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "start_time",
+        "type": "integer",
+        "required": true,
+        "description": "数据起始时间"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "数据结束时间"
+      },
+      {
+        "name": "partyid",
+        "type": "array",
+        "required": false,
+        "description": "部门ID列表，最多100个"
+      },
+      {
+        "name": "userid",
+        "type": "array",
+        "required": false,
+        "description": "成员ID列表，最多100个"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/add_product_album",
+    "method": "POST",
+    "summary": "创建商品图册",
+    "description": "企业和第三方应用可以通过此接口增加商品\n\n权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n第三方应用或代开发自建应用调用需要企业授权客户联系下管理商品图册的权限\n\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/95096",
+    "tags": [
+      "企业内部开发",
+      "服务端API"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{ACCESS_TOKEN}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "description",
+        "type": "string",
+        "required": true,
+        "description": "商品的名称、特色等;不超过300个字"
+      },
+      {
+        "name": "price",
+        "type": "integer",
+        "required": true,
+        "description": "商品的价格，单位为分；最大不超过5万元"
+      },
+      {
+        "name": "product_sn",
+        "type": "string",
+        "required": false,
+        "description": "商品编码；不超过128个字节；只能输入数字和字母"
+      },
+      {
+        "name": "attachments",
+        "type": "array",
+        "required": true,
+        "description": "附件类型，仅支持image，最多不超过9个附件"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_product_album",
+    "method": "POST",
+    "summary": "获取商品图册",
+    "description": "企业和第三方应用可以通过此接口增加商品\n\n权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n第三方应用或代开发自建应用调用需要企业授权客户联系下管理商品图册的权限\n可获取企业内所有企业级的商品图册\n\n\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/95096",
+    "tags": [
+      "企业内部开发",
+      "服务端API"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{ACCESS_TOKEN}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "product_id",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/delete_product_album",
+    "method": "POST",
+    "summary": "删除商品图册",
+    "description": "企业和第三方应用可以通过此接口删除商品信息\n\n权限说明:\n- 企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n- 第三方应用或代开发自建应用调用需要企业授权客户联系下管理商品图册的权限\n- 应用只可删除应用自己创建的商品图册；客户联系系统应用可删除所有商品图册\n\n\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/95096",
+    "tags": [
+      "企业内部开发",
+      "服务端API"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{ACCESS_TOKEN}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "product_id",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_product_album_list",
+    "method": "POST",
+    "summary": "获取商品图册列表",
+    "description": "企业和第三方应用可以通过此接口导出商品\n\n权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n自建应用调用，只会返回应用可见范围内用户的情况。\n第三方应用或代开发自建应用调用需要企业授权客户联系下管理商品图册的权限\n\n\n权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n第三方应用或代开发自建应用调用需要企业授权客户联系下管理商品图册的权限\n可获取企业内所有企业级的商品图册\n\n\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/95096",
+    "tags": [
+      "企业内部开发",
+      "服务端API"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{ACCESS_TOKEN}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": true,
+        "description": "返回的最大记录数，整型，最大值100，默认值50，超过最大值时取默认值"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": true,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/update_product_album",
+    "method": "POST",
+    "summary": "编辑商品图册",
+    "description": "企业和第三方应用可以通过此接口修改商品信息\n\n\n注：除product_id外，需要更新的字段才填，不需更新的字段可不填。\n\n**权限说明**:\n- 企业需要使用[“客户联系”secret](https://open.work.weixin.qq.com/api/doc/90000/90135/95096#13473/开始开发)或配置到“[可调用应用](https://open.work.weixin.qq.com/api/doc/90000/90135/95096#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://open.work.weixin.qq.com/api/doc/90000/90135/95096#10013/第三步：获取access_token)）。\n- 第三方应用或代开发自建应用调用需要企业授权**客户联系**下**管理商品图册**的权限\n- 应用只修改应用自己创建的商品图册；客户联系系统应用可修改所有商品图册\n\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/95096",
+    "tags": [
+      "企业内部开发",
+      "服务端API"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{ACCESS_TOKEN}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "description",
+        "type": "string",
+        "required": true,
+        "description": "商品的名称、特色等;不超过300个字"
+      },
+      {
+        "name": "product_id",
+        "type": "string",
+        "required": true,
+        "description": "商品id"
+      },
+      {
+        "name": "price",
+        "type": "integer",
+        "required": true,
+        "description": "商品的价格，单位为分；最大不超过5万元"
+      },
+      {
+        "name": "product_sn",
+        "type": "string",
+        "required": false,
+        "description": "商品编码；不超过128个字节；只能输入数字和字母"
+      },
+      {
+        "name": "attachments",
+        "type": "array",
+        "required": true,
+        "description": "附件类型，仅支持image，最多不超过9个附件"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/add_intercept_rule",
+    "method": "POST",
+    "summary": "管理聊天敏感词-新建敏感词规则",
+    "description": "企业和第三方应用可以通过此接口新建敏感词规则\n注：企业敏感词规则条数上限为100个。\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/95130#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95130#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95130#10013/第三步：获取access_token)）。\n- 第三方应用或者代开发自建应用调用需要企业授权**客户联系**下**管理敏感词**的权限",
+    "tags": [
+      "企业内部开发",
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "rule_name",
+        "type": "string",
+        "required": true,
+        "description": "规则名称，长度1~20个utf8字符"
+      },
+      {
+        "name": "applicable_range",
+        "type": "object",
+        "required": true,
+        "description": "附件类型，仅支持image，userid与department不能同时为不填"
+      },
+      {
+        "name": "word_list",
+        "type": "array",
+        "required": true,
+        "description": "敏感词列表，敏感词长度1~32个utf8字符，列表大小不能超过300个"
+      },
+      {
+        "name": "intercept_type",
+        "type": "integer",
+        "required": true,
+        "description": "拦截方式，1:警告并拦截发送；2:仅发警告"
+      },
+      {
+        "name": "semantics_list",
+        "type": "array",
+        "required": false,
+        "description": "额外的拦截语义规则，1：手机号、2：邮箱地:、3：红包"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_intercept_rule_list",
+    "method": "GET",
+    "summary": "管理聊天敏感词-获取敏感词规则列表",
+    "description": "企业和第三方应用可以通过此接口获取敏感词规则列表\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/95130#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95130#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95130#10013/第三步：获取access_token)）。\n- 第三方应用或者代开发自建应用调用需要企业授权**客户联系**下**管理敏感词**的权限\n- 可获取企业所有敏感词规则",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_intercept_rule",
+    "method": "POST",
+    "summary": "管理聊天敏感词-获取敏感词规则详情",
+    "description": "企业和第三方应用可以通过此接口获取敏感词规则详情\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/95130#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95130#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95130#10013/第三步：获取access_token)）。\n- 第三方应用或者代开发自建应用调用需要企业授权**客户联系**下**管理敏感词**的权限\n- 可获取企业所有敏感词规则\n\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "rule_id",
+        "type": "string",
+        "required": true,
+        "description": "规则id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/update_intercept_rule",
+    "method": "POST",
+    "summary": "管理聊天敏感词-修改敏感词规则",
+    "description": "企业和第三方应用可以通过此接口修改敏感词规则\n> 注：除rule_id外，需要更新的字段才填，不需更新的字段可不填。\n\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/95130#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95130#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95130#10013/第三步：获取access_token)）。\n- 第三方应用或者代开发自建应用调用需要企业授权**客户联系**下**管理敏感词**的权限\n- 应用只可修改应用自己创建的敏感词规则；客户联系系统应用可修改所有规则",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "rule_id",
+        "type": "string",
+        "required": true,
+        "description": "规则id"
+      },
+      {
+        "name": "rule_name",
+        "type": "string",
+        "required": false,
+        "description": "规则名称，长度1~20个utf8字符"
+      },
+      {
+        "name": "word_list",
+        "type": "array",
+        "required": false,
+        "description": "敏感词列表，敏感词长度1~32个utf8字符，列表大小不能超过300个；若为空忽略该字段"
+      },
+      {
+        "name": "extra_rule",
+        "type": "object",
+        "required": false,
+        "description": "额外的规则"
+      },
+      {
+        "name": "remove_applicable_range",
+        "type": "object",
+        "required": false,
+        "description": "需要删除的使用范围"
+      },
+      {
+        "name": "intercept_type",
+        "type": "integer",
+        "required": false,
+        "description": "拦截方式，1:警告并拦截发送；2:仅发警告"
+      },
+      {
+        "name": "add_applicable_range",
+        "type": "object",
+        "required": false,
+        "description": "需要新增的使用范围"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/del_intercept_rule",
+    "method": "POST",
+    "summary": "管理聊天敏感词 删除敏感词规则",
+    "description": "企业和第三方应用可以通过此接口修改敏感词规则\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/95130#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95130#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95130#10013/第三步：获取access_token)）。\n- 第三方应用或者代开发自建应用调用需要企业授权**客户联系**下**管理敏感词**的权限\n- 应用只可删除应用自己创建的敏感词规则；客户联系系统应用可删除所有规则",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "rule_id",
+        "type": "string",
+        "required": true,
+        "description": "规则id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/message/send",
+    "method": "POST",
+    "summary": "发送「学校通知」",
+    "description": "学校可以通过此接口来给家长发送不同类型的学校通知，来满足多种场景下的学校通知需求。目前支持的消息类型为文本、图片、语音、视频、文件、图文。\n> 各个消息类型的具体POST格式参考以下文档。\n> 支持id转译，将userid/部门id转成对应的企业通讯录内部的用户名/部门名，目前仅**文本/图文/图文（mpnews）/小程序消息**这四种消息类型的**部分字段**支持。具体支持的范围和语法，请查看附录[id转译说明](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#10167/id转译说明)。\n> 支持重复消息检查，当指定 `\"enable_duplicate_check\": 1`开启: 表示在一定时间间隔内，同样内容（请求json）的消息，不会重复收到；时间间隔可通过`duplicate_check_interval`指定，默认`1800秒`。\n\n**权限说明：**\n\n- 学校管理员需要将应用配置在「家长可使用的应用」才可调用\n\n> 如果部分接收人无权限或不存在，发送仍然执行，但会返回无效的部分（inavlid_external_user/invalid_parent_userid/invalid_student_userid/invalid_party）。\n\n## 消息类型\n\n### 文本消息\n\n**请求示例：**\n\n```\n{    \"to_external_user\" : [\"external_userid1\", \"external_userid2\"],    \"to_parent_userid\": [\"parent_userid1\", \"parent_userid2\"],    \"to_student_userid\": [\"student_userid1\", \"student_userid2\"],    \"to_party\": [\"partyid1\", \"partyid2\"],    \"toall\" : 0,    \"msgtype\" : \"text\",    \"agentid\" : 1,    \"text\" : {        \"content\" : \"你的快递已到，请携带工卡前往邮件中心领取。\\n出发前可查看<a href=\\\"http://work.weixin.qq.com\\\">邮件中心视频实况</a>，聪明避开排队。\"    },    \"enable_id_trans\": 0,    \"enable_duplicate_check\": 0,    \"duplicate_check_interval\": 1800}\n```\n\n**参数说明：**\n\n| 参数                     | 是否必须 | 说明                                                         |\n| ------------------------ | -------- | ------------------------------------------------------------ |\n| to_external_user         | 否       | [已关注「学校通知」的家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#17388)，即将废弃（最多支持1000个） |\n| to_parent_userid         | 否       | [家校通讯录家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)（最多支持1000个） |\n| to_student_userid        | 否       | [家校通讯录学生列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)，表示发给学生的所有家长（最多支持1000个） |\n| to_party                 | 否       | [家校通讯录部门列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18840)，表示发给班级的所有家长（最多支持100个） |\n| toall                    | 否       | 1表示发送给学校的所有家长，默认为0                           |\n| msgtype                  | 是       | 消息类型，此时固定为：text                                   |\n| agentid                  | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| content                  | 是       | 消息内容，最长不超过2048个字节**（支持id转译）**             |\n| enable_id_trans          | 否       | 表示是否开启id转译，0表示否，1表示是，默认0                  |\n| enable_duplicate_check   | 否       | 表示是否开启重复消息检查，0表示否，1表示是，默认0            |\n| duplicate_check_interval | 否       | 表示是否重复消息检查的时间间隔，默认1800s，最大不超过4小时   |\n\n### 图片消息\n\n**请求示例：**\n\n```\n{    \"to_external_user\" : [\"external_userid1\", \"external_userid2\"],    \"to_parent_userid\": [\"parent_userid1\", \"parent_userid2\"],    \"to_student_userid\": [\"student_userid1\", \"student_userid2\"],    \"to_party\": [\"partyid1\", \"partyid2\"],    \"toall\" : 0,    \"msgtype\" : \"image\",    \"agentid\" : 1,    \"image\" : {        \"media_id\" : \"MEDIA_ID\"    },    \"enable_duplicate_check\": 0,    \"duplicate_check_interval\": 1800}\n```\n\n**请求参数：**\n\n| 参数                     | 是否必须 | 说明                                                         |\n| ------------------------ | -------- | ------------------------------------------------------------ |\n| to_external_user         | 否       | [已关注「学校通知」的家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#17388)，即将废弃（最多支持1000个） |\n| to_parent_userid         | 否       | [家校通讯录家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)（最多支持1000个） |\n| to_student_userid        | 否       | [家校通讯录学生列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)，表示发给学生的所有家长（最多支持1000个） |\n| to_party                 | 否       | [家校通讯录部门列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18840)，表示发给班级的所有家长（最多支持100个） |\n| toall                    | 否       | 1表示发送给学校的所有家长，默认为0                           |\n| msgtype                  | 是       | 消息类型，此时固定为：image                                  |\n| agentid                  | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| media_id                 | 是       | 图片媒体文件id，可以调用上传临时素材接口获取                 |\n| enable_duplicate_check   | 否       | 表示是否开启重复消息检查，0表示否，1表示是，默认0            |\n| duplicate_check_interval | 否       | 表示是否重复消息检查的时间间隔，默认1800s，最大不超过4小时   |\n\n### 语音消息\n\n**请求示例：**\n\n```\n{    \"to_external_user\" : [\"external_userid1\", \"external_userid2\"],    \"to_parent_userid\": [\"parent_userid1\", \"parent_userid2\"],    \"to_student_userid\": [\"student_userid1\", \"student_userid2\"],    \"to_party\": [\"partyid1\", \"partyid2\"],    \"toall\" : 0,    \"msgtype\" : \"voice\",    \"agentid\" : 1,    \"voice\" : {        \"media_id\" : \"MEDIA_ID\"    },    \"enable_duplicate_check\": 0,    \"duplicate_check_interval\": 1800}\n```\n\n**参数说明：**\n\n| 参数                     | 是否必须 | 说明                                                         |\n| ------------------------ | -------- | ------------------------------------------------------------ |\n| to_external_user         | 否       | [已关注「学校通知」的家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#17388)，即将废弃（最多支持1000个） |\n| to_parent_userid         | 否       | [家校通讯录家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)（最多支持1000个） |\n| to_student_userid        | 否       | [家校通讯录学生列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)，表示发给学生的所有家长（最多支持1000个） |\n| to_party                 | 否       | [家校通讯录部门列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18840)，表示发给班级的所有家长（最多支持100个） |\n| toall                    | 否       | 1表示发送给学校的所有家长，默认为0                           |\n| msgtype                  | 是       | 消息类型，此时固定为：voice                                  |\n| agentid                  | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| media_id                 | 是       | 语音文件id，可以调用上传临时素材接口获取                     |\n| enable_duplicate_check   | 否       | 表示是否开启重复消息检查，0表示否，1表示是，默认0            |\n| duplicate_check_interval | 否       | 表示是否重复消息检查的时间间隔，默认1800s，最大不超过4小时   |\n\n### 视频消息\n\n**请求示例：**\n\n```\n{    \"to_external_user\" : [\"external_userid1\", \"external_userid2\"],    \"to_parent_userid\": [\"parent_userid1\", \"parent_userid2\"],    \"to_student_userid\": [\"student_userid1\", \"student_userid2\"],    \"to_party\": [\"partyid1\", \"partyid2\"],    \"toall\" : 0,    \"msgtype\" : \"video\",    \"agentid\" : 1,    \"video\" : {        \"media_id\" : \"MEDIA_ID\",        \"title\" : \"Title\",       \"description\" : \"Description\"    },    \"enable_duplicate_check\": 0,    \"duplicate_check_interval\": 1800}\n```\n\n**参数说明：**\n\n| 参数                     | 是否必须 | 说明                                                         |\n| ------------------------ | -------- | ------------------------------------------------------------ |\n| to_external_user         | 否       | [已关注「学校通知」的家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#17388)，即将废弃（最多支持1000个） |\n| to_parent_userid         | 否       | [家校通讯录家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)（最多支持1000个） |\n| to_student_userid        | 否       | [家校通讯录学生列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)，表示发给学生的所有家长（最多支持1000个） |\n| to_party                 | 否       | [家校通讯录部门列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18840)，表示发给班级的所有家长（最多支持100个） |\n| toall                    | 否       | 1表示发送给学校的所有家长，默认为0                           |\n| msgtype                  | 是       | 消息类型，此时固定为：video                                  |\n| agentid                  | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| media_id                 | 是       | 视频媒体文件id，可以调用上传临时素材接口获取                 |\n| title                    | 否       | 视频消息的标题，不超过128个字节，超过会自动截断              |\n| description              | 否       | 视频消息的描述，不超过512个字节，超过会自动截断              |\n| enable_duplicate_check   | 否       | 表示是否开启重复消息检查，0表示否，1表示是，默认0            |\n| duplicate_check_interval | 否       | 表示是否重复消息检查的时间间隔，默认1800s，最大不超过4小时   |\n\n### 文件消息\n\n**请求示例：**\n\n```\n{    \"to_external_user\" : [\"external_userid1\", \"external_userid2\"],    \"to_parent_userid\": [\"parent_userid1\", \"parent_userid2\"],    \"to_student_userid\": [\"student_userid1\", \"student_userid2\"],    \"to_party\": [\"partyid1\", \"partyid2\"],    \"toall\" : 0,    \"msgtype\" : \"file\",    \"agentid\" : 1,    \"file\" : {        \"media_id\" : \"1Yv-zXfHjSjU-7LH-GwtYqDGS-zz6w22KmWAT5COgP7o\"    },    \"enable_duplicate_check\": 0,    \"duplicate_check_interval\": 1800}\n```\n\n**参数说明：**\n\n| 参数                     | 是否必须 | 说明                                                         |\n| ------------------------ | -------- | ------------------------------------------------------------ |\n| to_external_user         | 否       | [已关注「学校通知」的家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#17388)（最多支持1000个） |\n| to_parent_userid         | 否       | [家校通讯录家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)（最多支持1000个） |\n| to_student_userid        | 否       | [家校通讯录学生列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)，表示发给学生的所有家长（最多支持1000个） |\n| to_party                 | 否       | [家校通讯录部门列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18840)，表示发给班级的所有家长（最多支持100个） |\n| toall                    | 否       | 1表示发送给学校的所有家长，默认为0                           |\n| msgtype                  | 是       | 消息类型，此时固定为：file                                   |\n| agentid                  | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| media_id                 | 是       | 文件id，可以调用上传临时素材接口获取                         |\n| enable_duplicate_check   | 否       | 表示是否开启重复消息检查，0表示否，1表示是，默认0            |\n| duplicate_check_interval | 否       | 表示是否重复消息检查的时间间隔，默认1800s，最大不超过4小时   |\n\n**文件消息展现：**\n![img](https://cdn3.apifox.cn/markdown-img/202110/08/202300-INWhcA.jpeg?imageslim)\n\n### 图文消息\n\n**请求示例：**\n\n```\n{   \"to_external_user\" : [\"external_userid1\", \"external_userid2\"],   \"to_parent_userid\": [\"parent_userid1\", \"parent_userid2\"],   \"to_student_userid\": [\"student_userid1\", \"student_userid2\"],   \"to_party\": [\"partyid1\", \"partyid2\"],   \"toall\" : 0,   \"msgtype\" : \"news\",   \"agentid\" : 1,   \"news\" : {       \"articles\" : [           {               \"title\" : \"中秋节礼品领取\",               \"description\" : \"今年中秋节公司有豪礼相送\",               \"url\" : \"URL\",               \"picurl\" : \"http://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png\"           }        ]   },   \"enable_id_trans\": 0,   \"enable_duplicate_check\": 0,   \"duplicate_check_interval\": 1800}\n```\n\n**参数说明：**\n\n| 参数                     | 是否必须 | 说明                                                         |\n| ------------------------ | -------- | ------------------------------------------------------------ |\n| to_external_user         | 否       | [已关注「学校通知」的家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#17388)，即将废弃（最多支持1000个） |\n| to_parent_userid         | 否       | [家校通讯录家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)（最多支持1000个） |\n| to_student_userid        | 否       | [家校通讯录学生列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)，表示发给学生的所有家长（最多支持1000个） |\n| to_party                 | 否       | [家校通讯录部门列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18840)，表示发给班级的所有家长（最多支持100个） |\n| toall                    | 否       | 1表示发送给学校的所有家长，默认为0                           |\n| msgtype                  | 是       | 消息类型，此时固定为：news                                   |\n| agentid                  | 是       | 企业应用的id，整型。企业内部开发，可在应用的设置页面查看；第三方服务商，可通过接口 [获取企业授权信息](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#10975/获取企业授权信息) 获取该参数值 |\n| articles                 | 是       | 图文消息，一个图文消息支持1到8条图文                         |\n| title                    | 是       | 标题，不超过128个字节，超过会自动截断**（支持id转译）**      |\n| description              | 否       | 描述，不超过512个字节，超过会自动截断**（支持id转译）**      |\n| url                      | 是       | 点击后跳转的链接。                                           |\n| picurl                   | 否       | 图文消息的图片链接，支持JPG、PNG格式，较好的效果为大图 1068*455，小图150*150。 |\n| enable_id_trans          | 否       | 表示是否开启id转译，0表示否，1表示是，默认0                  |\n| enable_duplicate_check   | 否       | 表示是否开启重复消息检查，0表示否，1表示是，默认0            |\n| duplicate_check_interval | 否       | 表示是否重复消息检查的时间间隔，默认1800s，最大不超过4小时   |\n\n**图文消息展现：**\n![img](https://cdn3.apifox.cn/markdown-img/202110/08/202300-AJEoRQ.png?imageslim)\n\n### 图文消息（mpnews）\n\n> mpnews类型的图文消息，跟普通的图文消息一致，唯一的差异是图文内容存储在企业微信。\n> 多次发送mpnews，会被认为是不同的图文，阅读、点赞的统计会被分开计算。\n\n**请求示例：**\n\n```\n{   \"to_external_user\" : [\"external_userid1\", \"external_userid2\"],   \"to_parent_userid\": [\"parent_userid1\", \"parent_userid2\"],   \"to_student_userid\": [\"student_userid1\", \"student_userid2\"],   \"to_party\": [\"partyid1\", \"partyid2\"],   \"toall\" : 0,   \"msgtype\" : \"mpnews\",   \"agentid\" : 1,   \"mpnews\" : {       \"articles\":[           {               \"title\": \"Title\",                \"thumb_media_id\": \"MEDIA_ID\",               \"author\": \"Author\",               \"content_source_url\": \"URL\",               \"content\": \"Content\",               \"digest\": \"Digest description\"            }       ]   },   \"enable_id_trans\": 0,   \"enable_duplicate_check\": 0,   \"duplicate_check_interval\": 1800}\n```\n\n**参数说明：**\n\n| 参数                     | 是否必须 | 说明                                                         |\n| ------------------------ | -------- | ------------------------------------------------------------ |\n| to_external_user         | 否       | [已关注「学校通知」的家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#17388)，即将废弃（最多支持1000个） |\n| to_parent_userid         | 否       | [家校通讯录家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)（最多支持1000个） |\n| to_student_userid        | 否       | [家校通讯录学生列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)，表示发给学生的所有家长（最多支持1000个） |\n| to_party                 | 否       | [家校通讯录部门列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18840)，表示发给班级的所有家长（最多支持100个） |\n| toall                    | 否       | 1表示发送给学校的所有家长，默认为0                           |\n| msgtype                  | 是       | 消息类型，此时固定为：mpnews                                 |\n| agentid                  | 是       | 企业应用的id，整型。企业内部开发，可在应用的设置页面查看；第三方服务商，可通过接口 [获取企业授权信息](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#10975/获取企业授权信息) 获取该参数值 |\n| articles                 | 是       | 图文消息，一个图文消息支持1到8条图文                         |\n| title                    | 是       | 标题，不超过128个字节，超过会自动截断 **（支持id转译）**     |\n| thumb_media_id           | 是       | 图文消息缩略图的media_id, 可以通过[素材管理](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#10112)接口获得。此处thumb_media_id即上传接口返回的media_id |\n| author                   | 否       | 图文消息的作者，不超过64个字节                               |\n| content_source_url       | 否       | 图文消息点击“阅读原文”之后的页面链接                         |\n| content                  | 是       | 图文消息的内容，支持html标签，不超过666 K个字节 **（支持id转译）** |\n| digest                   | 否       | 图文消息的描述，不超过512个字节，超过会自动截断 **（支持id转译）** |\n| enable_id_trans          | 否       | 表示是否开启id转译，0表示否，1表示是，默认0                  |\n| enable_duplicate_check   | 否       | 表示是否开启重复消息检查，0表示否，1表示是，默认0            |\n| duplicate_check_interval | 否       | 表示是否重复消息检查的时间间隔，默认1800s，最大不超过4小时   |\n\n### 小程序消息\n\n**请求示例：**\n\n```\n{   \"to_external_user\" : [\"external_userid1\", \"external_userid2\"],   \"to_parent_userid\": [\"parent_userid1\", \"parent_userid2\"],   \"to_student_userid\": [\"student_userid1\", \"student_userid2\"],   \"to_party\": [\"partyid1\", \"partyid2\"],   \"toall\" : 0,   \"agentid\" : 1,   \"msgtype\" : \"miniprogram\",   \"miniprogram\" : {       \"appid\": \"APPID\",       \"title\": \"欢迎报名夏令营\",       \"thumb_media_id\": \"MEDIA_ID\",       \"pagepath\": \"PAGE_PATH\"   },   \"enable_id_trans\": 0,   \"enable_duplicate_check\": 0,   \"duplicate_check_interval\": 1800}\n```\n\n**参数说明：**\n\n| 参数                     | 是否必须 | 说明                                                         |\n| ------------------------ | -------- | ------------------------------------------------------------ |\n| to_external_user         | 否       | [已关注「学校通知」的家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#17388)，即将废弃（最多支持1000个） |\n| to_parent_userid         | 否       | [家校通讯录家长列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)（最多支持1000个） |\n| to_student_userid        | 否       | [家校通讯录学生列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18819)（最多支持1000个） |\n| to_party                 | 否       | [家校通讯录部门列表](https://open.work.weixin.qq.com/api/doc/90000/90135/91608#18840)（最多支持100个） |\n| toall                    | 否       | 1表示发送给学校的所有家长，默认为0                           |\n| msgtype                  | 是       | 消息类型，此时固定为：miniprogram                            |\n| agentid                  | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| appid                    | 是       | 小程序appid，必须是关联到企业的小程序应用                    |\n| title                    | 否       | 小程序消息标题，最多64个字节，超过会自动截断**（支持id转译）** |\n| thumb_media_id           | 是       | 小程序消息封面的mediaid，封面图建议尺寸为520*416             |\n| pagepath                 | 是       | 点击消息卡片后进入的小程序页面路径                           |\n| enable_id_trans          | 否       | 表示是否开启id转译，0表示否，1表示是，默认0                  |\n| enable_duplicate_check   | 否       | 表示是否开启重复消息检查，0表示否，1表示是，默认0            |\n| duplicate_check_interval | 否       | 表示是否重复消息检查的时间间隔，默认1800s，最大不超过4小时   |\n\n**小程序消息展现：**\n![img](https://cdn3.apifox.cn/markdown-img/202110/08/202300-GcuUPJ.png?imageslim)\n\n\n文档ID: 16504\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/91609\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92291\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92321\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_subscribe_qr_code",
+    "method": "GET",
+    "summary": "获取「学校通知」二维码",
+    "description": "学校可通过此接口获取「学校通知」二维码，家长可通过扫描此二维码关注「学校通知」并接收学校推送的消息。\n\n权限说明：学校需要使用“家校沟通”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用权限。 企业必须完成验证才可调用此接口，否则返回43009(企业需要验证)错误码。\n\n文档ID: 17427\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92197\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92320\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/set_subscribe_mode",
+    "method": "POST",
+    "summary": "管理「学校通知」的关注模式-设置关注「学校通知」的模式",
+    "description": "可通过此接口修改家长关注「学校通知」的模式：“可扫码填写资料加入”或“禁止扫码填写资料加入”\n\n权限说明：\n\n企业需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）；\n第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 17929\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92290\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92318\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "subscribe_mode",
+        "type": "integer",
+        "required": true,
+        "description": "关注模式, 1:可扫码填写资料加入, 2:禁止扫码填写资料加入"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_subscribe_mode",
+    "method": "GET",
+    "summary": "管理「学校通知」的关注模式-获取关注「学校通知」的模式",
+    "description": "可通过此接口获取家长关注「学校通知」的模式：“可扫码填写资料加入”或“禁止扫码填写资料加入”\n\n权限说明：\n\n企业需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）；\n第三方应用需拥有「家校沟通」使用权限。\n\n文档ID: 17929\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92290\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92318\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/convert_to_openid",
+    "method": "POST",
+    "summary": "外部联系人openid转换",
+    "description": "企业和服务商可通过此接口，将微信外部联系人的userid（如何获取?）转为微信openid，用于调用支付相关接口。暂不支持企业微信外部联系人（ExternalUserid为wo开头）的userid转openid。\n\n\n文档ID: 18820\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92292\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92323\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "external_userid",
+        "type": "string",
+        "required": true,
+        "description": "外部联系人的userid，注意不是企业成员的帐号"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/get_new_external_userid",
+    "method": "POST",
+    "summary": "external_userid的转换-转换客户external_userid",
+    "description": "将企业主体下的external_userid转换为服务商主体下的external_userid。\n\n权限说明：\n\n仅代开发自建应用或第三方应用可调用\n客户联系和家校场景中，external_userid对应的跟进人需要在应用可见范围内\n微信客服场景中，仅支持48小时内客服会话的external_userid\n若是第三方应用且已设置externaluserid迁移完成，禁止调用本接口\n\n如果传入了服务商主体下的external_userid，则原样返回。\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "代开发自建应用或第三方应用的接口凭证，服务商可通过“获取企业access_token”获得此调用凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "external_userid_list",
+        "type": "array",
+        "required": true,
+        "description": "企业主体下的external_userid列表，建议200个，最多不超过1000个"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/groupchat/get_new_external_userid",
+    "method": "POST",
+    "summary": "external_userid的转换-转换客户群成员external_userid",
+    "description": "[转换客户external_userid](https://developer.work.weixin.qq.com/document/path/97063#转换客户external-userid)接口不支持客户群的场景，如果需要转换客户群中无好友关系的群成员external_userid，需要调用本接口，调用时需要传入客户群的chat_id。\n\n权限说明：\n\n仅代开发自建应用或第三方应用可调用\n客户群的群主需要在应用可见范围内\n若是第三方应用且已设置externaluserid迁移完成，禁止调用本接口\n\n如果传入了新的external_userid，则原样返回。\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "代开发自建应用或第三方应用的接口凭证，服务商可通过“获取企业access_token”获得此调用凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chat_id",
+        "type": "string",
+        "required": true,
+        "description": "客户群ID"
+      },
+      {
+        "name": "external_userid_list",
+        "type": "array",
+        "required": true,
+        "description": "企业主体下的external_userid列表，建议200个，最多不超过1000个"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/externalcontact/unionid_to_external_userid",
+    "method": "POST",
+    "summary": "企业主体unionid转换为第三方external_userid",
+    "description": "针对服务商为企业代开发微信小程序的场景，服务商可通过此接口，将**微信**客户的unionid转为external_userid。\n\n> 服务商代开发小程序指企业使用的小程序为企业主体的，非服务商主体的小程序。\n> 场景：企业客户在微信端从企业主体的小程序（非服务商应用）登录，同时企业在企业微信安装了服务商的第三方应用或代开发应用，服务商可以调用该接口将登录用户的unionid转换为服务商全局唯一的外部联系人id\n> ![img](https://wework.qpic.cn/wwpic/90118_Pey1jdaGRY2hMa0_1631676549/0)\n\n**权限说明：**\n\n> 仅认证企业可调用\n> unionid（即微信开放平台账号主体）与openid（即小程序账号主体）需要认证\n> unionid（unionid的主体为绑定了该小程序的微信开放平台账号主体）与openid（即小程序账号主体）的主体需与当前企业的主体一致。\n> openid与unionid必须是在同一个小程序获取到的\n> 该客户的跟进人或其所在客户群群主必须在应用的可见范围之内\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "unionid",
+        "type": "string",
+        "required": true,
+        "description": "微信客户的unionid"
+      },
+      {
+        "name": "openid",
+        "type": "string",
+        "required": true,
+        "description": "微信客户的openid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/to_service_external_userid",
+    "method": "POST",
+    "summary": "代开发应用external_userid转换",
+    "description": "企业同时授权了服务商的第三方应用与代开发应用，服务商可使用该接口将代开发应用获取到的external_userid转换为第三方应用的external_userid，从而进行关联映射。若代开发自建应用已升级（升级说明见 [代开发应用安全性升级](https://developer.work.weixin.qq.com/document/path/95195#39442)），则获取到的external_userid与第三方应用一致，故无须调用该接口。\n\n**权限说明：**\n\n> 该企业授权了该服务商第三方应用,且授权的第三方应用具备“企业客户权限->客户基础信息”权限\n> 相应客户的跟进人至少有一个在应用可见范围内 或 相应客户所属客户群群主至少有一个在应用可见范围内\n> 应用需具备“企业客户权限->客户基础信息”权限",
+    "tags": [
+      "第三方应用开发",
+      "服务端API"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "代开发自建应用的调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "external_userid",
+        "type": "string",
+        "required": true,
+        "description": "代开发自建应用获取到的外部联系人ID"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/batch_to_external_userid",
+    "method": "POST",
+    "summary": "手机号转外部联系人ID",
+    "description": "权限说明：\n学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）；\n第三方应用需拥有「家校沟通」使用权限。\n\n\n\n文档ID: 19932\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92506\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "mobiles",
+        "type": "array",
+        "required": true,
+        "description": "家长手机号列表，最多支持100个"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_acquisition/list_link",
+    "method": "POST",
+    "summary": "获取获客链接列表",
+    "description": "企业可通过此接口获取当前仍然有效且是当前应用创建的获客链接。\n\n权限说明：\n- 企业需要使用配置到「可调用应用」列表中的自建应用secret所获取的accesstoken来调用\n- 第三方或代开发应用需具有「企业客户权限->获客助手」权限\n- 「营销获客」应用需具有「建联客户信息」权限\n- 不支持客户联系系统应用调用\n\n文档ID: 97297\n原文档地址：https://developer.work.weixin.qq.com/document/path/97297",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业外部联系人"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值100",
+        "example": 100
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填",
+        "example": "CURSOR"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_acquisition/get",
+    "method": "POST",
+    "summary": "获取获客链接详情",
+    "description": "企业可通过此接口根据获客链接id获取链接配置详情。\n\n权限说明：\n- 企业需要使用配置到「可调用应用」列表中的自建应用secret所获取的accesstoken来调用\n- 第三方或代开发应用需具有「企业客户权限->获客助手」权限\n- 「营销获客」应用需具有「建联客户信息」权限\n- 不支持客户联系系统应用调用\n\n文档ID: 97297\n原文档地址：https://developer.work.weixin.qq.com/document/path/97297",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业外部联系人"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "link_id",
+        "type": "string",
+        "required": true,
+        "description": "获客链接id。需要是当前应用创建",
+        "example": "LINK_ID_AAA"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_acquisition/create_link",
+    "method": "POST",
+    "summary": "创建获客链接",
+    "description": "企业可通过此接口创建新的获客链接。\n\n注意事项：\n- range.user_list和range.department_list不可同时为空，range覆盖的总用户数不得超过500人\n- priority_option仅部分经营类目企业支持此参数\n- range或priority_option.priority_userid_list在应用可见范围或客户可建联的成员范围内\n\n如为获取更好的跳转体验，可将获客链接的url调整为scheme使用：\nscheme = weixin://biz/ww/profile/{urlencode(LINK_URL?customer_channel=STATE)}\n\n权限说明：\n- 企业需要使用配置到「可调用应用」列表中的自建应用secret所获取的accesstoken来调用\n- 第三方或代开发应用需具有「企业客户权限->获客助手」权限\n- 「营销获客」应用需具有「建联客户信息」权限\n- 不支持客户联系系统应用调用\n\n文档ID: 97297\n原文档地址：https://developer.work.weixin.qq.com/document/path/97297",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业外部联系人"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "link_name",
+        "type": "string",
+        "required": true,
+        "description": "链接名称,最长为30个字符",
+        "example": "获客链接1号"
+      },
+      {
+        "name": "range",
+        "type": "object",
+        "required": false,
+        "description": "获客链接使用范围",
+        "properties": {
+          "user_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "此获客链接关联的userid列表，最多500人"
+          },
+          "department_list": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "此获客链接关联的部门id列表，部门覆盖总人数最多500个"
+          }
+        }
+      },
+      {
+        "name": "skip_verify",
+        "type": "boolean",
+        "required": false,
+        "description": "是否无需验证，默认为true",
+        "example": true
+      },
+      {
+        "name": "priority_option",
+        "type": "object",
+        "required": false,
+        "description": "优先分配选项",
+        "properties": {
+          "priority_type": {
+            "type": "integer",
+            "description": "客户与成员关系绑定类型：1-全企业范围内优先分配给有好友关系的成员；2-指定范围内优先分配有好友关系的成员"
+          },
+          "priority_userid_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "指定成员列表，priority_type为2时必填，最多1000个"
+          }
+        }
+      },
+      {
+        "name": "mark_source",
+        "type": "boolean",
+        "required": false,
+        "description": "是否标记客户添加来源为该应用创建的获客链接, 默认值为true; 仅对「营销获客」应用生效",
+        "example": true
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_acquisition/update_link",
+    "method": "POST",
+    "summary": "编辑获客链接",
+    "description": "企业可通过此接口编辑获客链接，修改获客链接的关联范围或修改获客链接的名称。\n\n注意事项：\n- range为覆盖更新，覆盖的总人数不能超过500人\n- priority_option为覆盖更新，仅部分经营类目企业支持此参数\n- range或priority_option.priority_userid_list在应用可见范围或客户可建联的成员范围内\n\n权限说明：\n- 企业需要使用配置到「可调用应用」列表中的自建应用secret所获取的accesstoken来调用\n- 第三方或代开发应用需具有「企业客户权限->获客助手」权限\n- 「营销获客」应用需具有「建联客户信息」权限\n- 不支持客户联系系统应用调用\n\n文档ID: 97297\n原文档地址：https://developer.work.weixin.qq.com/document/path/97297",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业外部联系人"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "link_id",
+        "type": "string",
+        "required": true,
+        "description": "获客链接的id。需要是当前应用创建",
+        "example": "LINK_ID"
+      },
+      {
+        "name": "link_name",
+        "type": "string",
+        "required": false,
+        "description": "更新的链接名称,最长为30个字符",
+        "example": "获客链接1号"
+      },
+      {
+        "name": "range",
+        "type": "object",
+        "required": false,
+        "description": "获客链接使用范围",
+        "properties": {
+          "user_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "此获客链接关联的userid列表，最多可关联500个"
+          },
+          "department_list": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "此获客链接关联的部门id列表，部门覆盖总人数最多500个"
+          }
+        }
+      },
+      {
+        "name": "skip_verify",
+        "type": "boolean",
+        "required": false,
+        "description": "是否无需验证，默认为true",
+        "example": true
+      },
+      {
+        "name": "priority_option",
+        "type": "object",
+        "required": false,
+        "description": "优先分配选项",
+        "properties": {
+          "priority_type": {
+            "type": "integer",
+            "description": "客户与成员关系绑定类型：1-全企业范围内优先分配给有好友关系的成员；2-指定范围内优先分配有好友关系的成员"
+          },
+          "priority_userid_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "priority_type为2时的指定成员列表，最多1000个"
+          }
+        }
+      },
+      {
+        "name": "mark_source",
+        "type": "boolean",
+        "required": false,
+        "description": "是否标记客户添加来源为该应用创建的获客链接, 默认值为true; 仅对「营销获客」应用生效",
+        "example": true
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/customer_acquisition/delete_link",
+    "method": "POST",
+    "summary": "删除获客链接",
+    "description": "企业可通过此接口删除获客链接，删除后的获客链接将无法继续使用。\n\n权限说明：\n- 企业需要使用配置到「可调用应用」列表中的自建应用secret所获取的accesstoken来调用\n- 第三方或代开发应用需具有「企业客户权限->获客助手」权限\n- 「营销获客」应用需具有「建联客户信息」权限\n- 不支持客户联系系统应用调用\n\n文档ID: 97297\n原文档地址：https://developer.work.weixin.qq.com/document/path/97297",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业外部联系人"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "link_id",
+        "type": "string",
+        "required": true,
+        "description": "获客链接的id。需要是当前应用创建",
+        "example": "LINK_ID"
+      }
+    ],
+    "need_auth": true
+  }
+]

@@ -1,0 +1,869 @@
+[
+  {
+    "path": "/cgi-bin/user/create",
+    "method": "POST",
+    "summary": "创建成员",
+    "description": "权限说明：仅通讯录同步助手或第三方通讯录应用可调用。\n权限说明：\n\n仅通讯录同步助手或第三方通讯录应用可调用。\n\n注意，每个部门下的部门、成员总数不能超过3万个。建议保证创建department对应的部门和创建成员是串行化处理。",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证。获取方法查看“获取access_token”",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "成员UserID。对应管理端的帐号，企业内必须唯一。长度为1~64个字节。只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母。系统进行唯一性检查时会忽略大小写。"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "成员名称。长度为1~64个utf8字符"
+      },
+      {
+        "name": "alias",
+        "type": "string",
+        "required": true,
+        "description": "成员别名。长度1~64个utf8字符"
+      },
+      {
+        "name": "mobile",
+        "type": "string",
+        "required": true,
+        "description": "手机号码。企业内必须唯一，mobile/email二者不能同时为空"
+      },
+      {
+        "name": "department",
+        "type": "array",
+        "required": true,
+        "description": "成员所属部门id列表，不超过100个"
+      },
+      {
+        "name": "order",
+        "type": "array",
+        "required": false,
+        "description": "部门内的排序值，默认为0，成员次序以创建时间从小到大排列。个数必须和参数department的个数一致，数值越大排序越前面。有效的值范围是[0, 2^32)"
+      },
+      {
+        "name": "position",
+        "type": "string",
+        "required": false,
+        "description": "职务信息。长度为0~128个字符"
+      },
+      {
+        "name": "gender",
+        "type": "string",
+        "required": false,
+        "description": "性别。1表示男性，2表示女性"
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "required": false,
+        "description": "邮箱。长度6~64个字节，且为有效的email格式。企业内必须唯一，mobile/email二者不能同时为空"
+      },
+      {
+        "name": "biz_mail",
+        "type": "string",
+        "required": false,
+        "description": "企业邮箱。仅对开通企业邮箱的企业有效。长度6~64个字节，且为有效的企业邮箱格式。企业内必须唯一。未填写则系统会为用户生成默认企业邮箱（由系统生成的邮箱可修改一次，2022年4月25日之后创建的成员需通过企业管理后台-协作-邮件-邮箱管理-成员邮箱修改）"
+      },
+      {
+        "name": "telephone\t",
+        "type": "string",
+        "required": false,
+        "description": "座机。32字节以内，由纯数字、“-”、“+”或“,”组成。"
+      },
+      {
+        "name": "is_leader_in_dept",
+        "type": "array",
+        "required": false,
+        "description": "个数必须和参数department的个数一致，表示在所在的部门内是否为部门负责人。1表示为部门负责人，0表示非部门负责人。在审批([自建](https://developer.work.weixin.qq.com/document/path/90331#17893)、[第三方](https://developer.work.weixin.qq.com/document/path/90331#18403))等应用里可以用来标识上级审批人"
+      },
+      {
+        "name": "direct_leader",
+        "type": "array",
+        "required": false,
+        "description": "直属上级UserID，设置范围为企业内成员，可以设置最多5个上级"
+      },
+      {
+        "name": "avatar_mediaid\t",
+        "type": "string",
+        "required": false,
+        "description": "成员头像的mediaid，通过[素材管理](https://developer.work.weixin.qq.com/document/path/90331#90000/90135/91054)接口上传图片获得的mediaid"
+      },
+      {
+        "name": "enable",
+        "type": "integer",
+        "required": true,
+        "description": "启用/禁用成员。1表示启用成员，0表示禁用成员"
+      },
+      {
+        "name": "avatar_mediaid",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "telephone",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "address",
+        "type": "string",
+        "required": true,
+        "description": "地址。长度最大128个字符"
+      },
+      {
+        "name": "main_department",
+        "type": "integer",
+        "required": true,
+        "description": "主部门"
+      },
+      {
+        "name": "extattr",
+        "type": "object",
+        "required": false,
+        "description": "自定义字段。自定义字段需要先在WEB管理端添加，见[扩展属性添加方法](https://developer.work.weixin.qq.com/document/path/90331#10016/扩展属性的添加方法)，否则忽略未知属性的赋值。"
+      },
+      {
+        "name": "to_invite",
+        "type": "boolean",
+        "required": false,
+        "description": "是否邀请该成员使用企业微信（将通过微信服务通知或短信或邮件下发邀请，每天自动下发一次，最多持续3个工作日），默认值为true。"
+      },
+      {
+        "name": "external_position",
+        "type": "string",
+        "required": true,
+        "description": "对外职务，如果设置了该值，则以此作为对外展示的职务，否则以position来展示。长度12个汉字内"
+      },
+      {
+        "name": "external_profile",
+        "type": "object",
+        "required": true,
+        "description": "成员对外属性，字段详情见对外属性"
+      },
+      {
+        "name": "nickname\t",
+        "type": "string",
+        "required": false,
+        "description": "视频号名字（设置后，成员将对外展示该视频号）。须从企业绑定到企业微信的视频号中选择，可在“我的企业”页中查看绑定的视频号"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/user/get",
+    "method": "GET",
+    "summary": "读取成员",
+    "description": "应用只能获取可见范围内的成员信息，且每种应用获取的字段有所不同，在返回结果说明中会逐个说明。企业通讯录安全特别重要，企业微信将持续升级加固通讯录接口的安全机制，以下是关键的变更点：\n\n- 从2022年6月20号20点开始，除通讯录同步以外的基础应用（如客户联系、微信客服、会话存档、日程等），以及新创建的自建应用与代开发应用，调用该接口时，不再返回以下字段：头像、性别、手机、邮箱、企业邮箱、员工个人二维码、地址，应用需要通过[oauth2手工授权](https://developer.work.weixin.qq.com/document/path/90332#15232)的方式获取管理员与员工本人授权的字段。\n\n  \n\n- **【重要】**从2022年8月15日10点开始，“企业管理后台 - 管理工具 - 通讯录同步”的新增IP将不能再调用此接口，企业可通过「[获取成员ID列表](https://developer.work.weixin.qq.com/document/path/90332#40856)」和「[获取部门ID列表](https://developer.work.weixin.qq.com/document/path/90332#36259)」接口获取userid和部门ID列表。[查看调整详情](https://developer.work.weixin.qq.com/document/path/90332#40802)。\n\n权限说明：应用须拥有指定成员的查看权限。\n\n### 应用获取敏感字段的说明\n\n为保护企业数据与用户隐私，从6月20号20点开始，新创建的自建应用与代开发应用，调用该接口时，不再返回以下字段：头像、性别、手机、邮箱、企业邮箱、员工个人二维码、地址，应用需要通过[oauth2手工授权](https://developer.work.weixin.qq.com/document/path/90332#15232)的方式获取管理员与员工本人授权的字段。",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{access_token}}"
+      },
+      {
+        "name": "userid",
+        "in": "query",
+        "required": true,
+        "description": "成员UserID。对应管理端的帐号，企业内必须唯一。不区分大小写，长度为1~64个字节",
+        "example": "{{userid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/update",
+    "method": "POST",
+    "summary": "更新成员",
+    "description": "> 特别地，如果userid由系统自动生成，**则仅允许修改一次**。新值可由new_userid字段指定。\n\n> 如果创建时『企业邮箱』为系统默认分配的，**则仅允许修改一次**，若创建时填入了合规的『企业邮箱』，**则无法修改**\n\n \n\n**权限说明：**\n\n仅通讯录同步助手或第三方通讯录应用可调用。\n\n> 注意，每个部门下的部门、成员总数不能超过3万个。",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "成员UserID。对应管理端的帐号，企业内必须唯一。不区分大小写，长度为1~64个字节"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "成员名称。长度为1~64个utf8字符"
+      },
+      {
+        "name": "alias\t",
+        "type": "string",
+        "required": false,
+        "description": "别名。长度为1-64个utf8字符"
+      },
+      {
+        "name": "department",
+        "type": "array",
+        "required": false,
+        "description": "成员所属部门id列表，不超过100个"
+      },
+      {
+        "name": "order",
+        "type": "array",
+        "required": false,
+        "description": "部门内的排序值，默认为0。当有传入department时有效。数量必须和department一致，数值越大排序越前面。有效的值范围是[0, 2^32)"
+      },
+      {
+        "name": "position",
+        "type": "string",
+        "required": false,
+        "description": "职务信息。长度为0~128个字符"
+      },
+      {
+        "name": "mobile",
+        "type": "string",
+        "required": false,
+        "description": "手机号码。企业内必须唯一。若成员已激活企业微信，则需成员自行修改（此情况下该参数被忽略，但不会报错）"
+      },
+      {
+        "name": "gender",
+        "type": "string",
+        "required": false,
+        "description": "性别。1表示男性，2表示女性"
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "required": false,
+        "description": "邮箱。长度不超过64个字节，且为有效的email格式。企业内必须唯一。若是绑定了腾讯企业邮箱的企业微信，则需要在腾讯企业邮箱中修改邮箱（此情况下该参数被忽略，但不会报错）"
+      },
+      {
+        "name": "biz_mail",
+        "type": "string",
+        "required": false,
+        "description": "企业邮箱。仅对开通企业邮箱的企业有效。长度6~64个字节，且为有效的企业邮箱格式。企业内必须唯一。企业邮箱为系统自动生成的成员可修改一次，仅2022年4月25日以前创建的成员可通过此接口修改，之后创建的成员需通过企业管理后台-协作-邮件-邮箱管理-成员邮箱修改"
+      },
+      {
+        "name": "is_leader_in_dept",
+        "type": "array",
+        "required": false,
+        "description": "部门负责人字段，个数必须和department一致，表示在所在的部门内是否为负责人。0-否，1-是"
+      },
+      {
+        "name": "direct_leader",
+        "type": "array",
+        "required": false,
+        "description": "直属上级，可以设置企业范围内成员为直属上级，最多设置5个"
+      },
+      {
+        "name": "enable",
+        "type": "integer",
+        "required": false,
+        "description": "启用/禁用成员。1表示启用成员，0表示禁用成员"
+      },
+      {
+        "name": "avatar_mediaid",
+        "type": "string",
+        "required": false,
+        "description": "成员头像的mediaid，通过素材管理接口上传图片获得的mediaid"
+      },
+      {
+        "name": "telephone",
+        "type": "string",
+        "required": false,
+        "description": "座机。由1-32位的纯数字、“-”、“+”或“,”组成"
+      },
+      {
+        "name": "alias",
+        "type": "string",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "address",
+        "type": "string",
+        "required": true,
+        "description": "地址。长度最大128个字符"
+      },
+      {
+        "name": "main_department",
+        "type": "integer",
+        "required": true,
+        "description": "主部门"
+      },
+      {
+        "name": "extattr",
+        "type": "object",
+        "required": false,
+        "description": "自定义字段。自定义字段需要先在WEB管理端添加，见扩展属性添加方法，否则忽略未知属性的赋值。"
+      },
+      {
+        "name": "external_position",
+        "type": "string",
+        "required": false,
+        "description": "对外职务，如果设置了该值，则以此作为对外展示的职务，否则以position来展示。不超过12个汉字"
+      },
+      {
+        "name": "external_profile",
+        "type": "object",
+        "required": false,
+        "description": "成员对外属性，字段详情见对外属性"
+      },
+      {
+        "name": "nickname",
+        "type": "string",
+        "required": false,
+        "description": "视频号名字（设置后，成员将对外展示该视频号）。须从企业绑定到企业微信的视频号中选择，可在“我的企业”页中查看绑定的视频号"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/delete",
+    "method": "GET",
+    "summary": "删除成员",
+    "description": "权限说明：仅通讯录同步助手或第三方通讯录应用可调用。 若是绑定了腾讯企业邮，则会同时删除邮箱帐号。",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "userid",
+        "in": "query",
+        "required": true,
+        "description": "成员UserID。对应管理端的帐号",
+        "example": "{{userid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/batchdelete",
+    "method": "POST",
+    "summary": "批量删除成员",
+    "description": "权限说明：仅通讯录同步助手或第三方通讯录应用可调用。\n\n文档ID: 10060\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90199\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90335\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90818\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "useridlist",
+        "type": "array",
+        "required": true,
+        "description": "成员UserID列表。对应管理端的帐号。最多支持200个。若存在无效UserID，直接返回错误"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/simplelist",
+    "method": "GET",
+    "summary": "获取部门成员",
+    "description": "企业通讯录安全特别重要，企业微信将持续升级加固通讯录接口的安全机制，以下是关键的变更点：\n\n- **【重要】**从2022年8月15日10点开始，“企业管理后台 - 管理工具 - 通讯录同步”的新增IP将不能再调用此接口，企业可通过「[获取成员ID列表](https://developer.work.weixin.qq.com/document/path/90336#40412)」和「[获取部门ID列表](https://developer.work.weixin.qq.com/document/path/90336#36259)」接口获取userid和部门ID列表。[查看调整详情](https://developer.work.weixin.qq.com/document/path/90336#40802)。\n> 如需获取该部门及其子部门的所有成员，需先获取该部门下的子部门，然后再获取子部门下的部门成员，逐层递归获取。\n\n**权限说明：**\n\n应用须拥有指定部门的查看权限。\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "fetch_child",
+        "in": "query",
+        "required": false,
+        "description": "是否递归获取子部门下面的成员：1-递归获取，0-只获取本部门",
+        "example": ""
+      },
+      {
+        "name": "department_id",
+        "in": "query",
+        "required": true,
+        "description": "获取的部门id",
+        "example": ""
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/list",
+    "method": "GET",
+    "summary": "获取部门成员详情",
+    "description": "应用只能获取可见范围内的成员信息，且每种应用获取的字段有所不同，在返回结果说明中会逐个说明。企业通讯录安全特别重要，企业微信持续升级加固通讯录接口的安全机制，以下是关键的变更点：\n\n- 从2022年6月20号20点开始，除通讯录同步以外的基础应用（如客户联系、微信客服、会话存档、日程等），以及新创建的自建应用与代开发应用，调用该接口时，不再返回以下字段：头像、性别、手机、邮箱、企业邮箱、员工个人二维码、地址，应用需要通过[oauth2手工授权](https://developer.work.weixin.qq.com/document/path/90337#15232)的方式获取管理员与员工本人授权的字段。\n\n  \n\n- **【重要】**从2022年8月15日10点开始，“企业管理后台 - 管理工具 - 通讯录同步”的新增IP将不能再调用此接口，企业可通过「[获取成员ID列表](https://developer.work.weixin.qq.com/document/path/90337#40412)」和「[获取部门ID列表](https://developer.work.weixin.qq.com/document/path/90337#36259)」接口获取userid和部门ID列表。[查看调整详情](https://developer.work.weixin.qq.com/document/path/90337#40802)。\n\n> 如需获取该部门及其子部门的所有成员，需先获取该部门下的子部门，然后再获取子部门下的部门成员，逐层递归获取。\n\n**权限说明：**\n\n应用须拥有指定部门的查看权限。\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "fetch_child",
+        "in": "query",
+        "required": false,
+        "description": "1/0：是否递归获取子部门下面的成员",
+        "example": "{{fetch_child}}"
+      },
+      {
+        "name": "department_id",
+        "in": "query",
+        "required": true,
+        "description": "获取的部门id",
+        "example": "{{department_id}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/convert_to_openid",
+    "method": "POST",
+    "summary": "userid与openid互换-userid转openid",
+    "description": "该接口使用场景为企业支付，在使用企业红包和向员工付款时，需要自行将企业微信的userid转成openid。\n\n\n注：需要成员使用微信登录企业微信或者关注微工作台（原企业号）才能转成openid;\n如果是外部联系人，请使用外部联系人openid转换转换openid\n\n\n\n权限说明：成员必须处于应用的可见范围内\n\n文档ID: 11279\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90202\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90338\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90821\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "企业内的成员id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/convert_to_userid",
+    "method": "POST",
+    "summary": "userid与openid互换-openid转userid",
+    "description": "该接口主要应用于使用企业支付之后的结果查询。\n开发者需要知道某个结果事件的openid对应企业微信内成员的信息时，可以通过调用该接口进行转换查询。\n\n\n\n权限说明：\n\n文档ID: 11279\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90202\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90338\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90821\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "openid",
+        "type": "string",
+        "required": true,
+        "description": "在使用企业支付之后，返回结果的openid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/user/authsucc",
+    "method": "GET",
+    "summary": "二次验证",
+    "description": "此接口可以满足安全性要求高的企业进行成员验证。开启二次验证后，当且仅当成员登录时，需跳转至企业自定义的页面进行验证。验证频率可在设置页面选择。\n\n开启二次验证方法如下图：https://wework.qpic.cn/wwpic/653186_thzpIRm-Txa3p6a_1584677372/0\n\n企业在开启二次验证时，必须在管理端填写企业二次验证页面的url。\n当成员登录企业微信或关注微工作台（原企业号）进入企业时，会自动跳转到企业的验证页面。在跳转到企业的验证页面时，会带上如下参数：code=CODE。\n企业收到code后，使用“通讯录同步助手”调用接口“根据code获取成员信息”获取成员的userid。\n如果成员是首次加入企业，企业获取到userid，并验证了成员信息后，调用如下接口即可让成员成功加入企业。\n\n\n\n文档ID: 11378\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90203\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90339\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90822\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "userid",
+        "in": "query",
+        "required": true,
+        "description": "成员UserID。对应管理端的帐号",
+        "example": "{{userid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/getuserid",
+    "method": "POST",
+    "summary": "手机号获取userid",
+    "description": "通过手机号获取其所对应的userid。\n\n权限说明：\n\n应用须拥有指定成员的查看权限。\n\n更多说明：\n请确保手机号的正确性，若出错的次数超出企业规模人数的20%，会导致1天不可调用。",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "mobile",
+        "type": "string",
+        "required": true,
+        "description": "手机号码。长度为5~32个字节"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/get_userid_by_email",
+    "method": "GET",
+    "summary": " 邮箱获取userid ",
+    "description": "通过邮箱获取其所对应的userid。\n**权限说明：**\n\n应用须拥有指定成员的查看权限。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证，授权企业的token（通过[获取企业凭证](https://developer.work.weixin.qq.com/document/path/95895#14944)获取）或上游获取的下游企业的token（通过[获取下级/下游企业的access_token](https://developer.work.weixin.qq.com/document/path/95895#24919)获取）",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "email",
+        "type": "string",
+        "required": true,
+        "description": "邮箱"
+      },
+      {
+        "name": "email_type",
+        "type": "integer",
+        "required": true,
+        "description": "邮箱类型：1-企业邮箱（默认）；2-个人邮箱"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/user/get_userid_by_email",
+    "method": "POST",
+    "summary": "邮箱获取userid",
+    "description": "通过邮箱获取其所对应的userid。\n\n更多说明：\n请确保邮箱的正确性，若出错的次数较多，会导致1天不可调用。（限制阈值取决于安装企业的员工规模）",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证，授权企业的token（通过获取企业凭证获取）或上游获取的下游企业的token（通过获取下级/下游企业的access_token获取）",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "email",
+        "type": "string",
+        "required": true,
+        "description": "邮箱"
+      },
+      {
+        "name": "email_type",
+        "type": "integer",
+        "required": false,
+        "description": "邮箱类型：1-企业邮箱（默认）；2-个人邮箱"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/user/list_id",
+    "method": "GET",
+    "summary": " 获取成员ID列表 ",
+    "description": "获取企业成员的userid与对应的部门ID列表，预计于2022年8月8号发布。若需要获取其他字段，参见「[适配建议](https://developer.work.weixin.qq.com/document/path/96067#适配建议：)」。\n\n#### **适配建议：**\n\n为保障企业数据安全，应用应当尽量减少通过服务端接口获取通讯录信息，尤其是成员的敏感字段。\n\n若需要获取员工基本信息（姓名、部门名）\n\n- 企业：企业自建应用可通过「[读取成员](https://developer.work.weixin.qq.com/document/path/96067#10019)」等通讯录接口获取。\n\n- 服务商：代开发应用经企业管理员授权后可通过「[读取成员](https://developer.work.weixin.qq.com/document/path/96067#10019)」等通讯录接口获取。第三方应用不可直接获取姓名和部门名，可以通过“[通讯录展示组件](https://developer.work.weixin.qq.com/document/path/96067#17172)”在页面内展示姓名和部门名，完成应用功能。\n\n  \n\n若需要获取员工敏感信息（手机号、邮箱）\n\n- 企业：\n  企业在6月20日前创建的自建应用可通过「[读取成员](https://developer.work.weixin.qq.com/document/path/96067#10019)」等通讯录接口获取。\n  企业在6月20日后创建的自建应用经员工[自主授权敏感信息](https://developer.work.weixin.qq.com/document/path/96067#15232)后获取。\n\n  \n\n- 服务商：代开发应用经企业管理员授权且[员工自主授权敏感信息](https://developer.work.weixin.qq.com/document/path/96067#15232)后可获取。第三方应用不可获取员工的手机号和邮箱。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": true,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": true,
+        "description": "分页，预期请求的数据量，取值范围 1 ~ 10000"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/user/list_id",
+    "method": "POST",
+    "summary": "获取成员ID列表",
+    "description": "获取企业成员的open_userid与对应的部门ID列表。预计于2022年8月9号发布。\n\n权限说明：\n\n必须是通讯录编辑授权才可调用。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "分页，预期请求的数据量，取值范围 1 ~ 10000"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/user/getuserinfo",
+    "method": "GET",
+    "summary": "获取访问用户身份-企业内部开发",
+    "description": "该接口用于根据code获取成员信息\n\n权限说明：\n跳转的域名须完全匹配access_token对应应用的可信域名，否则会返回50001错误。\n\n文档ID: 16881\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/91707\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "code",
+        "in": "query",
+        "required": true,
+        "description": "通过成员授权获取到的code，最大为512字节。每次成员授权带上的code将不一样，code只能使用一次，5分钟未被使用自动过期。",
+        "example": "{{code}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/list_member_auth",
+    "method": "POST",
+    "summary": "获取成员授权列表",
+    "description": "当企业当前授权模式为成员授权时，可调用该接口获取成员授权列表。\n\n权限说明：仅企业为成员授权模式下可调用\n\n文档ID: 30272\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94513\n",
+    "tags": [
+      "第三方应用开发",
+      "服务端API"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "上一次调用时返回的next_cursor，第一次拉取可以不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "每次拉取的数据量，默认值和最大值都为1000"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/check_member_auth",
+    "method": "POST",
+    "summary": "查询成员用户是否已授权",
+    "description": "当企业当前授权模式为成员授权时，可调用该接口获取成员授权列表。\n\n权限说明：仅企业为成员授权模式下可调用\n文档ID: 30277\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94514\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "open_userid",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/user/list_selected_ticket_user",
+    "method": "POST",
+    "summary": "获取选人ticket对应的用户",
+    "description": "当企业以成员授权的方式安装了第三方应用，成员在企业微信终端通过选人jsapi选择通讯录，应用获取到selectedTicket后，可调用该接口获取SelectedTicket对应的用户open_userid列表。\n\n权限说明：\n仅支持切换成员授权模式的第三方应用可调用\n\n\n\n文档ID: 32135\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94894\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "selected_ticket",
+        "type": "string",
+        "required": true,
+        "description": "选人jsapi返回的selectedTicket"
+      }
+    ],
+    "need_auth": true
+  }
+]

@@ -1,0 +1,729 @@
+[
+  {
+    "path": "/cgi-bin/openhw/get_model_token",
+    "method": "POST",
+    "summary": "获取设备型号调用凭证",
+    "description": "该API用于获取设备型号调用接口的凭证（model_access_token）。\n\n获取model_access_token时，需要model_ticket参数。model_ticket由企业微信后台定时推送给“指令回调URL”，每十分钟更新一次.\nmodel_ticket实际有效期为30分钟，可以容错连续两次获取model_ticket失败的情况，但是请永远使用最新接收到的model_ticket。\n通过本接口获取的model_access_token有效期为2小时，开发者需要进行缓存，不可频繁获取。\n\n注意：因历史原因，该接口在调用失败时才返回errcode。没返回errcode视为调用成功\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [],
+    "body_params": [
+      {
+        "name": "model_id",
+        "type": "string",
+        "required": true,
+        "description": "设备型号ID，在服务商管理端创建设备型号之后，可在页面获取该参数"
+      },
+      {
+        "name": "model_secret",
+        "type": "string",
+        "required": true,
+        "description": "设备型号secret，每个型号有一个唯一的secret"
+      },
+      {
+        "name": "model_ticket",
+        "type": "string",
+        "required": true,
+        "description": "企业微信后台推送的ticket"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/get_device_secret",
+    "method": "POST",
+    "summary": "获取设备授权密钥",
+    "description": "企业绑定设备时，企业微信回调了授权code，根据该授权code，厂商可获取到该设备的授权密钥。当需要使用设备的身份调用接口时，需要使用设备授权密钥获取设备调用凭证。企业解绑设备后，该授权密钥随之失效。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "model_access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "MODEL_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "auth_code",
+        "type": "string",
+        "required": true,
+        "description": "企业绑定设备时，企业微信回调了授权code。长度为64至512个字节"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/get_device_token",
+    "method": "POST",
+    "summary": "获取设备调用凭证",
+    "description": "通过设备授权秘钥接口获取秘钥后，硬件服务商可通过此接口获取到设备的access_token。而后使用device_access_token来调用获取设备详情、上报记录等接口。\n\n注意：因历史原因，该接口在调用失败时才返回errcode。没返回errcode视为调用成功\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "model_access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "MODEL_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "device_sn",
+        "type": "string",
+        "required": true,
+        "description": "设备SN"
+      },
+      {
+        "name": "device_secret",
+        "type": "string",
+        "required": true,
+        "description": "设备授权秘钥，通过获取设备秘钥接口获取"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/model/register_sn",
+    "method": "POST",
+    "summary": "录入设备",
+    "description": "可在model_access_token对应型号下录入单个设备sn。\n\nSN限制规则：\n1.SN全局唯一；\n2.SN不为空，且长度不超过128个字符；\n3.SN仅支持数字和大小写字母，即SN应由0-9 A-Z a-z构成，后续接口大小写不敏感。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "model_access_token",
+        "in": "query",
+        "required": false,
+        "description": "model_access_token ,获取方式见设备型号调用凭证",
+        "example": "MODEL_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "device_sn",
+        "type": "string",
+        "required": true,
+        "description": "设备SN（全局唯一）"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/get_device_detail",
+    "method": "POST",
+    "summary": "获取设备详情",
+    "description": "可获取model_access_token对应型号下sn设备的详情。\n\nSN应为对应型号下登记的设备SN。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "model_access_token",
+        "in": "query",
+        "required": false,
+        "description": "model_access_token ,获取方式见设备型号调用凭证",
+        "example": "MODEL_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/report_device_status",
+    "method": "POST",
+    "summary": "更新设备状态",
+    "description": "可更新指定设备的在线状态。请及时上报设备状态，建议半小时上报一次，否则会影响用户客户端设备状态的显示与使用。\n\n当设备当前固件与最新固件不相同时，才会在客户端展示固件升级入口，管理员方可升级固件。\n可升级固件与固件信息必须同时传输，若有一个参数为空，会忽略另一个参数。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "设备access_token ,获取方式见获取设备型号调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "online_status",
+        "type": "integer",
+        "required": true,
+        "description": "设备在线状态：1-在线，2-离线"
+      },
+      {
+        "name": "cur_version",
+        "type": "string",
+        "required": true,
+        "description": "设备当前固件版本，最长32字节"
+      },
+      {
+        "name": "upgradable_version",
+        "type": "string",
+        "required": false,
+        "description": "当前设备可升级的固件版本，最长32字节"
+      },
+      {
+        "name": "upgradable_version_desc",
+        "type": "string",
+        "required": false,
+        "description": "当前设备可升级固件信息的简要描述，最长256字节"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/get_userinfo_by_page",
+    "method": "POST",
+    "summary": "全量获取设备成员列表",
+    "description": "获取设备可用范围内的成员列表。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备型号调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "上一次调用时返回的next_cursor，初次调用可以不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值200，默认值100"
+      },
+      {
+        "name": "only_perm_version",
+        "type": "boolean",
+        "required": false,
+        "description": "是否仅获取perm_version，若为true，会忽略输入的其他参数"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/get_userinfo_by_ids",
+    "method": "POST",
+    "summary": "获取设备中指定成员的信息",
+    "description": "根据open_userid获取设备可用范围内的指定成员的信息。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备型号调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "user_item",
+        "type": "array",
+        "required": true,
+        "description": "获取成员的id列表，最多100条"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/report_firmware_upgrade_result",
+    "method": "POST",
+    "summary": "上报设备固件升级结果",
+    "description": "当接口设备状态上报的当前固件版本与可升级固件版本号不相同时，管理员可在企业微信发起固件升级。当管理员选择固件升级后，企业微信云端会触发固件升级回调，硬件厂商在收到回调后，升级设备固件，并通过此接口上报升级结果。升级完成后，请立即上报升级结果，否则影响用户使用体验。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "oper_id",
+        "type": "string",
+        "required": true,
+        "description": "固件升级事件中携带的操作id"
+      },
+      {
+        "name": "errcode",
+        "type": "integer",
+        "required": true,
+        "description": "固件升级结果，0-升级成功，1-设备离线，其他失败-厂商自定义"
+      },
+      {
+        "name": "errmsg",
+        "type": "string",
+        "required": false,
+        "description": "固件升级结果描述，升级失败时请简短描述失败原因"
+      },
+      {
+        "name": "cur_version",
+        "type": "string",
+        "required": true,
+        "description": "设备当前固件版本"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/report_checkin_data",
+    "method": "POST",
+    "summary": "上报考勤打卡记录",
+    "description": "上报企业人员在设备的考勤打卡记录，每次可批量上报100条记录。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "checkin_data",
+        "type": "array",
+        "required": true,
+        "description": "打卡数据，最多批量上报100条数据"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/report_temperature_data",
+    "method": "POST",
+    "summary": "上报体温检测记录",
+    "description": "上报测温设备中的测温记录，每次可批量上报100条记录。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "temperature_data",
+        "type": "array",
+        "required": true,
+        "description": "温度数据，最多批量上报100条"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/report_access_data",
+    "method": "POST",
+    "summary": "上报门禁通行记录",
+    "description": "上报用户通过门禁事件。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "access_data",
+        "type": "array",
+        "required": true,
+        "description": "门禁数据，最多批量上报100条数据"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/report_bio_info_result",
+    "method": "POST",
+    "summary": "上报成员识别信息变化结果",
+    "description": "当用户从企业微信端发起录入指纹或人脸事件时，企业微信服务端触发一条回调指令识别信息录入事件\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "oper_id",
+        "type": "string",
+        "required": true,
+        "description": "识别信息录入事件的操作id，企业微信客户端发起录入指纹或人脸事件，企业微信给厂商的回调中会携带操作id。"
+      },
+      {
+        "name": "errcode",
+        "type": "integer",
+        "required": true,
+        "description": "识别信息录入事件的操作结果：0-录入成功；1-设备离线；其他失败-厂商自定义"
+      },
+      {
+        "name": "errmsg",
+        "type": "string",
+        "required": true,
+        "description": "识别信息录入事件的操作结果描述，如：设备离线，找不到人脸等"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/report_remote_open_result",
+    "method": "POST",
+    "summary": "上报远程开门结果",
+    "description": "当用户从企业微信端发起远程开门时，企业微信服务端触发一条回调指令远程开门指令\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "oper_id",
+        "type": "string",
+        "required": true,
+        "description": "远程开门指令的操作id，用户发起远程开门操作后，企业微信给厂商的回调中会携带操作id。"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "上报类型 remote_open_door 门禁app点击远程开门，scan_qrcode_open 扫码门禁开门"
+      },
+      {
+        "name": "errcode",
+        "type": "integer",
+        "required": true,
+        "description": "远程开门事件的操作结果：门禁远程开门指令执行结果，0：成功， 1：失败"
+      },
+      {
+        "name": "errmsg",
+        "type": "string",
+        "required": true,
+        "description": "远程开门事件的操作结果描述，如：设备离线等"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/get_printer_job_list",
+    "method": "POST",
+    "summary": "获取打印任务列表",
+    "description": "本接口适用于云端接入打印机获取打印任务列表。\n\n1.支持分页拉取，分页获取任务时，需填写offset和limit参数，打印机可以根据自身的情况决定分页大小。默认按任务提交时间排序，任务最多存储7天。\n2.同时支持按特定jobid来获取任务，jobid_list不填或者填为空调数组则忽略该参数，填写jobid_list时，接口自动忽略status、cursor、offset、limit、begin_time、end_time等参数。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "open_userid",
+        "type": "string",
+        "required": true,
+        "description": "成员id"
+      },
+      {
+        "name": "status",
+        "type": "integer",
+        "required": true,
+        "description": "任务状态： 0：获取未打印的任务； 1：获取打印成功的任务； 2：获取打印失败的任务； 不填则获取所有任务"
+      },
+      {
+        "name": "cursor",
+        "type": "integer",
+        "required": true,
+        "description": "请求偏移量"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": true,
+        "description": "本次请求任务数，不填默认为100，最大为200"
+      },
+      {
+        "name": "begin_time",
+        "type": "integer",
+        "required": true,
+        "description": "打印任务起始时间"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "打印任务结束时间"
+      },
+      {
+        "name": "jobid_list",
+        "type": "array",
+        "required": true,
+        "description": "任务id列表 ，最大支持传入200个jobid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/get_printer_job_download_url",
+    "method": "POST",
+    "summary": "获取打印文件",
+    "description": "获取打印文件地址。目前暂定文件最大为20M。\n\n注：\n下载链接10分钟内有效，过期后需要重新调用本接口获取新的下载链接\n下载链接支持分页下载，使用http Range参数控制。\nAESKey=Base64_Decode(encoding_aeskey + “=”)",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "jobid",
+        "type": "string",
+        "required": true,
+        "description": "下载任务的id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/report_printer_job_status",
+    "method": "POST",
+    "summary": "上报打印任务状态",
+    "description": "上报打印任务的状态，企业微信会透传展示给用户。\n\nstatus为1时，必须要有errcode和errmsg，具体值可以自定义\nstatus为2时，可以没有errcode和errmsg，如果有传值企业微信也会进行记录，建议成功时errcode为0。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "jobid",
+        "type": "string",
+        "required": true,
+        "description": "下载任务的id"
+      },
+      {
+        "name": "status",
+        "type": "integer",
+        "required": true,
+        "description": "任务状态： 1：打印失败 2：打印成功"
+      },
+      {
+        "name": "errcode",
+        "type": "integer",
+        "required": false,
+        "description": "错误码"
+      },
+      {
+        "name": "errmsg",
+        "type": "string",
+        "required": false,
+        "description": "错误描述，必须是utf8编码"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/push_scan_file",
+    "method": "POST",
+    "summary": "上传扫描文件",
+    "description": "上传打印机扫描文件后，在企业微信接收到文件推送。\n\n权限说明：\n只有勾选扫描能力的打印机才可以调用该接口。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "open_userid",
+        "type": "string",
+        "required": true,
+        "description": "用户id"
+      },
+      {
+        "name": "filename",
+        "type": "string",
+        "required": true,
+        "description": "文件名"
+      },
+      {
+        "name": "media_id",
+        "type": "string",
+        "required": true,
+        "description": "临时素材id，获取方法见上传临时素材"
+      },
+      {
+        "name": "download_url",
+        "type": "string",
+        "required": true,
+        "description": "cdn下载链接，由厂商侧提供（如有），没有cdn能力的厂商可以使用mediaid，当传入download_url时，接口会忽略mediaid字段"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/report_printer_status",
+    "method": "POST",
+    "summary": "上报打印机状态变更",
+    "description": "上报打印机状态变更。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "status",
+        "type": "integer",
+        "required": true,
+        "description": "异常描述，必须是utf8编码，当status为2时必填"
+      },
+      {
+        "name": "exception",
+        "type": "string",
+        "required": true,
+        "description": "1：打印机正常 2：打印机异常"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/openhw/device/set_printer_job_trans_result",
+    "method": "POST",
+    "summary": "返回转码后的打印文件",
+    "description": "该接口用于返回转码后的打印文件\n\n> 注：使用mediaid文件大小上限为20M，厂商自带的download_url上限由厂商自行决定。\n> 当上传类型为图片时，转码后的每一页图片需要单独存储为唯一的meidia_id/download_url，对应的page字段用于表明当前media_id/download_url对应的图片对应文档转码后的页码\n\n**转码错误码定义**\n\n| errcode | errmsg显示描述                 |\n| ------- | ------------------------------ |\n| 1       | 打印盒子暂不支持当前打印机品牌 |\n| 2       | 文件转码失败，请重试           |\n| 3       | 文件转码超时，请重试           |\n| 4       | 暂不支持打印该格式文件         |\n\n> 注意：\n> \\1. 错误码1-1999预留企业微信内部规范展示错误信息使用，当errcode填1-1999时企业微信将忽略errmsg而使用内部规范的文案\n> 2.如果厂商希望透传错误原因展示到用户侧，errcode请使用2000及其以上的错误码",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "device_access_token",
+        "in": "query",
+        "required": false,
+        "description": "device_access_token ,获取方式见获取设备调用凭证",
+        "example": "DEVICE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "jobid",
+        "type": "string",
+        "required": true,
+        "description": "转码任务id"
+      },
+      {
+        "name": "setting_version",
+        "type": "integer",
+        "required": true,
+        "description": "预览转码设置列表 版本号，当用户更改打印配置选项时，version自增，服务商只需要对接收到的最新version进行转码即可"
+      },
+      {
+        "name": "type",
+        "type": "integer",
+        "required": true,
+        "description": "0: pdf , 1: jpg ，默认为0"
+      },
+      {
+        "name": "page",
+        "type": "integer",
+        "required": true,
+        "description": "当前media_id / download_url 内容图片对应的页码，仅当type为 1时有效且参数必传，页码从1开始"
+      },
+      {
+        "name": "page_size",
+        "type": "integer",
+        "required": true,
+        "description": "转码后的 pdf总页数 / 图片总张数"
+      },
+      {
+        "name": "media_id",
+        "type": "string",
+        "required": false,
+        "description": "二进制对应的mediaid"
+      },
+      {
+        "name": "download_url",
+        "type": "string",
+        "required": false,
+        "description": "cdn下载链接，由厂商侧提供（如有），没有cdn能力的厂商可以使用mediaid，当传入download_url时，接口会忽略mediaid字段"
+      },
+      {
+        "name": "errcode",
+        "type": "integer",
+        "required": false,
+        "description": "转码失败错误码"
+      },
+      {
+        "name": "errmsg",
+        "type": "string",
+        "required": false,
+        "description": "转码失败错误描述"
+      }
+    ],
+    "need_auth": false
+  }
+]

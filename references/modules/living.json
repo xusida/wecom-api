@@ -1,0 +1,392 @@
+[
+  {
+    "path": "/cgi-bin/living/create",
+    "method": "POST",
+    "summary": "创建预约直播",
+    "description": "权限说明：发起人必须在应用可见范围内，「上课直播/直播」应用默认全员可见 系统应用「上课直播/直播」默认可使用直播接口 自建应用需要配置在“可调用接口的应用”里 第三方服务商创建应用的时候，需要开启“直播接口权限”\n\n文档ID: 25240\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93717\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93637\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      },
+      {
+        "name": "remind_time",
+        "type": "integer",
+        "required": false,
+        "description": "指定直播开始前多久提醒用户，相对于living_start前的秒数，默认为0"
+      },
+      {
+        "name": "activity_cover_mediaid",
+        "type": "string",
+        "required": false,
+        "description": "活动直播特定参数，直播间封面图的mediaId"
+      },
+      {
+        "name": "living_start",
+        "type": "integer",
+        "required": true,
+        "description": "直播开始时间的unix时间戳"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "直播的简介，最多支持300个字节，仅对“通用直播”、“小班课”、“大班课”和“企业培训”生效，“活动直播”简介通过activity_detail.description控制"
+      },
+      {
+        "name": "activity_detail",
+        "type": "object",
+        "required": false,
+        "description": "活动直播特定参数，活动直播详情信息"
+      },
+      {
+        "name": "theme",
+        "type": "string",
+        "required": true,
+        "description": "直播的标题，最多支持60个字节"
+      },
+      {
+        "name": "activity_share_mediaid",
+        "type": "string",
+        "required": false,
+        "description": "活动直播特定参数，直播分享卡片图的mediaId"
+      },
+      {
+        "name": "type",
+        "type": "integer",
+        "required": false,
+        "description": "直播的类型，0：通用直播，1：小班课，2：大班课，3：企业培训，4：活动直播，默认 0。其中大班课和小班课仅k12学校和IT行业类型能够发起"
+      },
+      {
+        "name": "anchor_userid",
+        "type": "string",
+        "required": true,
+        "description": "直播发起者的userid"
+      },
+      {
+        "name": "living_duration",
+        "type": "integer",
+        "required": true,
+        "description": "直播持续时长"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/living/modify",
+    "method": "POST",
+    "summary": "修改预约直播",
+    "description": "权限说明：仅允许修改当前应用创建的直播。\n\n文档ID: 25516\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93720\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93640\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "livingid",
+        "type": "string",
+        "required": true,
+        "description": "直播id，仅允许修改预约状态下的直播id"
+      },
+      {
+        "name": "remind_time",
+        "type": "integer",
+        "required": false,
+        "description": "指定直播开始前多久提醒用户，相对于living_start前的秒数，默认为0"
+      },
+      {
+        "name": "living_start",
+        "type": "integer",
+        "required": false,
+        "description": "直播开始时间的unix时间戳"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "直播的简介，最多支持300个字节"
+      },
+      {
+        "name": "theme",
+        "type": "string",
+        "required": false,
+        "description": "直播的标题，最多支持60个字节"
+      },
+      {
+        "name": "type",
+        "type": "integer",
+        "required": false,
+        "description": "直播的类型，0：通用直播，1：小班课，2：大班课，3：企业培训，4：活动直播。其中大班课和小班课仅k12学校和IT行业类型能够发起"
+      },
+      {
+        "name": "living_duration",
+        "type": "integer",
+        "required": false,
+        "description": "直播持续时长"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/living/cancel",
+    "method": "POST",
+    "summary": "取消预约直播",
+    "description": "权限说明：仅允许取消当前应用创建的直播。\n\n文档ID: 25243\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93718\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93638\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "livingid",
+        "type": "string",
+        "required": true,
+        "description": "直播id，仅允许取消预约状态下的直播id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/living/delete_replay_data",
+    "method": "POST",
+    "summary": "删除直播回放",
+    "description": "权限说明：仅允许取消当前应用创建的直播。\n\n文档ID: 25244\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93719\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93743\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93860\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93874\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "livingid",
+        "type": "string",
+        "required": true,
+        "description": "直播id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/living/get_living_code",
+    "method": "POST",
+    "summary": "在微信中观看直播或直播回放",
+    "description": "权限说明：\n非直播系统应用仅允许获取当前应用创建的微信观看直播凭证。\n直播系统应用可以调用该企业任意直播的微信观看直播凭证。\n\n## 微信H5页面进入直播间\n\n获取到直播living_code之后，在微信H5页面里可使用微信开放标签（[点击查看更详细的调用方法](https://developers.weixin.qq.com/doc/offiaccount/OA_Web_Apps/Wechat_Open_Tag.html)），唤起直播小程序，进入直播或直播回放页。\n\n**开放标签参数**\n\n| 参数     | 必须 | 说明                                                         |\n| -------- | ---- | ------------------------------------------------------------ |\n| username | 是   | 固定填企业微信直播小程序原始id: gh_25e071b83ee0              |\n| path     | 是   | 跳转到直播小程序的路径，支持两种路径如下： (1) 跳到直播间，固定为：pages/watch/index?living_code=LIVING_CODE， (2) 跳到回放页，固定为：pages/watch/index?living_code=LIVING_CODE&replay=1, 其中LIVING_CODE为上文中“获取微信观看直播凭证”接口所获取 |\n\n**调用示例**\n\n```\n<wx-open-launch-weapp  id=\"launch-btn\"  username=\"gh_25e071b83ee0\"  path=\"pages/watch/index?living_code=LIVING_CODE\">  <template>    <style>.btn { padding: 12px }</style>    <button class=\"btn\">进入直播间</button>  </template></wx-open-launch-weapp><script>  var btn = document.getElementById('launch-btn');  btn.addEventListener('launch', function (e) {    console.log('success');  });  btn.addEventListener('error', function (e) {    console.log('fail', e.detail);  });</script>\n```\n\n## 微信小程序进入直播间\n\n获取到直播living_code之后，在微信小程序里可调用小程序接口wx.navigateToMiniProgram（[点击查看更详细的调用方法](https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.navigateToMiniProgram.html)），唤起直播小程序，进入直播或直播回放页。\n\n**请求参数**\n\n| 参数  | 必须 | 说明                                                         |\n| ----- | ---- | ------------------------------------------------------------ |\n| appId | 是   | 固定填企业微信直播小程序appid: wx7424030d69bde86e            |\n| path  | 是   | 跳转到直播小程序的路径，支持两种路径如下： (1) 跳到直播间，固定为：pages/watch/index?living_code=LIVING_CODE， (2) 跳到回放页，固定为：pages/watch/index?living_code=LIVING_CODE&replay=1, 其中LIVING_CODE为上文中“获取微信观看直播凭证”接口所获取 |\n\n**调用示例**\n\n```\nwx.navigateToMiniProgram({  appId: 'wx7424030d69bde86e',  path: 'pages/watch/index?living_code=LIVING_CODE',  success(res) {    // 打开成功  }})\n```\n\n\n\n文档ID: 26465\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93721\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93641\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "livingid",
+        "type": "string",
+        "required": true,
+        "description": "直播id"
+      },
+      {
+        "name": "openid",
+        "type": "string",
+        "required": true,
+        "description": "微信用户的openid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/living/get_user_all_livingid",
+    "method": "POST",
+    "summary": "获取成员直播ID列表",
+    "description": "权限说明：「上课直播/直播」应用有获取用户的所有直播 自建应用和第三方应用只能获取本应用创建的直播\n\n文档ID: 26267\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93634\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93714\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "上一次调用时返回的next_cursor，第一次拉取可以不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "每次拉取的数据量，默认值和最大值都为100"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "企业成员的userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/living/get_living_info",
+    "method": "GET",
+    "summary": "获取直播详情",
+    "description": "权限说明：「上课直播/直播」应用可获取用户的所有直播 自建应用和第三方应用只能获取本应用创建的直播\n\n文档ID: 21995\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93635\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93715\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "livingid",
+        "in": "query",
+        "required": true,
+        "description": "直播ID",
+        "example": ""
+      },
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/living/get_watch_stat",
+    "method": "POST",
+    "summary": "获取直播观看明细",
+    "description": "权限说明：「上课直播/直播」应用有获取用户的所有直播 自建应用和第三方应用只能获取本应用创建的直播\n\n文档ID: 21999\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93716\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93636\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "livingid",
+        "type": "string",
+        "required": true,
+        "description": "直播的id"
+      },
+      {
+        "name": "next_key",
+        "type": "string",
+        "required": false,
+        "description": "上一次调用时返回的next_key，初次调用可以填”0”"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/living/get_living_share_info",
+    "method": "POST",
+    "summary": "获取跳转小程序商城的直播观众信息",
+    "description": "通过此接口，开发者可获取跳转小程序商城的直播间(“推广产品”直播)观众id、邀请人id及对应直播间id，以打通卖货直播的“人货场”信息闭环。\n\n\n权限说明：系统应用「直播」默认可使用此接口 自建应用需要配置在“可调用接口的应用”里 第三方服务商创建应用的时候，需要开启“直播接口权限” 跳转的小程序需要与企业有绑定关系\n\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "ww_share_code",
+        "type": "string",
+        "required": true,
+        "description": "“推广产品”直播观众跳转小程序商城时会在小程序path中带上ww_share_code=xxxxx参数"
+      }
+    ],
+    "need_auth": true
+  }
+]

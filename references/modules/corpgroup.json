@@ -1,0 +1,571 @@
+[
+  {
+    "path": "/cgi-bin/corpgroup/corp/list_app_share_info",
+    "method": "POST",
+    "summary": "获取应用共享信息",
+    "description": "上级企业通过该接口获取某个应用分享给的所有企业列表。\n特别注意，对于有敏感权限的应用，需要下级企业确认后才能共享成功，若下级企业未确认，则不会存在于该接口的返回列表\n\n权限说明：自建应用和第三方应用\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证，上级企业应用access_token",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "上级/上游企业应用agentid"
+      },
+      {
+        "name": "business_type",
+        "type": "integer",
+        "required": false,
+        "description": "填0则为企业互联/局校互联，填1则表示上下游企业"
+      },
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": false,
+        "description": "下级/下游企业corpid，若指定该参数则表示拉取该下级/下游企业的应用共享信息"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值100，默认情况或者值为0表示下拉取全量数据，建议分页拉取或者通过指定corpid参数拉取。"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/corpgroup/corp/list_app_share_info",
+    "method": "GET",
+    "summary": "获取应用共享信息",
+    "description": "局校互联中的局端或者上下游中的上游企业通过该接口可以获取某个应用分享给的所有企业列表。\n特别注意，对于有敏感权限的应用，需要下级/下游企业确认后才能共享成功，若下级/下游企业未确认，则不会存在于该接口的返回列表\n\n权限说明：\n\n自建应用和第三方应用",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证，上级/上游企业应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "上级/上游企业应用agentid"
+      },
+      {
+        "name": "business_type",
+        "type": "integer",
+        "required": false,
+        "description": "填0则为企业互联/局校互联，填1则表示上下游企业"
+      },
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": false,
+        "description": "下级/下游企业corpid，若指定该参数则表示拉取该下级/下游企业的应用共享信息"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值100，默认情况或者值为0表示下拉取全量数据"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/corpgroup/corp/gettoken",
+    "method": "POST",
+    "summary": "获取下级/下游企业的access_token",
+    "description": "获取应用可见范围内下级/下游企业的access_token，该access_token可用于调用下级/下游企业通讯录的只读接口。\n权限说明：\n自建应用",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证，上级/上游企业应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "已授权的下级/下游企业corpid"
+      },
+      {
+        "name": "business_type",
+        "type": "integer",
+        "required": false,
+        "description": "填0则为企业互联/局校互联，填1则表示上下游企业"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "已授权的下级/下游企业应用ID"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/corpgroup/corp/get_chain_list",
+    "method": "GET",
+    "summary": "获取上下游列表",
+    "description": "**权限说明：**\n\n- 自建应用/代开发应用可调用，仅返回应用可见范围内的上下游列表\n- 上下游系统应用可调用，返回全部的上下游列表",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。上游企业应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/corpgroup/corp/get_chain_group",
+    "method": "POST",
+    "summary": "获取上下游通讯录分组",
+    "description": "自建应用可通过该接口获取企业上下游通讯录分组详情\n\n**权限说明：**\n\n- 自建应用/代开发应用可调用，仅可指定或返回应用可见范围内的分组列表\n- 上下游系统应用可调用，可指定或返回全部的分组列表",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。上游企业应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chain_id",
+        "type": "string",
+        "required": true,
+        "description": "上下游id"
+      },
+      {
+        "name": "groupid",
+        "type": "string",
+        "required": false,
+        "description": "分组id。填写此参数返回指定分组，不填则返回全部分组"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/corpgroup/corp/get_chain_corpinfo_list",
+    "method": "GET",
+    "summary": "获取企业上下游通讯录分组下的企业详情列表",
+    "description": "自建应用可通过该接口获取企业上下游通讯录的某个分组下的企业列表\n\n**参数说明 ：**\n\n> 如需获取该分组及其子分组的所有企业详情，需先获取该分组下的所有子分组，然后再获取子分组下的企业，逐层递归获取。\n\n**权限说明：**\n\n- 自建应用/代开发应用可调用，仅返回应用可见范围内的企业列表\n- 上下游系统应用可调用，返回全部的企业列表\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。上游企业应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chain_id",
+        "type": "string",
+        "required": true,
+        "description": "上下游id"
+      },
+      {
+        "name": "groupid",
+        "type": "integer",
+        "required": true,
+        "description": "分组id。如果不填，表示根目录"
+      },
+      {
+        "name": "need_pending",
+        "type": "boolean",
+        "required": true,
+        "description": "是否需要返回未加入的企业。默认不返回"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": true,
+        "description": "开启分页使用，传入返回值next_cursor"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": true,
+        "description": ">0开启分页功能。"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/corpgroup/corp/get_chain_corpinfo",
+    "method": "POST",
+    "summary": "获取企业上下游通讯录下的企业信息",
+    "description": "自建应用/代开发应用和上下游系统应用可通过该接口获取企业上下游通讯录的某个企业的自定义id和所属分组的分组id\n\n**权限说明：**\n\n- 自建应用/代开发应用可调用，仅可指定应用可见范围内的企业\n- 上下游系统应用可调用，可指定上下游内的所有企业",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证。上游企业应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chain_id",
+        "type": "string",
+        "required": true,
+        "description": "上下游id"
+      },
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "已加入企业id"
+      },
+      {
+        "name": "pending_corpid",
+        "type": "string",
+        "required": true,
+        "description": "待加入企业id（corpid和pending_corpid至少填一个，同时填corpid生效"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/corpgroup/corp/remove_corp",
+    "method": "GET",
+    "summary": "移除企业",
+    "description": "上级/上游企业通过该接口移除下游企业\n\n**权限说明：**\n\n- 仅已验证的企业可调用\n- 仅上下游系统应用可调用\n\n**并发限制：5**",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证，上游企业应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chain_id",
+        "type": "string",
+        "required": true,
+        "description": "上下游id"
+      },
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "需要移除的下游企业corpid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/corpgroup/import_chain_contact",
+    "method": "GET",
+    "summary": "提交批量导入上下游联系人任务",
+    "description": "\n1、企业负责人指老板、法人、IT 管理员或主要对接人；单企业最多填写 5 人，也可以不填；\n2、上下游企业名称请填写完整、准确；\n3、支持国内、国际手机号（国内手机号直接输入手机号即可；国际手机号必须包含加号以及国家地区码，格式示例：“+85259****4”）；\n4、表格中填写的企业负责人/成员会在企业微信、微信上收到邀请，确认后即可加入当前上下游；\n5、若上下游企业未创建，需任一企业负责人查收微信服务通知，点击激活企业后，成员才会收到邀请；\n6、单次导入的企业总数不得超过1000个，导入的企业数加上下游空间的企业数不能超过上下游空间的企业限制;\n7、单个企业导入人数不得超过200人;\n8、单次最多能导入2000人;\n9、每天最多能导入20000人\n10、只允许串行调用\n\n**权限说明：**\n\n- 仅已验证的企业可调用\n- 仅上下游系统应用可调用\n\n \n\n**导入任务限制：**\n同时只能存在一个导入任务。导入任务包括通过API提交的任务和从管理后台提交的导入任务。\n\n**返回结果：**\n\n> 可使用jobid通过[获取异步任务结果](https://developer.work.weixin.qq.com/document/path/95821#38785)接口查询任务执行状态及结果\n> 当开启了[上下游应用回调通知](https://developer.work.weixin.qq.com/document/path/95821#39114)后，任务运行完成时会推送[异步任务完成通知](https://developer.work.weixin.qq.com/document/path/95821#38773)\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chain_id",
+        "type": "string",
+        "required": true,
+        "description": "上下游id。文件中的联系人将会被导入此上下游中"
+      },
+      {
+        "name": "contact_list",
+        "type": "array",
+        "required": true,
+        "description": "上下游联系人列表。这些联系人将会被导入此上下游中"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/corpgroup/getresult",
+    "method": "GET",
+    "summary": "获取异步任务结果",
+    "description": "**权限说明：**\n\n只能查询已经提交过的历史任务。\n\n**并发限制：5**\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      },
+      {
+        "name": "jobid",
+        "in": "query",
+        "required": false,
+        "description": "异步任务id，最大长度为64字节",
+        "example": "JOBID"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/corpgroup/unionid_to_external_userid",
+    "method": "POST",
+    "summary": "上下游企业应用获取微信用户的external_userid",
+    "description": "external_userid的说明\nexternal_userid是企业微信用于表示企业的外部联系人而设立的id，且满足以下条件\n假设同一个微信用户属于多个下游企业的外部联系人\n1.同一上游企业获取到不同企业的外部联系人的external_userid不一致。\n2.不同一上游企业获取同一个企业的同一个外部联系人的external_userid也不一致。\n\n通过unionid和openid查询external_userid\n\n权限说明：\n调用该接口的应用必须是上下游共享的应用\nunionid（unionid的主体为绑定了该小程序的微信开放平台账号主体）和openid（即小程序账号主体）的主体需与当前企业的主体一致。\nopenid与unionid必须是在同一个小程序获取到的\n调用频率最大为10000次/小时",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "应用的access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "unionid",
+        "type": "string",
+        "required": true,
+        "description": "微信客户的unionid"
+      },
+      {
+        "name": "openid",
+        "type": "string",
+        "required": true,
+        "description": "微信客户的openid"
+      },
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": false,
+        "description": "需要换取的企业corpid，不填则拉取所有企业"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/corpgroup/rule/list_ids",
+    "method": "POST",
+    "summary": "获取对接规则id列表",
+    "description": "上下游系统应用可通过该接口获取企业上下游规则id列表\n\n**权限说明：**\n\n仅上下游系统应用可调用，仅适用于上下游中创建空间的主企业调用。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chain_id",
+        "type": "string",
+        "required": true,
+        "description": "上下游id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/corpgroup/rule/delete_rule",
+    "method": "POST",
+    "summary": "删除对接规则",
+    "description": "上下游系统应用可通过该接口删除企业上下游规则\n\n**权限说明：**\n\n仅上下游系统应用可调用，仅适用于上下游中创建空间的主企业调用。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chain_id",
+        "type": "string",
+        "required": true,
+        "description": "上下游id"
+      },
+      {
+        "name": "rule_id",
+        "type": "integer",
+        "required": true,
+        "description": "上下游规则id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/corpgroup/rule/get_rule_info",
+    "method": "GET",
+    "summary": "获取对接规则详情",
+    "description": "上下游系统应用可通过该接口获取企业上下游规则详情\n\n**权限说明：**\n\n仅上下游系统应用可调用，仅适用于上下游中创建空间的主企业调用。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chain_id",
+        "type": "string",
+        "required": true,
+        "description": "上下游id"
+      },
+      {
+        "name": "rule_id",
+        "type": "integer",
+        "required": true,
+        "description": "上下游规则id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/corpgroup/rule/add_rule",
+    "method": "GET",
+    "summary": "新增对接规则",
+    "description": "上下游系统应用可通过该接口新增一条对接规则\n\n**权限说明：**\n\n仅上下游系统应用可调用，仅适用于上下游中创建空间的主企业调用。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chain_id",
+        "type": "string",
+        "required": true,
+        "description": "上下游id"
+      },
+      {
+        "name": "rule_info",
+        "type": "object",
+        "required": true,
+        "description": "上下游关系规则的详情"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/corpgroup/rule/modify_rule",
+    "method": "GET",
+    "summary": "更新对接规则",
+    "description": "上下游应用可通过该接口修改一条对接规则\n\n**权限说明：**\n\n仅上下游应用可调用，仅适用于上下游中创建空间的主企业调用。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chain_id",
+        "type": "string",
+        "required": true,
+        "description": "上下游id"
+      },
+      {
+        "name": "rule_id",
+        "type": "integer",
+        "required": true,
+        "description": "上下游规则id"
+      },
+      {
+        "name": "rule_info",
+        "type": "object",
+        "required": true,
+        "description": "上下游关系规则的详情"
+      }
+    ],
+    "need_auth": false
+  }
+]

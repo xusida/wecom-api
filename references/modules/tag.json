@@ -1,0 +1,248 @@
+[
+  {
+    "path": "/cgi-bin/tag/create",
+    "method": "POST",
+    "summary": "创建标签",
+    "description": "权限说明：创建的标签属于该应用，只有该应用的secret才可以增删成员。\n\n文档ID: 10915\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90210\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90346\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90829\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "tagname",
+        "type": "string",
+        "required": true,
+        "description": "标签名称，长度限制为32个字以内（汉字或英文字母），标签名不可与其他标签重名。"
+      },
+      {
+        "name": "tagid",
+        "type": "integer",
+        "required": false,
+        "description": "标签id，非负整型，指定此参数时新增的标签会生成对应的标签id，不指定时则以目前最大的id自增。"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/tag/update",
+    "method": "POST",
+    "summary": "更新标签名字",
+    "description": "权限说明：调用的应用必须是指定标签的创建者。\n\n文档ID: 10919\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90211\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90347\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90830\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "tagname",
+        "type": "string",
+        "required": true,
+        "description": "标签名称，长度限制为32个字（汉字或英文字母），标签不可与其他标签重名。"
+      },
+      {
+        "name": "tagid",
+        "type": "integer",
+        "required": true,
+        "description": "标签ID"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/tag/delete",
+    "method": "GET",
+    "summary": "删除标签",
+    "description": "权限说明：调用的应用必须是指定标签的创建者。\n\n文档ID: 10920\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90212\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90348\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90831\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "tagid",
+        "in": "query",
+        "required": true,
+        "description": "标签ID",
+        "example": "{{tagid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/tag/get",
+    "method": "GET",
+    "summary": "获取标签成员",
+    "description": "权限说明：无限制，但返回列表仅包含应用可见范围的成员；第三方可获取自己创建的标签及应用可见范围内的标签详情\n\n文档ID: 10921\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90213\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90349\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90832\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "tagid",
+        "in": "query",
+        "required": true,
+        "description": "标签ID",
+        "example": "{{tagid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/tag/addtagusers",
+    "method": "POST",
+    "summary": "增加标签成员",
+    "description": "权限说明：调用的应用必须是指定标签的创建者；成员属于应用的可见范围。\n注意，每个标签下部门数和人员数总和不能超过3万个。\n文档ID: 10923\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90214\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90350\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90833\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userlist",
+        "type": "array",
+        "required": false,
+        "description": "企业成员ID列表，注意：userlist、partylist不能同时为空，单次请求个数不超过1000"
+      },
+      {
+        "name": "partylist",
+        "type": "array",
+        "required": false,
+        "description": "企业部门ID列表，注意：userlist、partylist不能同时为空，单次请求个数不超过100"
+      },
+      {
+        "name": "tagid",
+        "type": "integer",
+        "required": true,
+        "description": "标签ID"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/tag/deltagusers",
+    "method": "POST",
+    "summary": "删除标签成员",
+    "description": "权限说明：调用的应用必须是指定标签的创建者；成员属于应用的可见范围。\n\n文档ID: 10925\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90215\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90351\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90834\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userlist",
+        "type": "array",
+        "required": false,
+        "description": "企业成员ID列表，注意：userlist、partylist不能同时为空，单次请求长度不超过1000"
+      },
+      {
+        "name": "partylist",
+        "type": "array",
+        "required": false,
+        "description": "企业部门ID列表，注意：userlist、partylist不能同时为空，单次请求长度不超过100"
+      },
+      {
+        "name": "tagid",
+        "type": "integer",
+        "required": true,
+        "description": "标签ID"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/tag/list",
+    "method": "GET",
+    "summary": "获取标签列表",
+    "description": "权限说明：自建应用或通讯同步助手可以获取所有标签列表；第三方应用仅可获取自己创建的标签。\n\n文档ID: 10926\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90216\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90352\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90835\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  }
+]

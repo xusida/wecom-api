@@ -1,0 +1,182 @@
+[
+  {
+    "path": "/cgi-bin/export/simple_user",
+    "method": "POST",
+    "summary": "导出成员",
+    "description": "企业通讯录安全特别重要，企业微信将持续升级加固通讯录接口的安全机制，以下是关键的变更点：\n\n- **【重要】**从2022年8月15日10点开始，“企业管理后台 - 管理工具 - 通讯录同步”的新增IP将不能再调用此接口，企业可通过「[获取成员ID列表](https://developer.work.weixin.qq.com/document/path/94950#40412)」和「[获取部门ID列表](https://developer.work.weixin.qq.com/document/path/94950#36259)」接口获取userid和部门ID列表。[查看调整详情](https://developer.work.weixin.qq.com/document/path/94950#40802)。\n\n AESKey=Base64_Decode(encoding_aeskey + “=”)\n\n权限说明：\n\n仅会返回有权限的人员列表",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "encoding_aeskey",
+        "type": "string",
+        "required": true,
+        "description": "base64encode的加密密钥，长度固定为43，加密方式采用aes-256-cbc方式"
+      },
+      {
+        "name": "block_size",
+        "type": "integer",
+        "required": false,
+        "description": "每块数据的人员数，支持范围[10^4,10^6]，默认值为10^6"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/export/user",
+    "method": "POST",
+    "summary": "导出成员详情",
+    "description": "企业通讯录安全特别重要，企业微信将持续升级加固通讯录接口的安全机制，以下是关键的变更点：\n\n- **【重要】**从2022年8月15日10点开始，“企业管理后台 - 管理工具 - 通讯录同步”的新增IP将不能再调用此接口，企业可通过「[获取成员ID列表](https://developer.work.weixin.qq.com/document/path/94951#40412)」和「[获取部门ID列表](https://developer.work.weixin.qq.com/document/path/94951#36259)」接口获取userid和部门ID列表。[查看调整详情](https://developer.work.weixin.qq.com/document/path/94951#40802)。\n\nAESKey=Base64_Decode(encoding_aeskey + “=”)\n\n权限说明：\n\n仅会返回有权限的人员列表",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "encoding_aeskey",
+        "type": "string",
+        "required": true,
+        "description": "base64encode的加密密钥，长度固定为43，加密方式采用aes-256-cbc方式"
+      },
+      {
+        "name": "block_size",
+        "type": "integer",
+        "required": false,
+        "description": "每块数据的人员数，支持范围[10^4,10^6]，默认值为10^6"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/export/department",
+    "method": "POST",
+    "summary": "导出部门",
+    "description": "企业通讯录安全特别重要，企业微信将持续升级加固通讯录接口的安全机制，以下是关键的变更点：\n\n- **【重要】**从2022年8月15日10点开始，“企业管理后台 - 管理工具 - 通讯录同步”的新增IP将不能再调用此接口，企业可通过「[获取成员ID列表](https://developer.work.weixin.qq.com/document/path/94952#40412)」和「[获取部门ID列表](https://developer.work.weixin.qq.com/document/path/94952#36259)」接口获取userid和部门ID列表。[查看调整详情](https://developer.work.weixin.qq.com/document/path/94952#40802)。\n\n \n\n> AESKey=Base64_Decode(encoding_aeskey + “=”)\n\n权限说明：\n\n仅返回有权限的部门列表",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "encoding_aeskey",
+        "type": "string",
+        "required": true,
+        "description": "base64encode的加密密钥，长度固定为43，加密方式采用aes-256-cbc方式"
+      },
+      {
+        "name": "block_size",
+        "type": "integer",
+        "required": false,
+        "description": "每块数据的部门数，支持范围[10^4,10^6]，默认值为10^6"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/export/taguser",
+    "method": "POST",
+    "summary": "导出标签成员",
+    "description": "AESKey=Base64_Decode(encoding_aeskey + “=”)\n\n权限说明：\n\n要求对标签有读取权限",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "tagid",
+        "type": "integer",
+        "required": true,
+        "description": "需要导出的标签"
+      },
+      {
+        "name": "encoding_aeskey",
+        "type": "string",
+        "required": true,
+        "description": "base64encode的加密密钥，长度固定为43，加密方式采用aes-256-cbc方式"
+      },
+      {
+        "name": "block_size",
+        "type": "integer",
+        "required": false,
+        "description": "每块数据的人员数和部门数之和，支持范围[10^4,10^6]，默认值为10^6"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/export/get_result",
+    "method": "GET",
+    "summary": "获取导出结果",
+    "description": "权限说明：获取任务结果的调用身份需要与提交任务的一致\n\n数据格式\n① 成员\nuserlist内容与获取部门成员接口一致\n{\n   \"userlist\": [\n           {\n                  \"userid\": \"zhangsan\",\n                  \"name\": \"张三\",\n                  \"department\": [1, 2],\n                  \"open_userid\": \"xxxxxx\"\n           },\n           {\n                  \"userid\": \"lisi\",\n                  \"name\": \"李四\",\n                  \"department\": [1, 2],\n                  \"open_userid\": \"xxxxxx\"\n           }\n     ]\n}\n② 成员详情\nuserlist内容与获取部门成员详情接口一致\n\n{\n    \"userlist\": [{\n        \"userid\": \"zhangsan\",\n        \"name\": \"李四\",\n        \"department\": [1, 2],\n        \"order\": [1, 2],\n        \"position\": \"后台工程师\",\n        \"mobile\": \"13800000000\",\n        \"gender\": \"1\",\n        \"email\": \"zhangsan@gzdev.com\",\n        .....其他字段省略.....\n    }]\n}\n③ 部门\ndepartment内容与获取部门列表接口一致\n\n{\n   \"department\": [\n       {\n           \"id\": 2,\n           \"name\": \"广州研发中心\",\n           \"name_en\": \"RDGZ\",\n           \"parentid\": 1,\n           \"order\": 10\n       },\n       {\n           \"id\": 3,\n           \"name\": \"邮箱产品部\",\n           \"name_en\": \"mail\",\n           \"parentid\": 2,\n           \"order\": 40\n       }\n   ]\n}\n④ 标签成员\nuserlist和partylist内容与获取标签成员接口一致\n{\n   \"tagname\": \"乒乓球协会\",\n   \"userlist\": [\n         {\n             \"userid\": \"zhangsan\",\n             \"name\": \"李四\"\n         }\n     ],\n   \"partylist\": [2]\n}\n\n----------------------------------------\n文档ID: 31884\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94854\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94954\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "jobid",
+        "in": "query",
+        "required": true,
+        "description": "",
+        "example": "jobid_xxxxxxxxxxxxxxx"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  }
+]

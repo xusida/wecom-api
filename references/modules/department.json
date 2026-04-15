@@ -1,0 +1,226 @@
+[
+  {
+    "path": "/cgi-bin/department/get",
+    "method": "GET",
+    "summary": "获取单个部门详情",
+    "description": "企业通讯录安全特别重要，企业微信将持续升级加固通讯录接口的安全机制，以下是关键的变更点：\n\n- **【重要】**从2022年8月15日10点开始，“企业管理后台 - 管理工具 - 通讯录同步”的新增IP将不能再调用此接口，企业可通过「[获取部门ID列表](https://developer.work.weixin.qq.com/document/path/95407#36259)」接口获取部门ID列表。[查看调整详情](https://developer.work.weixin.qq.com/document/path/95407#40802)。\n\n**权限说明：**\n\n| 应用类型         | 权限说明                                                     |\n| ---------------- | ------------------------------------------------------------ |\n| 第三方普通应用   | 若企业授权了组织架构信息权限，可获取企业所有部门ID、部门负责人、父部门ID; 若未授权组织架构信息权限，只能拉取token对应的应用的可见范围内部门详情 |\n| 第三方通讯录应用 | 可获取企业所有部门详情，部门名字除外                         |\n| 代开发自建应用   | 只能拉取token对应的应用的权限范围内的部门详情                |\n| 普通自建应用     | 只能拉取token对应的应用的权限范围内的部门详情                |\n| 通讯录同步助手   | 可获取企业所有部门详情                                       |",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": false,
+        "description": "部门id。",
+        "example": "ID"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/department/create",
+    "method": "POST",
+    "summary": "创建部门",
+    "description": "第三方仅通讯录应用可以调用。\n\n注意，部门的最大层级为15层；部门总数不能超过3万个；每个部门下的节点不能超过3万个。建议保证创建的部门和对应部门成员是串行化处理。\n\n文档ID: 10076\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90205\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90341\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90824\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "部门名称。同一个层级的部门名称不能重复。长度限制为1~32个字符，字符不能包括\\:*?”<>｜"
+      },
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "description": "部门id，32位整型，指定时必须大于1。若不填该参数，将自动生成id"
+      },
+      {
+        "name": "parentid",
+        "type": "integer",
+        "required": true,
+        "description": "父部门id，32位整型"
+      },
+      {
+        "name": "name_en",
+        "type": "string",
+        "required": false,
+        "description": "英文名称。同一个层级的部门名称不能重复。需要在管理后台开启多语言支持才能生效。长度限制为1~32个字符，字符不能包括\\:*?”<>｜"
+      },
+      {
+        "name": "order",
+        "type": "integer",
+        "required": false,
+        "description": "在父部门中的次序值。order值大的排序靠前。有效的值范围是[0, 2^32)"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/department/update",
+    "method": "POST",
+    "summary": "更新部门",
+    "description": "权限说明 ：\n应用须拥有指定部门的管理权限。如若要移动部门，需要有新父部门的管理权限。\n第三方仅通讯录应用可以调用。\n\n注意，部门的最大层级为15层；部门总数不能超过3万个；每个部门下的节点不能超过3万个。\n\n\n文档ID: 10077\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90206\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90342\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90825\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "部门名称。长度限制为1~32个字符，字符不能包括\\:*?”<>｜"
+      },
+      {
+        "name": "id",
+        "type": "integer",
+        "required": true,
+        "description": "部门id"
+      },
+      {
+        "name": "parentid",
+        "type": "integer",
+        "required": false,
+        "description": "父部门id"
+      },
+      {
+        "name": "name_en",
+        "type": "string",
+        "required": false,
+        "description": "英文名称，需要在管理后台开启多语言支持才能生效。长度限制为1~32个字符，字符不能包括\\:*?”<>｜"
+      },
+      {
+        "name": "order",
+        "type": "integer",
+        "required": false,
+        "description": "在父部门中的次序值。order值大的排序靠前。有效的值范围是[0, 2^32)"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/department/delete",
+    "method": "GET",
+    "summary": "删除部门",
+    "description": "权限说明：应用须拥有指定部门的管理权限。 第三方仅通讯录应用可以调用。\n\n文档ID: 10079\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90207\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90343\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90826\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": true,
+        "description": "部门id。（注：不能删除根部门；不能删除含有子部门、成员的部门）",
+        "example": "{{id}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/department/list",
+    "method": "GET",
+    "summary": "获取部门列表",
+    "description": "企业通讯录安全特别重要，企业微信将持续升级加固通讯录接口的安全机制，以下是关键的变更点：\n\n- **【重要】**从2022年8月15日10点开始，“企业管理后台 - 管理工具 - 通讯录同步”的新增IP将不能再调用此接口，企业可通过「[获取部门ID列表](https://developer.work.weixin.qq.com/document/path/90344#36259)」接口获取部门ID列表。[查看调整详情](https://developer.work.weixin.qq.com/document/path/90344#40802)。\n\n由于该接口性能较低，建议换用[获取子部门ID列表](https://developer.work.weixin.qq.com/document/path/90344#36259)与[获取单个部门详情](https://developer.work.weixin.qq.com/document/path/90344#36260)。\n\n权限说明：\n\n只能拉取token对应的应用的权限范围内的部门列表",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": true,
+        "description": "\t部门id。获取指定部门及其下的子部门（以及及子部门的子部门等等，递归）。 如果不填，默认获取全量组织架构",
+        "example": "{{id}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/department/simplelist",
+    "method": "GET",
+    "summary": "获取子部门ID列表",
+    "description": "**权限说明：**\n\n| 应用类型         | 权限说明                                                     |\n| ---------------- | ------------------------------------------------------------ |\n| 第三方普通应用   | 若企业授权了“组织架构信息”权限，可获取企业所有部门id; 若未授权“组织架构信息”权限，只能拉取token对应的应用的权限范围内的部门列表 |\n| 第三方通讯录应用 | 可获取企业所有部门id                                         |\n| 代开发自建应用   | 只能拉取token对应的应用的权限范围内的部门列表                |\n| 普通自建应用     | 只能拉取token对应的应用的权限范围内的部门列表                |\n| 通讯录同步助手   | 可获取企业所有部门id                                         |\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": false,
+        "description": "部门id。获取指定部门及其下的子部门（以及子部门的子部门等等，递归）。 如果不填，默认获取全量组织架构",
+        "example": "ID"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  }
+]

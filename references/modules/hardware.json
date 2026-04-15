@@ -1,0 +1,49 @@
+[
+  {
+    "path": "/cgi-bin/hardware/get_hardware_checkin_data",
+    "method": "POST",
+    "summary": "获取设备打卡数据",
+    "description": "可通过此接口，获取考勤设备上产生的所有原始打卡记录，包括未被打卡应用记录的不符合打卡规则的记录。\n第三方应用可获取应用可见范围内员工在考勤设备上产生的所有原始打卡记录，包括未被打卡应用记录的不符合打卡规则的记录。\n\n> 1. 获取记录时间跨度不超过一个月\n> 2. 用户列表不超过100个。若用户超过100个，请分批获取\n> 3. 获取的是通过考勤设备打卡的原始记录，不包含企业微信app手机打卡的记录\n> 4. userid无效时，忽略该参数，不报错\n\n**权限说明**:\n\n- 企业需要使用“打卡”secret所获取的accesstoken来调用（获取方式参考：[文档-获取access_token](https://work.weixin.qq.com/api/doc#90000/90135/91039)）；\n- 第三方应用需具有“打卡->获取考勤机打卡原始数据”权限\n\n\n文档ID: 35023\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/95141\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。第三方需要通过用户明确授权后才可以调用该接口。获取企业access_token方式参考：获取企业凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "filter_type",
+        "type": "integer",
+        "required": false,
+        "description": "过滤类型，1表示按打卡时间过滤，2表示按设备上传打卡记录的时间过滤，默认值是1"
+      },
+      {
+        "name": "useridlist",
+        "type": "array",
+        "required": true,
+        "description": "需要获取打卡记录的用户列表"
+      },
+      {
+        "name": "endtime",
+        "type": "integer",
+        "required": true,
+        "description": "Unix时间戳，当filter_type为1时，表示打卡的结束时间；当filter_type为2时，表示设备上传记录的结束时间"
+      },
+      {
+        "name": "starttime",
+        "type": "integer",
+        "required": true,
+        "description": "Unix时间戳，当filter_type为1时，表示打卡的开始时间；当filter_type为2时，表示设备上传记录的开始时间"
+      }
+    ],
+    "need_auth": true
+  }
+]

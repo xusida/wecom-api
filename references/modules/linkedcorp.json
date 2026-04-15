@@ -1,0 +1,180 @@
+[
+  {
+    "path": "/cgi-bin/linkedcorp/agent/get_perm_list",
+    "method": "POST",
+    "summary": "获取应用的可见范围",
+    "description": "本接口只返回互联企业中非本企业内的成员和部门的信息，如果要获取本企业的可见范围，请调用“获取应用”接口\n\n权限说明：仅自建应用可调用。\n\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/linkedcorp/user/get",
+    "method": "POST",
+    "summary": "获取互联企业成员详细信息",
+    "description": "权限说明：仅自建应用可调用，应用须拥有指定成员的查看权限。\n\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "该字段用的是互联应用可见范围接口返回的userids参数，用的是 CorpId + ’/‘ + USERID 拼成的字符串"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/linkedcorp/user/simplelist",
+    "method": "POST",
+    "summary": "获取互联企业部门成员",
+    "description": "权限说明：仅自建应用可调用，应用须拥有指定部门的查看权限。\n\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "fetch_child",
+        "type": "boolean",
+        "required": false,
+        "description": "是否递归获取子部门下面的成员：1-递归获取，0-只获取本部门，不传默认只获取本部门成员"
+      },
+      {
+        "name": "department_id",
+        "type": "string",
+        "required": true,
+        "description": "该字段用的是互联应用可见范围接口返回的department_ids参数，用的是 linkedid + ’/‘ + department_id 拼成的字符串"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/linkedcorp/user/list",
+    "method": "POST",
+    "summary": "获取互联企业部门成员详情",
+    "description": "权限说明：仅自建应用可调用，应用须拥有指定部门的查看权限。\n\n ",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "errcode",
+        "type": "integer",
+        "required": true,
+        "description": "返回码"
+      },
+      {
+        "name": "errmsg",
+        "type": "string",
+        "required": true,
+        "description": "对返回码的文本描述内容"
+      },
+      {
+        "name": "userlist",
+        "type": "array",
+        "required": true,
+        "description": "成员列表，user包含的属性可在管理端配置"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/linkedcorp/department/list",
+    "method": "POST",
+    "summary": "获取互联企业部门列表",
+    "description": "权限说明：仅自建应用可调用，应用须拥有指定部门的查看权限。\n\n文档ID: 24273\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93170\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "department_id",
+        "type": "string",
+        "required": true,
+        "description": "该字段用的是互联应用可见范围接口返回的department_ids参数，用的是 linkedid + ’/‘ + department_id 拼成的字符串"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/linkedcorp/message/send",
+    "method": "POST",
+    "summary": "发送应用消息",
+    "description": "接口概述：互联企业是企业微信提供的满足集团与子公司、企业与上下游供应商进行连接的功能，企业可以共享通讯录以及应用给互联企业，如需要，你可以前往管理后台-通讯录创建互联企业，之后你可以在自建应用的可见范围设置互联企业的通讯录；此接口主要满足开发者给互联企业成员推送消息的诉求。\n\n如果部分接收人无权限或不存在，发送仍然执行，但会返回无效的部分（即invaliduser或invalidparty），常见的原因是接收人不在应用的可见范围内。\n\n各个消息类型的具体POST格式参考以下文档。\n## 消息类型\n\n### 文本消息\n\n**请求示例：**\n\n```\n{    \"touser\" : [\"userid1\",\"userid2\",\"CorpId1/userid1\",\"CorpId2/userid2\"],    \"toparty\" : [\"partyid1\",\"partyid2\",\"LinkedId1/partyid1\",\"LinkedId2/partyid2\"],    \"totag\" : [\"tagid1\",\"tagid2\"],    \"toall\" : 0,    \"msgtype\" : \"text\",   \"agentid\" : 1,   \"text\" : {       \"content\" : \"你的快递已到，请携带工卡前往邮件中心领取。\\n出发前可查看<a href=\\\"http://work.weixin.qq.com\\\">邮件中心视频实况</a>，聪明避开排队。\"   },   \"safe\":0}\n```\n\n**参数说明：**\n\n| 参数    | 是否必须 | 说明                                                         |\n| ------- | -------- | ------------------------------------------------------------ |\n| touser  | 否       | 成员ID列表（消息接收者，最多支持1000个）。每个元素的格式为： corpid/userid，其中，corpid为该互联成员所属的企业，userid为该互联成员所属企业中的帐号。如果是本企业的成员，则直接传userid即可 |\n| toparty | 否       | 部门ID列表，最多支持100个。partyid在互联圈子内唯一。每个元素都是字符串类型，格式为：linked_id/party_id，其中linked_id是互联id，party_id是在互联圈子中的部门id。如果是本企业的部门，则直接传party_id即可。 |\n| totag   | 否       | 本企业的标签ID列表，最多支持100个。                          |\n| toall   | 否       | 1表示发送给应用可见范围内的所有人（包括互联企业的成员），默认为0 |\n| msgtype | 是       | 消息类型，此时固定为：text                                   |\n| agentid | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| content | 是       | 消息内容，最长不超过2048个字节                               |\n| safe    | 否       | 表示是否是保密消息，0表示否，1表示是，默认0                  |\n\n注意：linked_id为互联ID，此ID可以在管理后台-通讯录-互联企业-详情里查看\n![img](https://cdn3.apifox.cn/markdown-img/202110/08/201926-fB3dqx.png?imageslim)\n\n### 图片消息\n\n**请求示例：**\n\n```\n{    \"touser\" : [\"userid1\",\"userid2\",\"CorpId1/userid1\",\"CorpId2/userid2\"],    \"toparty\" : [\"partyid1\",\"partyid2\",\"LinkedId1/partyid1\",\"LinkedId2/partyid2\"],    \"totag\" : [\"tagid1\",\"tagid2\"],    \"toall\" : 0,   \"msgtype\" : \"image\",   \"agentid\" : 1,   \"image\" : {        \"media_id\" : \"MEDIA_ID\"   },   \"safe\":0}\n```\n\n**请求参数：**\n\n| 参数     | 是否必须 | 说明                                                         |\n| -------- | -------- | ------------------------------------------------------------ |\n| touser   | 否       | 成员ID列表（消息接收者，最多支持1000个）。每个元素的格式为： corpid/userid，其中， corpid为该互联成员所属的企业，userid为该互联成员所属企业中的帐号。如果是本企业的成员，则直接传userid即可 |\n| toparty  | 否       | 部门ID列表，最多支持100个。partyid在互联圈子内唯一。每个元素都是字符串类型，格式为：linked_id/party_id，其中linked_id是互联id，party_id是在互联圈子中的部门id。如果是本企业的部门，则直接传party_id即可。 |\n| totag    | 否       | 本企业的标签ID列表，最多支持100个。                          |\n| toall    | 否       | 1表示发送给应用可见范围内的所有人（包括互联企业的成员），默认为0 |\n| msgtype  | 是       | 消息类型，此时固定为：image                                  |\n| agentid  | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| media_id | 是       | 图片媒体文件id，可以调用上传临时素材接口获取                 |\n| safe     | 否       | 表示是否是保密消息，0表示否，1表示是，默认0                  |\n\n### 语音消息\n\n**请求示例：**\n\n```\n{    \"touser\" : [\"userid1\",\"userid2\",\"CorpId1/userid1\",\"CorpId2/userid2\"],    \"toparty\" : [\"partyid1\",\"partyid2\",\"LinkedId1/partyid1\",\"LinkedId2/partyid2\"],    \"totag\" : [\"tagid1\",\"tagid2\"],    \"toall\" : 0,   \"msgtype\" : \"voice\",   \"agentid\" : 1,   \"voice\" : {        \"media_id\" : \"MEDIA_ID\"   }}\n```\n\n**参数说明：**\n\n| 参数     | 是否必须 | 说明                                                         |\n| -------- | -------- | ------------------------------------------------------------ |\n| touser   | 否       | 成员ID列表（消息接收者，最多支持1000个）。每个元素的格式为： corpid/userid，其中， corpid为该互联成员所属的企业，userid为该互联成员所属企业中的帐号。如果是本企业的成员，则直接传userid即可 |\n| toparty  | 否       | 部门ID列表，最多支持100个。partyid在互联圈子内唯一。每个元素都是字符串类型，格式为：linked_id/party_id，其中linked_id是互联id，party_id是在互联圈子中的部门id。如果是本企业的部门，则直接传party_id即可。 |\n| totag    | 否       | 本企业的标签ID列表，最多支持100个。                          |\n| toall    | 否       | 1表示发送给应用可见范围内的所有人（包括互联企业的成员），默认为0 |\n| msgtype  | 是       | 消息类型，此时固定为：voice                                  |\n| agentid  | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| media_id | 是       | 语音文件id，可以调用上传临时素材接口获取                     |\n\n### 视频消息\n\n**请求示例：**\n\n```\n{    \"touser\" : [\"userid1\",\"userid2\",\"CorpId1/userid1\",\"CorpId2/userid2\"],    \"toparty\" : [\"partyid1\",\"partyid2\",\"LinkedId1/partyid1\",\"LinkedId2/partyid2\"],    \"totag\" : [\"tagid1\",\"tagid2\"],    \"toall\" : 0,   \"msgtype\" : \"video\",   \"agentid\" : 1,   \"video\" : {        \"media_id\" : \"MEDIA_ID\",        \"title\" : \"Title\",       \"description\" : \"Description\"   },   \"safe\":0}\n```\n\n**参数说明：**\n\n| 参数        | 是否必须 | 说明                                                         |\n| ----------- | -------- | ------------------------------------------------------------ |\n| touser      | 否       | 成员ID列表（消息接收者，最多支持1000个）。每个元素的格式为： corpid/userid，其中， corpid为该互联成员所属的企业，userid为该互联成员所属企业中的帐号。如果是本企业的成员，则直接传userid即可 |\n| toparty     | 否       | 部门ID列表，最多支持100个。partyid在互联圈子内唯一。每个元素都是字符串类型，格式为：linked_id/party_id，其中linked_id是互联id，party_id是在互联圈子中的部门id。如果是本企业的部门，则直接传party_id即可。 |\n| totag       | 否       | 本企业的标签ID列表，最多支持100个。                          |\n| toall       | 否       | 1表示发送给应用可见范围内的所有人（包括互联企业的成员），默认为0 |\n| msgtype     | 是       | 消息类型，此时固定为：video                                  |\n| agentid     | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| media_id    | 是       | 视频媒体文件id，可以调用上传临时素材接口获取                 |\n| title       | 否       | 视频消息的标题，不超过128个字节，超过会自动截断              |\n| description | 否       | 视频消息的描述，不超过512个字节，超过会自动截断              |\n| safe        | 否       | 表示是否是保密消息，0表示否，1表示是，默认0                  |\n\n### 文件消息\n\n**请求示例：**\n\n```\n{    \"touser\" : [\"userid1\",\"userid2\",\"CorpId1/userid1\",\"CorpId2/userid2\"],    \"toparty\" : [\"partyid1\",\"partyid2\",\"LinkedId1/partyid1\",\"LinkedId2/partyid2\"],    \"totag\" : [\"tagid1\",\"tagid2\"],    \"toall\" : 0,   \"msgtype\" : \"file\",   \"agentid\" : 1,   \"file\" : {        \"media_id\" : \"1Yv-zXfHjSjU-7LH-GwtYqDGS-zz6w22KmWAT5COgP7o\"   },   \"safe\":0}\n```\n\n**参数说明：**\n\n| 参数     | 是否必须 | 说明                                                         |\n| -------- | -------- | ------------------------------------------------------------ |\n| touser   | 否       | 成员ID列表（消息接收者，最多支持1000个）。每个元素的格式为： corpid/userid，其中， corpid为该互联成员所属的企业，userid为该互联成员所属企业中的帐号。如果是本企业的成员，则直接传userid即可 |\n| toparty  | 否       | 部门ID列表，最多支持100个。partyid在互联圈子内唯一。每个元素都是字符串类型，格式为：linked_id/party_id，其中linked_id是互联id，party_id是在互联圈子中的部门id。如果是本企业的部门，则直接传party_id即可。 |\n| totag    | 否       | 本企业的标签ID列表，最多支持100个。                          |\n| toall    | 否       | 1表示发送给应用可见范围内的所有人（包括互联企业的成员），默认为0 |\n| msgtype  | 是       | 消息类型，此时固定为：file                                   |\n| agentid  | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| media_id | 是       | 文件id，可以调用上传临时素材接口获取                         |\n| safe     | 否       | 表示是否是保密消息，0表示否，1表示是，默认0                  |\n\n**文件消息展现：**\n![img](https://cdn3.apifox.cn/markdown-img/202110/08/201926-BjhBve.jpeg?imageslim)\n\n### 文本卡片消息\n\n**请求示例：**\n\n```\n{    \"touser\" : [\"userid1\",\"userid2\",\"CorpId1/userid1\",\"CorpId2/userid2\"],    \"toparty\" : [\"partyid1\",\"partyid2\",\"LinkedId1/partyid1\",\"LinkedId2/partyid2\"],    \"totag\" : [\"tagid1\",\"tagid2\"],    \"toall\" : 0,   \"msgtype\" : \"textcard\",   \"agentid\" : 1,   \"textcard\" : {            \"title\" : \"领奖通知\",            \"description\" : \"<div class=\\\"gray\\\">2016年9月26日</div> <div class=\\\"normal\\\">恭喜你抽中iPhone 7一台，领奖码：xxxx</div><div class=\\\"highlight\\\">请于2016年10月10日前联系行政同事领取</div>\",            \"url\" : \"URL\",            \"btntxt\":\"更多\"   }}\n```\n\n**参数说明：**\n\n| 参数        | 是否必须 | 说明                                                         |\n| ----------- | -------- | ------------------------------------------------------------ |\n| touser      | 否       | 成员ID列表（消息接收者，最多支持1000个）。每个元素的格式为： corpid/userid，其中， corpid为该互联成员所属的企业，userid为该互联成员所属企业中的帐号。如果是本企业的成员，则直接传userid即可 |\n| toparty     | 否       | 部门ID列表，最多支持100个。partyid在互联圈子内唯一。每个元素都是字符串类型，格式为：linked_id/party_id，其中linked_id是互联id，party_id是在互联圈子中的部门id。如果是本企业的部门，则直接传party_id即可。 |\n| totag       | 否       | 本企业的标签ID列表，最多支持100个。                          |\n| toall       | 否       | 1表示发送给应用可见范围内的所有人（包括互联企业的成员），默认为0 |\n| msgtype     | 是       | 消息类型，此时固定为：textcard                               |\n| agentid     | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| title       | 是       | 标题，不超过128个字节，超过会自动截断                        |\n| description | 是       | 描述，不超过512个字节，超过会自动截断                        |\n| url         | 是       | 点击后跳转的链接。                                           |\n| btntxt      | 否       | 按钮文字。 默认为“详情”， 不超过4个文字，超过自动截断。      |\n\n**文本卡片消息展现 ：**\n![img](https://cdn3.apifox.cn/markdown-img/202110/08/201926-DBsrjr.jpeg?imageslim)\n\n**特殊说明**：\n卡片消息的展现形式非常灵活，支持使用br标签或者空格来进行换行处理，也支持使用div标签来使用不同的字体颜色，目前内置了3种文字颜色：灰色(gray)、高亮(highlight)、默认黑色(normal)，将其作为div标签的class属性即可，具体用法请参考上面的示例。\n\n### 图文消息\n\n**请求示例：**\n\n```\n{    \"touser\" : [\"userid1\",\"userid2\",\"CorpId1/userid1\",\"CorpId2/userid2\"],    \"toparty\" : [\"partyid1\",\"partyid2\",\"LinkedId1/partyid1\",\"LinkedId2/partyid2\"],    \"totag\" : [\"tagid1\",\"tagid2\"],    \"toall\" : 0,   \"msgtype\" : \"news\",   \"agentid\" : 1,   \"news\" : {       \"articles\" : [           {               \"title\" : \"中秋节礼品领取\",               \"description\" : \"今年中秋节公司有豪礼相送\",               \"url\" : \"URL\",               \"picurl\" : \"http://res.mail.qq.com/node/ww/wwopenmng/images/independent/doc/test_pic_msg1.png\",               \"btntxt\":\"更多\"           }        ]   }}\n```\n\n**参数说明：**\n\n| 参数        | 是否必须 | 说明                                                         |\n| ----------- | -------- | ------------------------------------------------------------ |\n| touser      | 否       | 成员ID列表（消息接收者，最多支持1000个）。每个元素的格式为： corpid/userid，其中，corpid为该互联成员所属的企业，userid为该互联成员所属企业中的帐号。如果是本企业的成员，则直接传userid即可 |\n| toparty     | 否       | 部门ID列表，最多支持100个。partyid在互联圈子内唯一。每个元素都是字符串类型，格式为：linked_id/party_id，其中linked_id是互联id，party_id是在互联圈子中的部门id。如果是本企业的部门，则直接传party_id即可。 |\n| totag       | 否       | 本企业的标签ID列表，最多支持100个。                          |\n| toall       | 否       | 1表示发送给应用可见范围内的所有人（包括互联企业的成员），默认为0 |\n| msgtype     | 是       | 消息类型，此时固定为：news                                   |\n| agentid     | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| articles    | 是       | 图文消息，一个图文消息支持1到8条图文                         |\n| title       | 是       | 标题，不超过128个字节，超过会自动截断                        |\n| description | 否       | 描述，不超过512个字节，超过会自动截断                        |\n| url         | 是       | 点击后跳转的链接。                                           |\n| picurl      | 否       | 图文消息的图片链接，支持JPG、PNG格式，较好的效果为大图 640x320，小图80x80。 |\n| btntxt      | 否       | 按钮文字，仅在图文数为1条时才生效。 默认为“阅读全文”， 不超过4个文字，超过自动截断。该设置只在企业微信上生效，微工作台（原企业号）上不生效。 |\n\n**图文消息展现：**\n![img](https://cdn3.apifox.cn/markdown-img/202110/08/201927-vpcjXq.jpeg?imageslim)\n\n### 图文消息（mpnews）\n\n> mpnews类型的图文消息，跟普通的图文消息一致，唯一的差异是图文内容存储在企业微信。\n> 多次发送mpnews，会被认为是不同的图文，阅读、点赞的统计会被分开计算。\n\n**请求示例：**\n\n```\n{    \"touser\" : [\"userid1\",\"userid2\",\"CorpId1/userid1\",\"CorpId2/userid2\"],    \"toparty\" : [\"partyid1\",\"partyid2\",\"LinkedId1/partyid1\",\"LinkedId2/partyid2\"],    \"totag\" : [\"tagid1\",\"tagid2\"],    \"toall\" : 0,   \"msgtype\" : \"mpnews\",   \"agentid\" : 1,   \"mpnews\" : {       \"articles\":[           {               \"title\": \"Title\",                \"thumb_media_id\": \"MEDIA_ID\",               \"author\": \"Author\",               \"content_source_url\": \"URL\",               \"content\": \"Content\",               \"digest\": \"Digest description\"            }       ]   },   \"safe\":0}\n```\n\n**参数说明：**\n\n| 参数               | 是否必须 | 说明                                                         |\n| ------------------ | -------- | ------------------------------------------------------------ |\n| touser             | 否       | 成员ID列表（消息接收者，最多支持1000个）。每个元素的格式为： corpid/userid，其中， corpid为该互联成员所属的企业，userid为该互联成员所属企业中的帐号。如果是本企业的成员，则直接传userid即可 |\n| toparty            | 否       | 部门ID列表，最多支持100个。partyid在互联圈子内唯一。每个元素都是字符串类型，格式为：linked_id/party_id，其中linked_id是互联id，party_id是在互联圈子中的部门id。如果是本企业的部门，则直接传party_id即可。 |\n| totag              | 否       | 本企业的标签ID列表，最多支持100个。                          |\n| toall              | 否       | 1表示发送给应用可见范围内的所有人（包括互联企业的成员），默认为0 |\n| msgtype            | 是       | 消息类型，此时固定为：mpnews                                 |\n| agentid            | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| articles           | 是       | 图文消息，一个图文消息支持1到8条图文                         |\n| title              | 是       | 标题，不超过128个字节，超过会自动截断                        |\n| thumb_media_id     | 是       | 图文消息缩略图的media_id, 可以通过[素材管理](https://open.work.weixin.qq.com/api/doc/90000/90135/90249#10112)接口获得。此处thumb_media_id即上传接口返回的media_id |\n| author             | 否       | 图文消息的作者，不超过64个字节                               |\n| content_source_url | 否       | 图文消息点击“阅读原文”之后的页面链接                         |\n| content            | 是       | 图文消息的内容，支持html标签，不超过666 K个字节              |\n| digest             | 否       | 图文消息的描述，不超过512个字节，超过会自动截断              |\n| safe               | 否       | 表示是否是保密消息，0表示可对外分享，1表示不能分享且内容显示水印，2表示仅限在企业内分享，默认为0；注意仅mpnews类型的消息支持safe值为2，其他消息类型不支持 |\n\n### markdown消息\n\n> 目前仅支持[markdown语法的子集](https://open.work.weixin.qq.com/api/doc/90000/90135/90249#10167/支持的markdown语法)\n> 微工作台（原企业号）不支持展示markdown消息\n\n**请求示例：**\n\n```\n{   \"touser\" : [\"userid1\",\"userid2\",\"CorpId1/userid1\",\"CorpId2/userid2\"],   \"toparty\" : [\"partyid1\",\"partyid2\",\"LinkedId1/partyid1\",\"LinkedId2/partyid2\"],   \"totag\" : [\"tagid1\",\"tagid2\"],   \"toall\" : 0,   \"msgtype\" : \"markdown\",   \"agentid\" : 1,   \"markdown\": {        \"content\": \"您的会议室已经预定，稍后会同步到`邮箱`                >**事项详情**                >事　项：<font color=\\\"info\\\">开会</font>                >组织者：@miglioguan                >参与者：@miglioguan、@kunliu、@jamdeezhou、@kanexiong、@kisonwang                >                >会议室：<font color=\\\"info\\\">广州TIT 1楼 301</font>                >日　期：<font color=\\\"warning\\\">2018年5月18日</font>                >时　间：<font color=\\\"comment\\\">上午9:00-11:00</font>                >                >请准时参加会议。                >                >如需修改会议信息，请点击：[修改会议信息](https://work.weixin.qq.com)\"   }}\n```\n\n**参数说明：**\n\n| 参数    | 是否必须 | 说明                                                         |\n| ------- | -------- | ------------------------------------------------------------ |\n| touser  | 否       | 成员ID列表（消息接收者，最多支持1000个）。每个元素的格式为： corpid/userid，其中，corpid为该互联成员所属的企业，userid为该互联成员所属企业中的帐号。如果是本企业的成员，则直接传userid即可 |\n| toparty | 否       | 部门ID列表，最多支持100个。partyid在互联圈子内唯一。每个元素都是字符串类型，格式为：linked_id/party_id，其中linked_id是互联id，party_id是在互联圈子中的部门id。如果是本企业的部门，则直接传party_id即可。 |\n| totag   | 否       | 本企业的标签ID列表，最多支持100个。                          |\n| toall   | 否       | 1表示发送给应用可见范围内的所有人（包括互联企业的成员），默认为0 |\n| msgtype | 是       | 消息类型，此时固定为：markdown                               |\n| agentid | 是       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| content | 是       | markdown内容，最长不超过2048个字节，必须是utf8编码           |\n\n**示例效果：**\n![img](https://cdn3.apifox.cn/markdown-img/202110/08/201926-MQjUeR.png?imageslim)\n\n### 小程序通知消息\n\n> 小程序通知消息只允许小程序应用发送，消息会通过【小程序通知】发送给用户。\n> 小程序应用仅支持发送小程序通知消息，暂不支持文本、图片、语音、视频、图文等其他类型的消息。\n> 不支持toall参数，即不支持全员发送\n\n**请求示例：**\n\n```\n{    \"touser\" : [\"userid1\",\"userid2\",\"CorpId1/userid1\",\"CorpId2/userid2\"],    \"toparty\" : [\"partyid1\",\"partyid2\",\"LinkedId1/partyid1\",\"LinkedId2/partyid2\"],    \"totag\" : [\"tagid1\",\"tagid2\"],   \"msgtype\" : \"miniprogram_notice\",   \"miniprogram_notice\" : {        \"appid\": \"wx123123123123123\",        \"page\": \"pages/index?userid=zhangsan&orderid=123123123\",        \"title\": \"会议室预订成功通知\",        \"description\": \"4月27日 16:16\",        \"emphasis_first_item\": true,        \"content_item\": [            {                \"key\": \"会议室\",                \"value\": \"402\"            },            {                \"key\": \"会议地点\",                \"value\": \"广州TIT-402会议室\"            },            {                \"key\": \"会议时间\",                \"value\": \"2018年8月1日 09:00-09:30\"            },            {                \"key\": \"参与人员\",                \"value\": \"周剑轩\"            }        ]    }}\n```\n\n**示例效果：**\n![img](https://cdn3.apifox.cn/markdown-img/202110/08/201927-yBDznZ.png?imageslim)\n\n**参数说明：**\n\n| 参数                | 是否必须 | 说明                                                         |\n| ------------------- | -------- | ------------------------------------------------------------ |\n| touser              | 否       | 成员ID列表（消息接收者，最多支持1000个）。每个元素的格式为： corpid/userid，其中， corpid为该互联成员所属的企业，userid为该互联成员所属企业中的帐号。如果是本企业的成员，则直接传userid即可 |\n| toparty             | 否       | 部门ID列表，最多支持100个。partyid在互联圈子内唯一。每个元素都是字符串类型，格式为：linked_id/party_id，其中linked_id是互联id，party_id是在互联圈子中的部门id。如果是本企业的部门，则直接传party_id即可。 |\n| totag               | 否       | 本企业的标签ID列表，最多支持100个。                          |\n| msgtype             | 是       | 消息类型，此时固定为：miniprogram_notice                     |\n| appid               | 是       | 小程序appid，必须是与当前小程序应用关联的小程序              |\n| page                | 否       | 点击消息卡片后的小程序页面，仅限本小程序内的页面。该字段不填则消息点击后不跳转。 |\n| title               | 是       | 消息标题，长度限制4-12个汉字                                 |\n| description         | 否       | 消息描述，长度限制4-12个汉字                                 |\n| emphasis_first_item | 否       | 是否放大第一个content_item                                   |\n| content_item        | 否       | 消息内容键值对，最多允许10个item                             |\n| key                 | 是       | 长度10个汉字以内                                             |\n| value               | 是       | 长度30个汉字以内                                             |\n\n\n\n文档ID: 14689\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90250\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  }
+]

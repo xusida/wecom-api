@@ -1,0 +1,236 @@
+[
+  {
+    "path": "/",
+    "method": "GET",
+    "summary": "概述-验证URL有效性",
+    "description": "当点击“保存”提交以上信息时，企业微信会发送一条验证消息到填写的URL，发送方法为GET。\n企业的接收消息服务器接收到验证请求后，需要作出正确的响应才能通过URL验证。\n\n企业在获取请求时需要做Urldecode处理，否则可能会验证不成功\n你可以访问接口调试工具进行调试，依次选择 建立连接 > 接收消息。\n\n假设接收消息地址设置为：http://api.3dept.com/，企业微信将向该地址发送如下验证请求：\n\n企业后台收到请求后，需要做如下操作：\n\n1. 对收到的请求做Urldecode处理\n2. 通过参数msg_signature[对请求进行校验](https://open.work.weixin.qq.com/api/doc/90000/90135/90238#12976/消息体签名校验)，确认调用者的合法性。\n3. [解密echostr](https://open.work.weixin.qq.com/api/doc/90000/90135/90238#12976/密文解密得到msg的过程)参数得到消息内容(即msg字段)\n4. 在1秒内响应GET请求，响应内容为上一步得到的明文消息内容(不能加引号，不能带bom头，不能带换行符)\n\n以上2~3步骤可以直接使用[验证URL函数](https://open.work.weixin.qq.com/api/doc/90000/90135/90238#12976/验证URL函数)一步到位。\n之后接入验证生效，接收消息开启成功\n\n\n文档ID: 12977\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90238\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "msg_signature",
+        "in": "query",
+        "required": true,
+        "description": "企业微信加密签名，msg_signature计算结合了企业填写的token、请求中的timestamp、nonce、加密的消息体。签名计算方法参考 消息体签名检验",
+        "example": "ASDFQWEXZCVAQFASDFASDFSS"
+      },
+      {
+        "name": "timestamp",
+        "in": "query",
+        "required": true,
+        "description": "时间戳。与nonce结合使用，用于防止请求重放攻击。",
+        "example": "13500001234"
+      },
+      {
+        "name": "nonce",
+        "in": "query",
+        "required": true,
+        "description": "随机数。与timestamp结合使用，用于防止请求重放攻击。",
+        "example": "123412323"
+      },
+      {
+        "name": "echostr",
+        "in": "query",
+        "required": true,
+        "description": "加密的字符串。需要解密得到消息内容明文，解密后有random、msg_len、msg、receiveid四个字段，其中msg即为消息内容明文",
+        "example": "ENCRYPT_STR"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/",
+    "method": "POST",
+    "summary": "概述-使用接收消息",
+    "description": "开启接收消息模式后，企业微信会将消息发送给企业填写的URL，企业后台需要做正确的响应。\n\n### 接收消息协议的说明\n\n- 企业微信服务器在五秒内收不到响应会断掉连接，并且重新发起请求，总共重试三次。如果企业在调试中，发现成员无法收到被动回复的消息，可以检查是否消息处理超时。\n- 当接收成功后，http头部返回200表示接收ok，其他错误码企业微信后台会一律当做失败并发起重试。\n- 关于重试的消息排重，有msgid的消息推荐使用msgid排重。[事件类型消息](https://open.work.weixin.qq.com/api/doc/90000/90135/90238#12974)推荐使用FromUserName + CreateTime排重。\n- 假如企业无法保证在五秒内处理并回复，或者不想回复任何内容，可以直接返回200（即以空串为返回包）。企业后续可以使用主动发消息接口进行异步回复。\n\n### 接收消息请求的说明\n假设企业的接收消息的URL设置为http://api.3dept.com。\n\n企业收到消息后，需要作如下处理：\n\n1. 对msg_signature进行[校验](https://open.work.weixin.qq.com/api/doc/90000/90135/90238#12976/消息体签名校验)\n2. [解密](https://open.work.weixin.qq.com/api/doc/90000/90135/90238#12976/密文解密得到msg的过程)Encrypt，得到明文的消息结构体（消息结构体后面章节会详说）\n3. 如果需要被动回复消息，构造被动响应包\n4. 正确响应本次请求\n\n以上1~2步骤可以直接使用[解密函数](https://open.work.weixin.qq.com/api/doc/90000/90135/90238#12976/解密函数)一步到位。\n3步骤其实包含加密被动回复消息、生成新签名、构造被动响应包三个步骤，可以直接使用[加密函数](https://open.work.weixin.qq.com/api/doc/90000/90135/90238#12976/加密函数)一步到位。\n\n文档ID: 12977\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90238\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "msg_signature",
+        "in": "query",
+        "required": true,
+        "description": "",
+        "example": "ASDFQWEXZCVAQFASDFASDFSS"
+      },
+      {
+        "name": "timestamp",
+        "in": "query",
+        "required": true,
+        "description": "",
+        "example": "13500001234"
+      },
+      {
+        "name": "nonce",
+        "in": "query",
+        "required": true,
+        "description": "",
+        "example": "123412323"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/getcallbackip",
+    "method": "GET",
+    "summary": "概述-获取企业微信服务器的ip段",
+    "description": "企业微信在回调企业指定的URL时，是通过特定的IP发送出去的。如果企业需要做防火墙配置，那么可以通过这个接口获取到所有相关的IP段。\n\n权限说明：\n无限定。\n\n文档ID: 12977\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90238\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/gettoken",
+    "method": "GET",
+    "summary": "获取access_token",
+    "description": "> **为了安全考虑，开发者请勿将access_token返回给前端，需要开发者保存在后台，所有访问企业微信api的请求由后台发起**\n\n获取access_token是调用企业微信API接口的第一步，相当于创建了一个登录凭证，其它的业务API接口，都需要依赖于access_token来鉴权调用者身份。\n因此开发者，在使用业务接口前，要明确access_token的颁发来源，使用正确的access_token。\n\n\n**权限说明：**\n每个应用有独立的secret，获取到的access_token只能本应用使用，所以每个应用的access_token应该分开来获取。\n\n\n**注意事项：**\n开发者需要缓存access_token，用于后续接口的调用（注意：不能频繁调用gettoken接口，否则会受到频率拦截）。当access_token失效或过期时，需要重新获取。\n\naccess_token的有效期通过返回的expires_in来传达，正常情况下为7200秒（2小时），有效期内重复获取返回相同结果，过期后获取会返回新的access_token。\n由于企业微信每个应用的access_token是彼此独立的，所以进行缓存时需要区分应用来进行存储。\naccess_token至少保留512字节的存储空间。\n企业微信可能会出于运营需要，提前使access_token失效，开发者应实现access_token失效时重新获取的逻辑。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "corpid",
+        "in": "query",
+        "required": true,
+        "description": "企业ID，获取方式参考：[术语说明-corpid](https://developer.work.weixin.qq.com/document/path/91039#14953/corpid)",
+        "example": "ID"
+      },
+      {
+        "name": "corpsecret",
+        "in": "query",
+        "required": true,
+        "description": "应用的凭证密钥，获取方式参考：[术语说明-secret](https://developer.work.weixin.qq.com/document/path/91039#14953/secret)",
+        "example": "SECRET"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/get_api_domain_ip",
+    "method": "GET",
+    "summary": " 获取企业微信API域名IP段 ",
+    "description": "（[获取ACCESS_TOKEN](https://developer.work.weixin.qq.com/document/path/92520#15074)）\n\nAPI域名IP即qyapi.weixin.qq.com的解析地址，由开发者调用企业微信端的接入IP。如果企业需要做防火墙配置，那么可以通过这个接口获取到所有相关的IP段。IP段有变更可能，当IP段变更时，新旧IP段会同时保留一段时间。建议企业每天定时拉取IP段，更新防火墙设置，避免因IP段变更导致网络不通。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/service/receive",
+    "method": "POST",
+    "summary": "异步任务回调通知",
+    "description": "推送到服务商设置的接收事件回调url上。url配置路径为 应用管理-》开发接口-》通用开发参数\n\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "msg_signature",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "3a7b08bb8e6dbce3c9671d6fdb69d15066227608"
+      },
+      {
+        "name": "timestamp",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "1403610513"
+      },
+      {
+        "name": "nonce",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "380320359"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/suite/receive",
+    "method": "POST",
+    "summary": "推送打印任务",
+    "description": "用户提交打印任务后， 回调到型号回调地址上\n服务商的响应必须在1000ms内完成\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "msg_signature",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "3a7b08bb8e6dbce3c9671d6fdb69d15066227608"
+      },
+      {
+        "name": "timestamp",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "1403610513"
+      },
+      {
+        "name": "nonce",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "380320359"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "msg_type",
+        "type": "string",
+        "required": true,
+        "description": "用于表示本消息是 事件event 还是指令 command，此处固定为command , 对应command节点数据有效"
+      },
+      {
+        "name": "base_info",
+        "type": "object",
+        "required": true,
+        "description": "固定字段基础数据"
+      },
+      {
+        "name": "command",
+        "type": "object",
+        "required": true,
+        "description": "指令数据"
+      }
+    ],
+    "need_auth": false
+  }
+]

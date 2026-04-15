@@ -1,0 +1,122 @@
+[
+  {
+    "path": "/cgi-bin/corp/get_join_qrcode",
+    "method": "GET",
+    "summary": "获取加入企业二维码",
+    "description": "支持企业用户获取实时成员加入二维码。\n\n权限说明：\n须拥有通讯录的管理权限，使用通讯录同步的Secret。\n\n \n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "size_type",
+        "in": "query",
+        "required": false,
+        "description": "qrcode尺寸类型，1: 171 x 171; 2: 399 x 399; 3: 741 x 741; 4: 2052 x 2052",
+        "example": "{{size_type}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/corp/getopenapprovaldata",
+    "method": "POST",
+    "summary": "审批流程引擎",
+    "description": " 概述\n\n企业微信向开发者提供审批流程引擎，此特性可将审批流程相关功能嵌入到自建应用中。\n开发者可在自建应用中直接调用接口发起审批申请，系统根据审批流程自动通知相关人员进行审批操作。\n提交申请后审批流程的每次状态变化，都会通知开发者，可按需进行拓展开发。\n\n> 此套接口在自建应用中闭环，与“企业微信审批应用”相关接口无关。\n\n[![自建应用审批流程引擎示意图](https://cdn3.apifox.cn/markdown-img/202110/09/175725-u50ukX.png?imageslim)](http://p.qpic.cn/pic_wework/2464461863/3533ac3923dfe3c9ac3a54f574d02284a27c5f71807bf954/0)\n\n## 1.创建自建应用审批模板\n\n开发者可在“管理后台-自建应用-审批接口”中，创建审批模板。\n\n**功能说明：**\n\n| 参数     | 说明                                                         |\n| -------- | ------------------------------------------------------------ |\n| 模板ID   | 用于审批申请类型区分。在后续发起审批申请时，将申请和审批流程进行关联。 |\n| 审批流程 | 审批流程相关配置。后续以此模板ID发起的审批申请，都将按照设置的流程进行通知和流转。 |\n\n## 2.自建应用发起审批\n\n通过JS-SDK，可在自建应用中发起审批。[查看JS-SDK调用详细说明](https://open.work.weixin.qq.com/api/doc/90000/90135/90268#14931)\n具体步骤：\n1.通过config接口注入权限验证配置。[查看](https://open.work.weixin.qq.com/api/doc/90000/90135/90268#14931/步骤二：通过config接口注入权限验证配置)\n2.通过agentConfig注入应用的权限。[查看](https://open.work.weixin.qq.com/api/doc/90000/90135/90268#14932)\n3.调用审批流程引擎JS-API（如下文请求示例）。\n\n> 注：企业微信客户端2.5.0及以上版本支持。\n\n**请求示例：**\n\n```\nwx.invoke('thirdPartyOpenPage', {    \"oaType\": \"10001\",// String    \"templateId\": \"46af67a118a6ebf000002\",// String    \"thirdNo\": \"thirdNo\",// String    \"extData\": {        'fieldList': [{            'title': '采购类型',            'type': 'text',            'value': '市场活动',        },        {            'title': '订单链接',            'type': 'link',            'value': 'https://work.weixin.qq.com',        }],    }},function(res) {    // 输出接口的回调信息    console.log(res);});\n```\n\n**参数说明：**\n\n| 参数       | 必须 | 说明                                                     |\n| ---------- | ---- | -------------------------------------------------------- |\n| oaType     | 是   | 操作类型，目前支持：10001-发起审批；10002-查看审批详情。 |\n| templateId | 是   | 发起审批的模板ID，在自建应用-审批接口中创建模板可获取。  |\n| thirdNo    | 是   | 审批单号，由开发者自行定义，不可重复。                   |\n| extData    | 是   | 详情数据，Json格式，用于审批详情页信息展示。             |\n\n**extData数据说明：**\nextData在发起时由开发者传入，其中数据将全部展示在审批申请中：\n1.开发者可利用此特性，在发起审批时，传入需要申请人、审批人、抄送人看到的信息；\n2.若需用户填写数据，可在自行使用表单收集，并传入extData中，用于展示。\n\n```\n{      \"extData\": {        'fieldList': [            {                'title': '采购类型',                'type': 'text',                'value': '市场活动',            },            {                'title': '采购说明',                'type': 'text',                'value': '购买个人办公电脑',            },            {                'title': '采购金额',                'type': 'text',                'value': '4839.00元',            },            {                'title': '申请时间',                'type': 'text',                'value': '2018/06/20',            },            {                'title': '订单链接',                'type': 'link',        // link类型，用于在审批详情页展示第三方订单跳转地址                'value': 'https://www.qq.com',            },        ],    },}\n```\n\n**参数说明：**\n\n| 参数  | 必须 | 说明                                                         |\n| ----- | ---- | ------------------------------------------------------------ |\n| title | 否   | 字段标题，将会在审批详情页中展示。                           |\n| type  | 否   | 字段类型，目前支持：text-文本；link:链接。link仅展示在审批详情页。 |\n| value | 否   | 字段值，将会在审批详情页中展示。                             |\n\n**错误说明：**\n\n| 错误提示             | 说明                                                         |\n| -------------------- | ------------------------------------------------------------ |\n| 已存在相同的审批编号 | oaType为10001时，传入的thirdNo已经被其他审批单占用。         |\n| 审批申请不存在       | oaType为10002时，在历史记录中，传入的thirdNo对应的审批单不存在。 |\n| 审批模板ID不正确     | 调用接口时传入了错误的templateId                             |\n| 应用ID不正确         | 使用了错误的 agentId                                         |\n\n## 3.自建应用审批状态变化通知回调\n\n企业可以在管理后台-自建应用-设置API接收中，设置并开启审批状态通知事件。\n开启后，自建应用每一个审批申请的审批状态变化，都会通知给开发者。[查看事件回调详细说明](https://work.weixin.qq.com/api/doc#12974/审批状态通知事件)\n\n**回调通知示例：**\n\n```\n<xml> <ToUserName>wwd08c8e7c775abaaa</ToUserName>    <FromUserName>sys</FromUserName>    <CreateTime>1527838022</CreateTime>    <MsgType>event</MsgType>    <Event>open_approval_change</Event>  <AgentID>1</AgentID>  <ApprovalInfo>     <ThirdNo>thirdNoxxx</ThirdNo>      <OpenSpName>付款</OpenSpName>      <OpenTemplateId>1234567111</OpenTemplateId>     <OpenSpStatus>1</OpenSpStatus>      <ApplyTime>1527837645</ApplyTime>      <ApplyUserName>jackiejjwu</ApplyUserName>      <ApplyUserId>WuJunJie</ApplyUserId>      <ApplyUserParty>产品部</ApplyUserParty>      <ApplyUserImage>http://www.qq.com/xxx.png</ApplyUserImage>      <ApprovalNodes>       <ApprovalNode>         <NodeStatus>1</NodeStatus>          <NodeAttr>1</NodeAttr>         <NodeType>1</NodeType>          <Items>           <Item>             <ItemName>chauvetxiao</ItemName>              <ItemUserid>XiaoWen</ItemUserid>             <ItemParty>产品部</ItemParty>              <ItemImage>http://www.qq.com/xxx.png</ItemImage>              <ItemStatus>1</ItemStatus>              <ItemSpeech></ItemSpeech>              <ItemOpTime>0</ItemOpTime>           </Item>         </Items>       </ApprovalNode>     </ApprovalNodes>      <NotifyNodes>       <NotifyNode>         <ItemName>jinhuiguo</ItemName>          <ItemUserid>GuoJinHui</ItemUserid>         <ItemParty>行政部</ItemParty>          <ItemImage>http://www.qq.com/xxx.png</ItemImage>        </NotifyNode>     </NotifyNodes>     <ApproverStep >0</ApproverStep >    </ApprovalInfo> </xml>\n```\n\n**参数说明：**\n\n| 参数           | 说明                                                         |\n| -------------- | ------------------------------------------------------------ |\n| ToUserName     | 接收方企业Corpid                                             |\n| FromUserName   | 发送方：企业微信                                             |\n| CreateTime     | 消息发送时间                                                 |\n| MsgType        | 消息类型                                                     |\n| Event          | 事件名称：审批状态变化                                       |\n| AgentID        | 企业应用的id，整型。可在应用的设置页面查看                   |\n| ApprovalInfo   | 审批信息                                                     |\n| ThirdNo        | 审批单编号，由开发者在发起申请时自定义                       |\n| OpenSpName     | 审批模板名称                                                 |\n| OpenTemplateId | 审批模板id                                                   |\n| OpenSpStatus   | 申请单当前审批状态：1-审批中；2-已通过；3-已驳回；4-已撤销   |\n| ApplyTime      | 提交申请时间                                                 |\n| ApplyUserName  | 提交者姓名                                                   |\n| ApplyUserId    | 提交者userid                                                 |\n| ApplyUserParty | 提交者所在部门                                               |\n| ApplyUserImage | 提交者头像                                                   |\n| ApprovalNodes  | 审批流程信息                                                 |\n| ApprovalNode   | 审批流程信息，可以有多个审批节点                             |\n| NodeStatus     | 节点审批操作状态：1-审批中；2-已同意；3-已驳回；4-已转审     |\n| NodeAttr       | 审批节点属性：1-或签；2-会签                                 |\n| NodeType       | 审批节点类型：1-固定成员；2-标签；3-上级                     |\n| Items          | 审批节点信息，当节点为标签或上级时，一个节点可能有多个分支   |\n| Item           | 审批节点分支，当节点为标签或上级时，一个节点可能有多个分支   |\n| ItemName       | 分支审批人姓名                                               |\n| ItemUserid     | 分支审批人userid                                             |\n| ItemParty      | 分支审批人所在部门                                           |\n| ItemImage      | 分支审批人头像                                               |\n| ItemStatus     | 分支审批审批操作状态：1-审批中；2-已同意；3-已驳回；4-已转审 |\n| ItemSpeech     | 分支审批人审批意见                                           |\n| ItemOpTime     | 分支审批人操作时间                                           |\n| NotifyNodes    | 抄送信息，可能有多个抄送人                                   |\n| NotifyNode     | 抄送人信息                                                   |\n| ItemName       | 抄送人姓名                                                   |\n| ItemUserid     | 抄送人userid                                                 |\n| ItemParty      | 抄送人所在部门                                               |\n| ItemImage      | 抄送人头像                                                   |\n| ApproverStep   | 当前审批节点：0-第一个审批节点；1-第二个审批节点…以此类推    |\n\n## 4.查询自建应用审批单当前状态\n\n开发者也可主动查询审批单的当前审批状态。\n\n\n\n\n\n文档ID: 14584\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90269\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/91188\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93798\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "thirdNo",
+        "type": "string",
+        "required": true,
+        "description": "开发者发起申请时定义的审批单号"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/corp/getapprovaldata",
+    "method": "POST",
+    "summary": "获取审批数据（旧）",
+    "description": "#### **提示：推荐使用新接口“批量获取审批单号”及“获取审批申请详情”，此接口后续将不再维护、逐步下线。**\n\n------\n\n通过本接口来获取公司一段时间内的审批记录。一次拉取调用最多拉取100个审批记录，可以通过多次拉取的方式来满足需求，但调用频率不可超过600次/分。\n\n1. 获取审批记录请求参数endtime需要大于startime， 同时起始时间跨度不要超过30天；\n2. 一次请求返回的审批记录上限是100条，超过100条记录请使用next_spnum进行分页拉取。\n\n**返回数据注解：**\n\n【注解1】请假、报销的新数据格式：\n近期版本对企业微信请假、报销数据进行了兼容升级，以支持模板字段的自定义。因此，除了提供请假、报销的历史格式数据外，还在“apply_data”中提供了与自定义模板一致的新格式数据。\n建议开发者后续统一使用“apply_data”获取审批模板数据，以确保数据准确无误。\n\n**近期对于“APPLY_DATA”优化，导致“APPLY_DATA”数据结构发生变化，短时间内会存在新老两种数据格式，判断的时候可以根据“APPLY_DATA”是否是对象还是数组进行判断是老的结构还是新的。**\n\n【注解2】apply_data：\n\n```\n【注解2】apply_data：{    \"item-1490450365815\": {        \"title\": \"加班理由\",        // 控件名称        \"type\": \"textarea\",         // 控件类型【包括：1.text:文本；2.textarea:多行文本；3.number:数字；4.date:日期；5.datehour:日期+时间；6.file:附件；7.price:金额；8.select:单选；9.checkbox:多选；10.tips:说明文字；11.list:明细；12.expenseAmount:总金额 】        \"value\": \"项目需要\"     // 填写的内容，只有Type是图片时，value是一个数组，数据示例如下方所示；    },    \"item-1490450379069\": {        \"title\": \"加班开始时间\",        \"type\": \"date\",        \"value\": \"1490371200000\"    //日期格式为时间缀    },    \"item-1490450399494\": {        \"title\": \"加班证明\",        \"type\": \"image\",        \"value\": [                    \"https://p.qpic.cn/pic_wework/4116602740/a2a481aa4e87639055774e51bc6cabde5595cd4458b57343/0\",                    \"https://p.qpic.cn/pic_wework/4116602740/a2a481aa4e87639055774e51bc6cabde5595cd4458b57343/0\"                ]    }}\n```\n\n【注解3】新applydata结构\n\n```\n【注解3】新apply_data：[    {        id: \"item-1490450365815\",        type: \"textarea\",        value: \"项目需要\",        title:\"加班理由\"    },    {    id: \"item-1490450379069\",        type: \"date\",        value: \"1490371200000\",        title:\"加班时间\"    }]\n```\n\n【注解4】无法获取管理员已删除的审批单数据\n\n**附：时间段内审批单数量超过100时**\n当时间段内审批单超过100时，可通过填写next_spnum的值，从而多次拉取列表的方式来满足需求，但调用频率不可超过600次/分。\n具体而言，就是在调用接口时，将上一次调用得到的返回中的next_spnum值，作为下一次调用中的next_spnum值。\n\n**返回码：**\n301025 参数非法\n301026 获取数据失败\n\n文档ID: 11228\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/91530\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。必须使用审批应用的secret获取，获取方式参考：文档-获取access_token",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "endtime",
+        "type": "integer",
+        "required": true,
+        "description": "获取审批记录的结束时间。Unix时间戳"
+      },
+      {
+        "name": "starttime",
+        "type": "integer",
+        "required": true,
+        "description": "获取审批记录的开始时间。Unix时间戳"
+      },
+      {
+        "name": "next_spnum",
+        "type": "number",
+        "required": false,
+        "description": "第一个拉取的审批单号，不填从该时间段的第一个审批单拉取"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/corp/get_openid_migration",
+    "method": "POST",
+    "summary": "5.2 代开发应用查询迁移状态",
+    "description": "新授权代开发应用或[代开发应用设置迁移完成](https://developer.work.weixin.qq.com/document/path/96518#51-代开发应用设置迁移完成)后，均可能会返回新的openid，服务商可使用此接口查询回收状态，注意与[设置迁移完成接口](https://developer.work.weixin.qq.com/document/path/96518#51-代开发应用设置迁移完成)不同，该接口需要使用应用access_token来调用。\n\n权限说明：\n\n仅代开发自建应用和第三方应用可以调用",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用access_token，获取方法参见“获取企业access_token”",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  }
+]

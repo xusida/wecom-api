@@ -1,0 +1,396 @@
+[
+  {
+    "path": "/cgi-bin/devicedata/get_auth_info",
+    "method": "POST",
+    "summary": "获取硬件授权结果",
+    "description": "此接口用于第三方应用获取企业授权的硬件设备列表，后续第三方应用可获取这批设备产生的数据，例如考勤记录、门禁通行记录、测温记录等。\n\n注意：\n1.第三方应用须具有“设备接口信息权限”；\n2.企业须同时安装硬件设备和第三方应用；\n3.企业须向第三方应用二次授权 具体硬件设备的原始数据。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证。见获取access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "应用id，仅套件应用需要填写该字段"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/devicedata/get_checkin_data",
+    "method": "POST",
+    "summary": "获取考勤打卡原始数据",
+    "description": "第三方应用获取企业已授权的考勤机打卡记录。\n\n注意：\n1.第三方应用须具有“设备接口信息权限-考勤打卡原始数据”授权；\n2.企业须同时安装硬件设备和第三方应用；\n3.企业须向第三方应用二次授权 具体硬件设备的原始数据；\n4.仅返回应用可见范围内的成员打卡数据；\n5.接口返回数据按照打卡记录上传时间排序；\n6.请求时间跨度应在一个月内，并且跨月请求易返回重复数据，请尽量避免；\n7.部分场景下，接口可能返回重复的打卡数据，调用端应进行排重。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "user_type",
+        "type": "integer",
+        "required": true,
+        "description": "成员类型，0-企业成员，2-学生"
+      },
+      {
+        "name": "begin_time",
+        "type": "integer",
+        "required": true,
+        "description": "表示设备上传记录的开始时间戳"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "表示设备上传记录的结束时间戳，时间跨度不超过一个月"
+      },
+      {
+        "name": "data_filter_type",
+        "type": "integer",
+        "required": true,
+        "description": "打卡数据筛选条件，1-按设备sn进行筛选，该条件下device_sn_list必填，并忽略输入的openuserid；2-按成员openuserid进行筛选，该条件下open_userid_list必填，并忽略传入的device_sn_list"
+      },
+      {
+        "name": "device_sn_list",
+        "type": "array",
+        "required": false,
+        "description": "打卡设备SN列表，最多传入100个"
+      },
+      {
+        "name": "open_userid_list\t",
+        "type": "array",
+        "required": false,
+        "description": "成员openuserid列表，最多传入100个，须在应用可见范围，否则忽略"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "分页查询游标，上一次调用时返回的next_cursor，初次调用可以不填。调用方需保证cursor的正确性"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "description": "分页查询限制，最多可返回limit条数据，不填默认200，最多500"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "应用agentid，第三方套件应用必填，第三方单应用可不填"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/devicedata/get_temperature_data",
+    "method": "POST",
+    "summary": "获取温度检测原始数据",
+    "description": "第三方应用获取企业已授权的设备测温记录。\n\n通过指定设备获取数据\n\n\n注意：\n1.第三方应用须具有“设备接口信息权限-温度检测原始数据”授权；\n2.企业须同时安装硬件设备和第三方应用；\n3.企业须向第三方应用二次授权 具体硬件设备的原始数据；\n4.仅返回应用可见范围内的成员温度检测数据；\n5.接口返回数据按照温度检测记录上传时间排序；\n6.请求时间跨度应在一个月内，并且跨月请求易返回重复数据，请尽量避免；\n7.部分场景下，接口可能返回重复的打卡数据，调用端应进行排重。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用调用接口权限",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "user_type",
+        "type": "integer",
+        "required": true,
+        "description": "成员类型，0-企业成员，2-学生"
+      },
+      {
+        "name": "begin_time",
+        "type": "integer",
+        "required": true,
+        "description": "表示设备上传记录的开始时间戳"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "表示设备上传记录的结束时间戳，时间跨度不超过一个月"
+      },
+      {
+        "name": "data_filter_type",
+        "type": "integer",
+        "required": true,
+        "description": "温度检测数据筛选条件，1-按设备sn进行筛选，该条件下device_sn_list必填；2-按成员openuserid进行筛选，该条件下open_userid_list必填"
+      },
+      {
+        "name": "device_sn_list",
+        "type": "array",
+        "required": false,
+        "description": "温度检测设备SN列表，最多传入100个"
+      },
+      {
+        "name": "open_userid_list",
+        "type": "array",
+        "required": false,
+        "description": "成员openuserid列表，最多传入100个，须在应用可见范围，否则忽略"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "分页查询游标，上一次调用时返回的next_cursor，初次调用可以不填。调用方需保证cursor的正确性"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "description": "分页查询限制，最多可返回limit条数据，不填默认200，最多500"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "应用agentid，第三方套件应用必填，第三方单应用可不填"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/devicedata/get_accesscontrol_data",
+    "method": "POST",
+    "summary": "获取门禁通行原始数据",
+    "description": "第三方应用获取企业已授权的门禁设备通行记录。\n\n注意：\n1.第三方应用须具有“设备接口信息权限-门禁通行原始数据”授权；\n2.企业须同时安装硬件设备和第三方应用；\n3.企业须向第三方应用二次授权 具体硬件设备的原始数据；\n4.仅返回应用可见范围内的成员门禁通行数据；\n5.接口返回数据按照门禁通行记录上传时间排序；\n6.请求时间跨度应在一个月内，并且跨月请求易返回重复数据，请尽量避免；\n7.部分场景下，接口可能返回重复的测温数据，调用端应进行排重。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用调用接口权限",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "user_type",
+        "type": "integer",
+        "required": true,
+        "description": "成员类型，0-企业成员，2-学生"
+      },
+      {
+        "name": "begin_time",
+        "type": "integer",
+        "required": true,
+        "description": "表示设备上传记录的开始时间戳"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "表示设备上传记录的结束时间戳，时间跨度不超过一个月"
+      },
+      {
+        "name": "data_filter_type",
+        "type": "integer",
+        "required": true,
+        "description": "门禁通行数据筛选条件，1-按设备sn进行筛选，该条件下device_sn_list必填；2-按成员openuserid进行筛选，该条件下open_userid_list必填"
+      },
+      {
+        "name": "device_sn_list",
+        "type": "array",
+        "required": false,
+        "description": "门禁设备SN列表，最多传入100个"
+      },
+      {
+        "name": "open_userid_list",
+        "type": "array",
+        "required": false,
+        "description": "成员openuserid列表，最多传入100个，须在应用可见范围，否则忽略"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "分页查询游标，上一次调用时返回的next_cursor，初次调用可以不填。调用方需保证cursor的正确性"
+      },
+      {
+        "name": "limit",
+        "type": "string",
+        "required": false,
+        "description": "分页查询限制，最多可返回limit条数据，不填默认200，最多500"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "应用agentid，第三方套件应用必填，第三方单应用可不填"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/devicedata/get_accesscontrol_rule",
+    "method": "POST",
+    "summary": "读取门禁通行规则",
+    "description": "第三方应用获取企业已设置的门禁规则。\n\n注意：\n1.第三方应用须具有“设备接口信息权限-读取门禁规则”授权；\n2.企业须同时安装硬件设备和第三方应用；\n3.仅返回第三方应用可见范围内的成员对应设备的门禁规则数据；\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用调用接口权限",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "device_sn",
+        "type": "string",
+        "required": true,
+        "description": "打卡设备SN"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/devicedata/add_accesscontrol_rule",
+    "method": "POST",
+    "summary": "写入门禁通行规则",
+    "description": "第三方应用向企业微信写入企业的门禁规则。\n\n注意：\n1.第三方应用须具有“设备接口信息权限-创建门禁规则”授权；\n2.企业须同时安装硬件设备和第三方应用；\n3.仅能对第三方应用可见范围内成员与授权设备设备可见范围内成员的交集成员创建门禁规则数据；\n4.仅能对授权给第三方应用的设备列表范围内的设备进行门禁规则创建\n\n调用此接口，至少增加一条门禁规则或远程开门规则，否则会报错。\npass_rule目前仅仅 时分字段 和 星期字段配置，即第一和第四个字段（共5个字段）\n9:00-10:00 * * 1-5 , 会被解析成 每周一到周五上午9点整至10点整，其余星号被替换成其他内容暂不生效\n9:00-10:00,15:30-17:45 * 0,6 *, 会被解析成 每周六周日上午 9点整至10点整以及下午15:30至17:45，其余星号被替换成其他内容暂不生效\npass_rule暂不支持 / 操作符",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用调用接口权限",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "device_sn_list",
+        "type": "array",
+        "required": true,
+        "description": "设备SN列表"
+      },
+      {
+        "name": "rule_name",
+        "type": "string",
+        "required": true,
+        "description": "门禁规则名称"
+      },
+      {
+        "name": "pass_rule",
+        "type": "object",
+        "required": false,
+        "description": "门禁规则"
+      },
+      {
+        "name": "remote_pass_rule",
+        "type": "object",
+        "required": false,
+        "description": "远程开门规则，远程开门规则列表，object内各字段含义与 pass_rule_list相同"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/devicedata/mod_accesscontrol_rule",
+    "method": "POST",
+    "summary": "修改门禁通行规则",
+    "description": "第三方应用可修改企业已经存在的门禁规则。\n\n注意：\n1.第三方应用须具有“设备接口信息权限-创建门禁规则”授权；\n2.企业须同时安装硬件设备和第三方应用；\n3.修改规则成员仅能包含第三方应用可见范围内成员与授权设备设备可见范围内成员的交集成员；\n4.如果已经存在的规则包含了第三条交集成员外的成员，则app无法通过此api进行修改\n5.如果已经存在的规则包含了app授权设备列表范围外的设备，则app无法通过此api进行修改\n6.第三方应用只能更改自己创建的门禁规则\n\npass_rule目前仅仅 时分字段 和 星期字段配置，即第一和第四个字段（共5个字段）\n9:00-10:00 * * 1-5 *, 会被解析成 每周一到周五上午9点整至10点整，其余星号被替换成其他内容暂不生效\n9:00-10:00,15:30-17:45 * * 0,6 *, 会被解析成 每周六周日上午 9点整至10点整以及下午15:30至17:45，其余星号被替换成其他内容暂不生效\npass_rule暂不支持 / 操作符",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用调用接口权限",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "rule_id",
+        "type": "string",
+        "required": true,
+        "description": "企业微信返回的rule_id，门禁规则的标识id"
+      },
+      {
+        "name": "device_sn_list",
+        "type": "array",
+        "required": true,
+        "description": "设备SN列表"
+      },
+      {
+        "name": "rule_name",
+        "type": "string",
+        "required": true,
+        "description": "门禁规则名称"
+      },
+      {
+        "name": "pass_rule",
+        "type": "object",
+        "required": false,
+        "description": "门禁规则"
+      },
+      {
+        "name": "remote_pass_rule",
+        "type": "object",
+        "required": true,
+        "description": "远程开门规则，远程开门规则列表，object内各字段含义与 pass_rule_list相同"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/devicedata/del_accesscontrol_rule",
+    "method": "POST",
+    "summary": "删除门禁通行规则",
+    "description": "第三方应用向企业微信删除企业已经存在的的门禁规则。\n\n注意：\n1.第三方应用须具有“设备接口信息权限-创建门禁规则”授权；\n2.企业须同时安装硬件设备和第三方应用；\n3.第三方应用只能删除自己创建的门禁规则\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用调用接口权限",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "rule_id",
+        "type": "string",
+        "required": true,
+        "description": "企业微信返回的rule_id，门禁规则的标识id"
+      }
+    ],
+    "need_auth": false
+  }
+]

@@ -1,0 +1,664 @@
+[
+  {
+    "path": "/cgi-bin/license/create_new_order",
+    "method": "POST",
+    "summary": "下单购买帐号",
+    "description": "服务商下单为企业购买新的帐号，可以同时购买基础帐号与互通帐号。下单之后，需要到服务商管理端发起支付，支付完成之后，订单才能生效。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "企业id，只支持加密的corpid"
+      },
+      {
+        "name": "buyer_userid",
+        "type": "string",
+        "required": true,
+        "description": "下单人。服务商企业内成员userid。该userid必须登录过企业微信，并且企业微信已绑定微信。最终也支持由其他人支付"
+      },
+      {
+        "name": "account_count",
+        "type": "object",
+        "required": true,
+        "description": "账号个数详情，基础账号跟互通账号不能同时为0"
+      },
+      {
+        "name": "account_duration",
+        "type": "object",
+        "required": true,
+        "description": "帐号购买时长"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/create_renew_order_job",
+    "method": "POST",
+    "summary": "下单续期帐号-创建续期任务",
+    "description": "可以下单为一批已激活帐号的成员续期，续期下单分为两个步骤：\n\n传入userid列表创建一个任务，创建之后，可以往同一个任务继续追加待续期的userid列表；\n根据步骤1得到的jobid提交订单。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "企业id，只支持加密的corpid"
+      },
+      {
+        "name": "account_list",
+        "type": "array",
+        "required": true,
+        "description": "续期的帐号列表，每次最多1000个。同一个jobid最多关联1000000个基础账号跟1000000个互通账号"
+      },
+      {
+        "name": "jobid",
+        "type": "string",
+        "required": false,
+        "description": "任务id，若不传则默认创建一个新任务。若指定第一次调用后拿到jobid，可以通过该接口将jobid关联多个userid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/submit_order_job",
+    "method": "POST",
+    "summary": "下单续期帐号-提交续期订单",
+    "description": "创建续期任务之后，需要调用该接口，以提交订单任务。注意，提交之后，需要到服务商管理端发起支付，支付完成之后，订单才能生效。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "jobid",
+        "type": "string",
+        "required": true,
+        "description": "任务id"
+      },
+      {
+        "name": "buyer_userid",
+        "type": "string",
+        "required": true,
+        "description": "下单人。服务商企业内成员userid。该userid必须登录过企业微信，并且企业微信已绑定微信"
+      },
+      {
+        "name": "account_duration",
+        "type": "object",
+        "required": true,
+        "description": "账号购买时长"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/list_order",
+    "method": "POST",
+    "summary": "获取订单列表",
+    "description": "服务商查询自己某段时间内的平台能力服务订单列表\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": false,
+        "description": "企业id，只支持加密的corpid。若指定corpid且corpid为服务商测试企业，则返回的订单列表为测试订单列表。否则只返回正式订单列表"
+      },
+      {
+        "name": "start_time",
+        "type": "integer",
+        "required": false,
+        "description": "开始时间,下单时间。可不填。但是不能单独指定该字段，start_time跟end_time必须同时指定。"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": false,
+        "description": "结束时间,下单时间。起始时间跟结束时间不能超过31天。可不填。但是不能单独指定该字段，start_time跟end_time必须同时指定。"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值1000，默认值500"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/get_order",
+    "method": "POST",
+    "summary": "获取订单详情",
+    "description": "查询某个订单的详情，包括订单的状态、基础帐号个数、互通帐号个数、帐号购买时长等。注意，该接口不返回订单中的帐号激活码列表或者续期的帐号成员列表，请调用[获取订单中的帐号列表接口](https://developer.work.weixin.qq.com/document/path/95648#38201)以获取帐号列表。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "order_id",
+        "type": "string",
+        "required": true,
+        "description": "订单id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/list_order_account",
+    "method": "POST",
+    "summary": "获取订单中的帐号列表",
+    "description": "查询指定订单下的平台能力服务帐号列表。若为购买帐号的订单或者存量企业的版本付费迁移订单，则返回帐号激活码列表；若为续期帐号的订单，则返回续期帐号的成员列表。注意，若是购买帐号的订单，则仅订单支付完成时，系统才会生成帐号，故支付完成之前，该接口不会返回帐号激活码。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "order_id",
+        "type": "string",
+        "required": true,
+        "description": "订单号"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值1000，默认值500"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/cancel_order",
+    "method": "POST",
+    "summary": "取消订单",
+    "description": "取消接口许可购买和续费订单，只可取消未支付且未失效的订单。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "企业id，只支持加密的corpid"
+      },
+      {
+        "name": "order_id",
+        "type": "string",
+        "required": true,
+        "description": "订单id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/active_account",
+    "method": "POST",
+    "summary": "激活帐号-激活帐号",
+    "description": "下单购买帐号并支付完成之后，先调用[获取订单中的帐号列表接口](https://developer.work.weixin.qq.com/document/path/95553#38201)获取到帐号激活码，然后可以调用该接口将激活码绑定到某个企业员工，以对其激活相应的平台服务能力。\n\n> \\1. 一个userid允许激活一个基础帐号以及一个互通帐号。\n> \\2. 若userid已激活，使用同类型的激活码来激活后，则绑定关系变为新激活码，新激活码有效时长自动叠加上旧激活码剩余时长，同时旧激活码失效。\n> \\3. 为了避免服务商调用出错，多个同类型的激活码累加后的有效期不可超过5年，否则接口报错701030。\n> 4.为了避免服务商调用出错，只有当旧的激活码的剩余使用小于等于20天，才可以使用新的同类型的激活码进行激活并续期\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "active_code",
+        "type": "string",
+        "required": true,
+        "description": "帐号激活码"
+      },
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "激活码所属企业corpid"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "待绑定激活的企业成员userid 。只支持加密的userid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/batch_active_account",
+    "method": "POST",
+    "summary": "激活帐号-批量激活帐号",
+    "description": "可在一次请求里为一个企业的多个成员激活许可帐号，便于服务商批量化处理。\n\n> 1.一个userid允许激活一个基础帐号以及一个互通帐号。\n> \\2. 若userid已激活，使用同类型的激活码来激活后，则绑定关系变为新激活码，新激活码有效时长自动叠加上旧激活码剩余时长，同时旧激活码失效。\n> \\3. 为了避免服务商调用出错，多个同类型的激活码累加后的有效期不可超过5年，否则接口报错701030。\n> 4.为了避免服务商调用出错，只有当旧的激活码的剩余使用小于等于20天，才可以使用新的同类型的激活码进行激活并续期\n> \\5. 单次激活的员工数量不超过1000\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "激活码所属企业corpid"
+      },
+      {
+        "name": "active_list",
+        "type": "array",
+        "required": true,
+        "description": "需要激活的帐号列表"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/get_active_info_by_code",
+    "method": "POST",
+    "summary": "获取激活码详情-获取激活码详情",
+    "description": "查询某个帐号激活码的状态以及激活绑定情况。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "要查询的企业的corpid，只支持加密的corpid"
+      },
+      {
+        "name": "active_code",
+        "type": "string",
+        "required": true,
+        "description": "激活码\n"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/batch_get_active_info_by_code",
+    "method": "POST",
+    "summary": "获取激活码详情-批量获取激活码详情",
+    "description": "批量查询帐号激活码的状态以及激活绑定情况。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN  请求包体："
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "要查询的企业的corpid，只支持加密的corpid"
+      },
+      {
+        "name": "active_code_list",
+        "type": "array",
+        "required": true,
+        "description": "激活码列表，最多不超过1000个"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/list_actived_account",
+    "method": "POST",
+    "summary": "获取企业的帐号列表",
+    "description": "查询指定企业下的平台能力服务帐号列表。\n\n> 若为上下游场景，corpid指定的为上游企业，仅返回上游企业激活的账号；若corpid指定为下游企业，若激活码为上游企业分享过来的且已绑定，也会返回。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "企业corpid ，只支持加密的corpid。若为上下游场景，为上游企业corpid"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "返回的最大记录数，整型，最大值1000，默认值500"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "用于分页查询的游标，字符串类型，由上一次调用返回，首次调用可不填"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/get_active_info_by_user",
+    "method": "POST",
+    "summary": "获取成员的激活详情",
+    "description": "查询某个企业成员的激活情况。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "企业corpid，只支持加密的corpid"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "待查询员工的userid，只支持加密的userid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/batch_transfer_license",
+    "method": "POST",
+    "summary": "帐号继承",
+    "description": "在企业员工离职或者工作范围的有变更时，允许将其许可帐号继承给其他员工。\n调用限制：\n\n> 转移成员和接收成员属于同一个企业\n> 转移成员的帐号已激活，且在有效期\n> 转移许可的成员为离职成员，或不在服务商应用的可见范围内时，不限制下次转移的时间间隔\n> 转移许可的成员为在职成员且在服务商应用的可见范围内时，转移后30天后才可进行下次转移\n> 接收成员许可不能与转移成员的许可重叠（同时拥有基础帐号或者互通帐号）\n> 单次转移的帐号数限制在1000以内\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "待绑定激活的成员所属企业corpid，只支持加密的corpid"
+      },
+      {
+        "name": "transfer_list",
+        "type": "array",
+        "required": true,
+        "description": "转移成员的userid。只支持加密的userid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/batch_share_active_code",
+    "method": "POST",
+    "summary": "分配激活码给下游企业",
+    "description": "服务商可调用该接口将为上游企业购买的激活码分配给下游企业使用。\n\n> (1) 上游企业有共享该服务商的第三方应用给下游企业\n> (2) 分配给下游企业的激活码，当前未激活，且属于上游企业的，且未分配给其他下游企业\n> (3) 分配的激活码帐号数的上限，不能超过下游企业在上下游通讯录中人数上限的两倍\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "from_corpid",
+        "type": "string",
+        "required": true,
+        "description": "上游企业corpid。支持明文或者密文的corpid"
+      },
+      {
+        "name": "to_corpid",
+        "type": "string",
+        "required": true,
+        "description": "下游企业corpid。支持明文或者密文的corpid"
+      },
+      {
+        "name": "share_list",
+        "type": "array",
+        "required": true,
+        "description": "分享的接口许可列表。单次分享激活码不可超过1000个，累计分享给同一下游企业的激活码总数不可超过上下游通讯录中该下游企业人数的2倍"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/get_app_license_info",
+    "method": "POST",
+    "summary": "获取应用的接口许可状态",
+    "description": "服务商可获取某个授权企业的应用接口许可试用期，免费试用期为企业首次安装应用后的90天。\n\n权限说明：\n企业必须已安装了该第三方应用或者代开发应用才允许调用",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "企业id"
+      },
+      {
+        "name": "suite_id",
+        "type": "string",
+        "required": true,
+        "description": "套件id"
+      },
+      {
+        "name": "appid",
+        "type": "integer",
+        "required": false,
+        "description": "旧的多应用套件中的应用id，新开发者请忽略"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/set_auto_active_status",
+    "method": "POST",
+    "summary": "设置企业的许可自动激活状态",
+    "description": "服务商可以调用该接口设置授权企业的许可自动激活状态。设置为自动激活后，对应授权企业的员工使用服务商应用时，接口许可表现为自动激活。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "企业corpid，要求服务商为企业购买过接口许可，购买指支付完成，购买并退款成功包括在内"
+      },
+      {
+        "name": "auto_active_status",
+        "type": "integer",
+        "required": true,
+        "description": "许可自动激活状态。0：关闭，1：打开"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/get_auto_active_status",
+    "method": "POST",
+    "summary": "查询企业的许可自动激活状态",
+    "description": "服务商可以调用该接口查询授权企业的许可自动激活状态。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "查询的企业corpid。要求服务商为企业购买过接口许可才有查询结果。"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/license/support_policy_query",
+    "method": "POST",
+    "summary": "民生减免条件查询",
+    "description": "查询企业是否满足民生行业政策的减免条件\n\n限制说明：\n\n查询的企业必须必须安装了服务商的第三方应用或者代开发应用\n一个企业在30天内最多只能查询一次\n \n**错误码说明：**\n\n| 错误码 | 说明                     |\n| ------ | ------------------------ |\n| 701090 | 认证/验证状态不符合      |\n| 701091 | 行业类型不符合           |\n| 701092 | 统一社会信用代码不符合   |\n| 701093 | 老师人数不符合           |\n| 701094 | 老师实名率不符合         |\n| 701095 | 家长和老师人数比例不符合 |\n| 701096 | 风控审核不通过           |",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的接口调用凭证，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "企业id，支持加密和非加密的corpid"
+      }
+    ],
+    "need_auth": false
+  }
+]

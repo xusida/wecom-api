@@ -1,0 +1,49 @@
+[
+  {
+    "path": "/cgi-bin/dial/get_dial_record",
+    "method": "POST",
+    "summary": "获取公费电话拨打记录",
+    "description": "企业可通过此接口，按时间范围拉取成功接通的公费电话拨打记录。\n\n请注意，查询的时间范围为[start_time,end_time]，即前后均为闭区间。在两个参数都指定了的情况下，结束时间不得小于开始时间，开始时间也不得早于当前时间，否则会返回600018错误码(无效的起止时间)。\n受限于网络传输，起止时间的最大跨度为30天，如超过30天，则以结束时间为基准向前取30天进行查询。\n如果未指定起止时间，则默认查询最近30天范围内数据。\n\n权限说明：\n企业需要使用公费电话secret所获取的accesstoken来调用（accesstoken如何获取？）；\n暂不支持第三方调用\n\n通话类型为单人通话时，总通话时长等于单人通话时长，通话类型为多人通话时，总通话时长等于包括主叫用户在内的每个接入用户的通话时长之和。\n\n文档ID: 14744\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90267\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93662\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "start_time",
+        "type": "integer",
+        "required": false,
+        "description": "查询的起始时间戳"
+      },
+      {
+        "name": "offset",
+        "type": "integer",
+        "required": false,
+        "description": "分页查询的偏移量"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": false,
+        "description": "查询的结束时间戳"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "分页查询的每页大小,默认为100条，如该参数大于100则按100处理"
+      }
+    ],
+    "need_auth": true
+  }
+]

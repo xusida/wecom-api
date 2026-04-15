@@ -1,0 +1,124 @@
+[
+  {
+    "path": "/cgi-bin/idconvert/unionid_to_external_userid",
+    "method": "POST",
+    "summary": "unionid转换为第三方external_userid",
+    "description": "当微信用户进入服务商的小程序或公众号时，服务商可通过此接口，将微信客户的unionid转为第三方主体的external_userid，若该微信用户尚未成为企业的客户，则返回pending_id。\n小程序或公众号的主体名称可以是企业的，也可以是服务商的。\n该接口有调用频率限制，按企业作如下的限制：10万次/小时、48万次/天、750万次/月\n该接口当subject_type为0时，按照企业进行累计频率，当subject_type为1时，按照服务商进行累计频率。\n\n**权限说明：**\n\n> 当前授权企业必须已认证或已验证\n> unionid（即微信开放平台账号主体）与openid（即小程序或服务号账号主体）需要认证，且主体名称需与当前授权企业的主体名称一致（[查看由服务商代注册的开放平台帐号认证流程](https://developers.weixin.qq.com/doc/oplatform/Third-party_Platforms/2.0/product/Open_Platform_Account_Management.html#四、认证代注册的帐号)），或者主体名称需与服务商的主体名称一致。\n> openid与unionid必须是在同一个小程序获取到的\n\n注：\n1. pending_id仅用于关联unionid与external_userid，并无法当成external_userid调用接口。\n2. 当微信客户的跟进人或所在客户群的群主不在应用可见范围，也不返回external_userid，而是返回pending_id。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证 ，第三方应用access_token或代开发应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "unionid",
+        "type": "string",
+        "required": true,
+        "description": "微信客户的unionid"
+      },
+      {
+        "name": "openid",
+        "type": "string",
+        "required": true,
+        "description": "微信客户的openid"
+      },
+      {
+        "name": "subject_type",
+        "type": "integer",
+        "required": false,
+        "description": "\t小程序或公众号的主体类型： 0表示主体名称是企业的 (默认)， 1表示主体名称是服务商的"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/idconvert/batch/external_userid_to_pending_id",
+    "method": "POST",
+    "summary": "external_userid查询pending_id",
+    "description": "该接口可用于当一个微信用户成为企业客户前已经使用过服务商服务（服务商侧曾经调用过[unionid转换为第三方external_userid](https://developer.work.weixin.qq.com/document/path/95900#unionid转换为第三方external_userid)）的场景。本接口获取到的pending_id可以维持unionid和external_userid的关联关系。pending_id有效期为90天，超过有效期之后，将无法通过该接口将external_userid换取对应的pending_id。\n\n权限说明：\n\n仅认证企业可调用\n该客户的跟进人或其所在客户群群主必须在应用的可见范围之内",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证 ，第三方应用access_token或代开发应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "chat_id",
+        "type": "string",
+        "required": true,
+        "description": "群id，如果有传入该参数，则只检查群主是否在可见范围，同时会忽略在该群以外的external_userid。如果不传入该参数，则只检查客户跟进人是否在可见范围内。"
+      },
+      {
+        "name": "external_userid",
+        "type": "array",
+        "required": true,
+        "description": "该企业的外部联系人ID"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/idconvert/external_tagid",
+    "method": "POST",
+    "summary": "客户标签ID的转换",
+    "description": "将企业主体下的[客户标签ID](https://developer.work.weixin.qq.com/document/path/96169#17298)转换成服务商主体下的客户标签ID。\n权限说明：\n\n应用需具有“企业客户权限->客户基础信息”权限\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证 ，第三方应用access_token或代开发应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "external_tagid_list",
+        "type": "array",
+        "required": true,
+        "description": "企业主体下的客户标签ID列表，最多不超过1000个"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/idconvert/open_kfid",
+    "method": "POST",
+    "summary": "微信客服ID的转换",
+    "description": "将企业主体下的[微信客服ID](https://developer.work.weixin.qq.com/document/path/权限说明：\n\n权限说明：\n\n应用需具有“微信客服->管理帐号、分配会话和收发消息”权限",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证 ，第三方应用access_token或代开发应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "open_kfid_list",
+        "type": "array",
+        "required": true,
+        "description": "微信客服ID列表，最多不超过1000个"
+      }
+    ],
+    "need_auth": false
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "path": "/cgi-bin/agent/set_workbench_template",
+    "method": "POST",
+    "summary": "设置工作台自定义展示-设置应用在工作台展示的模版",
+    "description": "该接口指定应用自定义模版类型。同时也支持设置企业默认模版数据。若type指定为 “normal” 则为取消自定义模式，改为普通展示模式\n\n权限说明：\n可设置当前凭证对应的应用；\n若为第三方应用，目前仅支持行业类型为 学前教育、初中等教育、教育行政单位 的企业调用该接口\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "image",
+        "type": "object",
+        "required": false,
+        "description": "若type指定为 “image”，且需要设置企业级别默认数据，则需要设置图片型模版数据,数据结构参考“图片型”"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "应用id"
+      },
+      {
+        "name": "replace_user_data",
+        "type": "boolean",
+        "required": false,
+        "description": "是否覆盖用户工作台的数据。设置为true的时候，会覆盖企业所有用户当前设置的数据。若设置为false,则不会覆盖用户当前设置的所有数据。默认为false"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "模版类型，目前支持的自定义类型包括 “keydata”、 “image”、 “list”、 “webview” 。若设置的type为 “normal”,则相当于从自定义模式切换为普通宫格或者列表展示模式"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/agent/get_workbench_template",
+    "method": "POST",
+    "summary": "设置工作台自定义展示-获取应用在工作台展示的模版",
+    "description": "权限说明：\n可设置当前凭证对应的应用；\n若为第三方应用，目前仅支持行业类型为 学前教育、初中等教育、教育行政单位 的企业调用该接口\n文档ID: 20102\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/92535\nhttps://open.work.weixin.qq.com/api/doc/90001/94620\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "应用id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/agent/set_workbench_data",
+    "method": "POST",
+    "summary": "设置工作台自定义展示-设置应用在用户工作台展示的数据",
+    "description": "权限说明：\n可设置当前凭证对应的应用；设置的userid必须在应用可见范围\n每个用户每个应用接口限制10次/分钟",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "应用id"
+      },
+      {
+        "name": "keydata",
+        "type": "object",
+        "required": false,
+        "description": "若type指定为 “keydata”，则需要设置关键数据型模版数据,数据结构参考“关键数据型”"
+      },
+      {
+        "name": "type",
+        "type": "string",
+        "required": true,
+        "description": "目前支持 “keydata”、 “image”、 “list” 、”webview”"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "需要设置的用户的userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/agent/get",
+    "method": "GET",
+    "summary": "获取应用-获取指定的应用详情",
+    "description": "对于互联企业的应用，如果需要获取应用可见范围内其他互联企业的部门与成员，请调用[互联企业-获取应用可见范围接口](https://open.work.weixin.qq.com/api/doc/90000/90135/90227#24275)\n\n\n权限说明：\n企业仅可获取当前凭证对应的应用；第三方仅可获取被授权的应用。\n文档ID: 10087\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90227\nhttps://open.work.weixin.qq.com/api/doc/90001/90363\nhttps://open.work.weixin.qq.com/api/doc/90002/90845\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "agentid",
+        "in": "query",
+        "required": true,
+        "description": "应用id",
+        "example": "{{agentid}}"
+      },
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "access_token"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/agent/list",
+    "method": "GET",
+    "summary": "获取应用-获取access_token对应的应用列表",
+    "description": "权限说明：\n企业仅可获取当前凭证对应的应用；第三方仅可获取被授权的应用。\n\n文档ID: 10087\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90227\nhttps://open.work.weixin.qq.com/api/doc/90001/90363\nhttps://open.work.weixin.qq.com/api/doc/90002/90845\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/agent/set",
+    "method": "POST",
+    "summary": "设置应用",
+    "description": "**权限说明：**\n仅企业可调用，可设置当前凭证对应的应用；第三方以及代开发自建应用不可调用。\n\n文档ID: 10088\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90228\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "isreportenter",
+        "type": "integer",
+        "required": false,
+        "description": "是否上报用户进入应用事件。0：不接收；1：接收。"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "企业应用的id"
+      },
+      {
+        "name": "redirect_domain",
+        "type": "string",
+        "required": false,
+        "description": "企业应用可信域名。注意：域名需通过所有权校验，否则jssdk功能将受限，此时返回错误码85005"
+      },
+      {
+        "name": "home_url",
+        "type": "string",
+        "required": false,
+        "description": "应用主页url。url必须以http或者https开头（为了提高安全性，建议使用https）。"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "企业应用名称，长度不超过32个utf8字符"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "企业应用详情，长度为4至120个utf8字符"
+      },
+      {
+        "name": "report_location_flag",
+        "type": "integer",
+        "required": false,
+        "description": "企业应用是否打开地理位置上报 0：不上报；1：进入会话上报；"
+      },
+      {
+        "name": "logo_mediaid",
+        "type": "string",
+        "required": false,
+        "description": "企业应用头像的mediaid，通过素材管理接口上传图片获得mediaid，上传后会自动裁剪成方形和圆形两个头像"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/agent/set_scope",
+    "method": "POST",
+    "summary": "设置授权应用可见范围",
+    "description": "调用该接口前提是开启通讯录迁移，收到授权成功通知后可调用。企业注册初始化安装应用后，应用默认可见范围为根部门。如需修改应用可见范围，服务商可以调用该接口设置授权应用的可见范围。该接口只能使用注册完成回调事件或者查询注册状态返回的access_token，调用设置通讯录同步完成后或者access_token超过30分钟失效（即解除通讯录锁定状态）则不能继续调用该接口。\n文档ID: 14936\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90583\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90807\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "查询注册状态接口返回的access_token（跟注册完成回调事件的AccessToken参数一致，请注意与provider_access_token的区别）",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "授权方应用id"
+      },
+      {
+        "name": "allow_tag",
+        "type": "array",
+        "required": false,
+        "description": "应用可见范围（标签）若未填该字段，则清空可见范围中标签列表"
+      },
+      {
+        "name": "allow_user",
+        "type": "array",
+        "required": false,
+        "description": "应用可见范围（成员）若未填该字段，则清空可见范围中成员列表"
+      },
+      {
+        "name": "allow_party",
+        "type": "array",
+        "required": false,
+        "description": "应用可见范围（部门）若未填该字段，则清空可见范围中部门列表"
+      }
+    ],
+    "need_auth": true
+  }
+]

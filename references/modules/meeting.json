@@ -1,0 +1,302 @@
+[
+  {
+    "path": "/cgi-bin/meeting/create",
+    "method": "POST",
+    "summary": "创建预约会议",
+    "description": "权限说明：发起人和企业内部参与人必须在应用可见范围内，「会议」应用默认全员可见 发起人需要与外部联系人有好友关系 系统应用「会议」默认可使用会议接口 自建应用需要配置在“可调用接口的应用”列表 第三方服务商创建应用的时候，需要开启“会议接口权限”\n注：会议改为应用身份创建后，也允许指定之前应用创建的组织者身份的日历。\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "admin_userid",
+        "type": "string",
+        "required": true,
+        "description": "会议管理员userid"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "会议的标题，最多支持40个字节或者20个utf8字符"
+      },
+      {
+        "name": "meeting_start",
+        "type": "integer",
+        "required": true,
+        "description": "会议开始时间的unix时间戳。需大于当前时间"
+      },
+      {
+        "name": "meeting_duration",
+        "type": "integer",
+        "required": true,
+        "description": "会议持续时间单位秒，最小300秒"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "会议的描述，最多支持500个字节或者utf8字符"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "required": false,
+        "description": "会议地点,最多128个字符"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      },
+      {
+        "name": "attendees",
+        "type": "object",
+        "required": false,
+        "description": "参与会议的成员。会议人数上限，以指定的「管理员」可预约的人数上限来校验，普通企业与会人员最多100；付费企业根据企业选购的在线会议室容量。任何userid不合法或者不在应用可见范围，直接报错。"
+      },
+      {
+        "name": "settings",
+        "type": "object",
+        "required": false,
+        "description": "会议配置，详见Settings"
+      },
+      {
+        "name": "cal_id",
+        "type": "string",
+        "required": false,
+        "description": "会议所属日历ID。该日历必须是access_token所对应应用所创建的日历。 注意，若参与人在日历分享范围内，则插入到该日历，若不在分享范围内，则插入到参与者默认日历； 如果不填，那么插入到参与者的默认日历上。 第三方应用必须指定cal_id 不多于64字节"
+      },
+      {
+        "name": "reminders",
+        "type": "object",
+        "required": false,
+        "description": "重复会议相关配置，详见Reminders"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/meeting/update",
+    "method": "POST",
+    "summary": "修改预约会议",
+    "description": "该接口用于修改一个指定的预约会议。\n\n\n权限说明：\n\n发起人和企业内部参与人必须在应用可见范围内\n仅允许修改当前应用创建的会议\n自建应用需要配置在“可调用接口的应用”列表\n第三方服务商创建应用的时候，需要开启“会议接口权限”\n代开发自建应用需要授权“会议接口权限”\n\n注：若会议为指定创建者的老会议，修改会议时，则不允许指定应用身份创建的新日历。\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "meetingid",
+        "type": "string",
+        "required": true,
+        "description": "会议id，仅允许取消预约状态下的会议"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "required": false,
+        "description": "会议的标题，最多支持40个字节或者20个utf8字符"
+      },
+      {
+        "name": "meeting_start",
+        "type": "integer",
+        "required": false,
+        "description": "会议开始时间的unix时间戳。需大于当前时间。注：修改该字段时必须同时指定meeting_duration"
+      },
+      {
+        "name": "meeting_duration",
+        "type": "integer",
+        "required": false,
+        "description": "会议持续时间单位秒，最小300秒 。注：修改该字段时，必须同时指定meeting_start"
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "会议的描述，最多支持500个字节或者utf8字符"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "required": false,
+        "description": "会议地点,最多128个字符"
+      },
+      {
+        "name": "remind_time\t",
+        "type": "string",
+        "required": false,
+        "description": "指定会议开始前多久提醒用户，相对于meeting_start前的秒数，默认为0"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      },
+      {
+        "name": "attendees",
+        "type": "object",
+        "required": false,
+        "description": "参与会议的成员。会议人数上限，以指定的「管理员」可预约的人数上限来校验，普通企业与会人员最多100；付费企业根据企业选购的在线会议室容量。任何userid不合法或者不在应用可见范围，直接报错。"
+      },
+      {
+        "name": "settings",
+        "type": "object",
+        "required": false,
+        "description": "会议配置，详见Settings"
+      },
+      {
+        "name": "cal_id",
+        "type": "string",
+        "required": false,
+        "description": "会议所属日历ID。该日历必须是access_token所对应应用所创建的日历。 注意，若参与人在日历分享范围内，则插入到该日历，若不在分享范围内，则插入到参与者默认日历； 如果不填，那么插入到参与者的默认日历上。 第三方应用必须指定cal_id 不多于64字节"
+      },
+      {
+        "name": "reminders",
+        "type": "object",
+        "required": false,
+        "description": "重复会议相关配置，详见Reminders"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/meeting/cancel",
+    "method": "POST",
+    "summary": "取消预约会议",
+    "description": "权限说明：\n\n仅允许取消当前应用创建的会议。\n自建应用需要配置在“可调用接口的应用”列表\n第三方服务商创建应用的时候，需要开启“会议接口权限”\n代开发自建应用需要授权“会议接口权限”",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "meetingid",
+        "type": "string",
+        "required": true,
+        "description": "会议id，仅允许取消预约状态下的会议"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/meeting/get_user_meetingid",
+    "method": "POST",
+    "summary": "获取成员会议ID列表",
+    "description": "通过此接口可以获取指定成员指定时间内的所有会议ID\n\n权限说明：\n\n只能拉取该应用创建的会议ID\n自建应用需要配置在“可调用接口的应用”列表\n第三方服务商创建应用的时候，需要开启“会议接口权限”\n代开发自建应用需要授权“会议接口权限”",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "上一次调用时返回的cursor，初次调用可以填”0”"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": false,
+        "description": "结束时间，时间跨度不超过180天"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "每次拉取的数据量，默认值和最大值都为100"
+      },
+      {
+        "name": "begin_time",
+        "type": "integer",
+        "required": false,
+        "description": "开始时间，begin_time与end_time都不填表示来取全量的数据"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "企业成员的userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/meeting/get_info",
+    "method": "POST",
+    "summary": "获取会议详情",
+    "description": "权限说明：\n\n只能拉取该应用创建的会议\n自建应用需要配置在“可调用接口的应用”列表\n第三方服务商创建应用的时候，需要开启“会议接口权限”\n代开发自建应用需要授权“会议接口权限”",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "meetingid",
+        "type": "string",
+        "required": true,
+        "description": "会议id"
+      }
+    ],
+    "need_auth": true
+  }
+]

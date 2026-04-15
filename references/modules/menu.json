@@ -1,0 +1,96 @@
+[
+  {
+    "path": "/cgi-bin/menu/create",
+    "method": "POST",
+    "summary": "创建菜单",
+    "description": "\n\n**示例：构造click和view类型的请求包如下**\n\n```\n{\n   \"button\":[\n       {    \n           \"type\":\"click\",\n           \"name\":\"今日歌曲\",\n           \"key\":\"V1001_TODAY_MUSIC\"\n       },\n       {\n           \"name\":\"菜单\",\n           \"sub_button\":[\n               {\n                   \"type\":\"view\",\n                   \"name\":\"搜索\",\n                   \"url\":\"http://www.soso.com/\"\n               },\n               {\n                   \"type\":\"click\",\n                   \"name\":\"赞一下我们\",\n                   \"key\":\"V1001_GOOD\"\n               }\n           ]\n      }\n   ]\n}\n\n```\n\n**示例：其他新增按钮类型的请求**\n\n```\n{\n    \"button\": [\n        {\n            \"name\": \"扫码\", \n            \"sub_button\": [\n                {\n                    \"type\": \"scancode_waitmsg\", \n                    \"name\": \"扫码带提示\", \n                    \"key\": \"rselfmenu_0_0\", \n                    \"sub_button\": [ ]\n                }, \n                {\n                    \"type\": \"scancode_push\", \n                    \"name\": \"扫码推事件\", \n                    \"key\": \"rselfmenu_0_1\", \n                    \"sub_button\": [ ]\n                },\n                {\n                    \"type\":\"view_miniprogram\",\n                    \"name\":\"小程序\",\n                    \"pagepath\":\"pages/lunar/index\",\n                    \"appid\":\"wx4389ji4kAAA\"\n                }\n            ]\n        }, \n        {\n            \"name\": \"发图\", \n            \"sub_button\": [\n                {\n                    \"type\": \"pic_sysphoto\", \n                    \"name\": \"系统拍照发图\", \n                    \"key\": \"rselfmenu_1_0\", \n                   \"sub_button\": [ ]\n                 }, \n                {\n                    \"type\": \"pic_photo_or_album\", \n                    \"name\": \"拍照或者相册发图\", \n                    \"key\": \"rselfmenu_1_1\", \n                    \"sub_button\": [ ]\n                }, \n                {\n                    \"type\": \"pic_weixin\", \n                    \"name\": \"微信相册发图\", \n                    \"key\": \"rselfmenu_1_2\", \n                    \"sub_button\": [ ]\n                }\n            ]\n        }, \n        {\n            \"name\": \"发送位置\", \n            \"type\": \"location_select\", \n            \"key\": \"rselfmenu_2_0\"\n        }\n    ]\n}\n\n```\n\n**参数说明：**\n\n| 参数         | 必须                     | 说明                                                         |\n| ------------ | ------------------------ | ------------------------------------------------------------ |\n| access_token | 是                       | 调用接口凭证                                                 |\n| agentid      | 是                       | 企业应用的id，整型。可在应用的设置页面查看                   |\n| button       | 是                       | 一级菜单数组，个数应为1~3个                                  |\n| sub_button   | 否                       | 二级菜单数组，个数应为1~5个                                  |\n| type         | 是                       | 菜单的响应动作类型                                           |\n| name         | 是                       | 菜单的名字。不能为空，主菜单不能超过16字节，子菜单不能超过40字节。 |\n| key          | click等点击类型必须      | 菜单KEY值，用于消息接口推送，不超过128字节                   |\n| url          | view类型必须             | 网页链接，成员点击菜单可打开链接，不超过1024字节。为了提高安全性，建议使用https的url |\n| pagepath     | view_miniprogram类型必须 | 小程序的页面路径                                             |\n| appid        | view_miniprogram类型必须 | 小程序的appid（仅与企业绑定的小程序可配置）                  |\n\n\n\n\n权限说明 :\n仅企业可调用；第三方不可调用。\n\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "agentid",
+        "in": "query",
+        "required": false,
+        "description": "企业应用的id，整型。可在应用的设置页面查看",
+        "example": "{{agentid}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "button",
+        "type": "array",
+        "required": true,
+        "description": "一级菜单数组，个数应为1~3个"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/menu/get",
+    "method": "GET",
+    "summary": "获取菜单",
+    "description": "权限说明：仅企业可调用；第三方不可调用。\n返回结果：\n\n返回结果与请参考菜单创建接口\n\n文档ID: 10787\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90232\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "agentid",
+        "in": "query",
+        "required": true,
+        "description": "应用id",
+        "example": "agentid"
+      },
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "access_token"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/menu/delete",
+    "method": "GET",
+    "summary": "删除菜单",
+    "description": "权限说明：仅企业可调用；第三方不可调用。\n\n文档ID: 10788\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90233\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "agentid",
+        "in": "query",
+        "required": true,
+        "description": "应用id",
+        "example": "agentid"
+      },
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "access_token"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  }
+]

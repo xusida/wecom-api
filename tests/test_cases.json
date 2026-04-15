@@ -1,0 +1,137 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001",
+      "category": "参数识别",
+      "command": "/wecom call",
+      "input": "给用户userid推送100001应用消息：测试消息",
+      "expected_api": "/cgi-bin/message/send",
+      "expected_params": {
+        "touser": "用户userid",
+        "agentid": 100001,
+        "msgtype": "text",
+        "text": {
+          "content": "测试消息"
+        }
+      },
+      "description": "测试从自然语言中识别发送消息参数"
+    },
+    {
+      "id": "TC002",
+      "category": "参数识别",
+      "command": "/wecom call",
+      "input": "获取用户userid的信息",
+      "expected_api": "/cgi-bin/user/get",
+      "expected_params": {
+        "userid": "用户userid"
+      },
+      "description": "测试从自然语言中识别获取用户参数"
+    },
+    {
+      "id": "TC003",
+      "category": "参数识别",
+      "command": "/wecom call",
+      "input": "用用户userid给好友 [\"id1\", \"id2\"] 群发消息：你好",
+      "expected_api": "/cgi-bin/externalcontact/add_msg_template",
+      "expected_params": {
+        "sender": "用户userid",
+        "external_userid": ["id1", "id2"],
+        "text": {
+          "content": "你好"
+        },
+        "chat_type": "single"
+      },
+      "description": "测试从自然语言中识别群发消息参数"
+    },
+    {
+      "id": "TC004",
+      "category": "接口搜索",
+      "command": "/wecom call",
+      "input": "创建部门",
+      "expected_api": "/cgi-bin/department/create",
+      "expected_method": "POST",
+      "description": "测试接口搜索功能"
+    },
+    {
+      "id": "TC005",
+      "category": "接口搜索",
+      "command": "/wecom call",
+      "input": "获取access_token",
+      "expected_api": "/cgi-bin/gettoken",
+      "expected_method": "GET",
+      "description": "测试获取token接口搜索"
+    },
+    {
+      "id": "TC006",
+      "category": "边界情况",
+      "command": "/wecom call",
+      "input": "发送消息",
+      "expected_behavior": "询问缺失参数",
+      "missing_params": ["touser", "agentid", "content"],
+      "description": "测试缺失必需参数时的交互"
+    },
+    {
+      "id": "TC007",
+      "category": "边界情况",
+      "command": "/wecom call",
+      "input": "获取不存在的用户xyz123的信息",
+      "expected_api": "/cgi-bin/user/get",
+      "expected_params": {
+        "userid": "xyz123"
+      },
+      "description": "测试用户ID参数识别"
+    },
+    {
+      "id": "TC008",
+      "category": "复杂参数",
+      "command": "/wecom call",
+      "input": "创建技术部部门，父部门ID为1",
+      "expected_api": "/cgi-bin/department/create",
+      "expected_params": {
+        "name": "技术部",
+        "parentid": 1
+      },
+      "description": "测试复杂参数识别"
+    }
+  ],
+  "evaluation_metrics": {
+    "param_recognition_accuracy": {
+      "description": "参数识别准确率",
+      "formula": "正确识别的参数数 / 总参数数"
+    },
+    "api_matching_accuracy": {
+      "description": "接口匹配准确率",
+      "formula": "正确匹配的接口数 / 总测试数"
+    },
+    "interaction_correctness": {
+      "description": "交互正确率",
+      "formula": "正确处理的交互数 / 需要交互的总数"
+    },
+    "response_time": {
+      "description": "响应时间",
+      "threshold": "5秒"
+    }
+  },
+  "test_categories": [
+    {
+      "name": "参数识别",
+      "weight": 0.4,
+      "description": "测试模型从自然语言中识别参数的能力"
+    },
+    {
+      "name": "接口搜索",
+      "weight": 0.3,
+      "description": "测试模型搜索和匹配接口的能力"
+    },
+    {
+      "name": "边界情况",
+      "weight": 0.2,
+      "description": "测试模型处理边界情况的能力"
+    },
+    {
+      "name": "复杂参数",
+      "weight": 0.1,
+      "description": "测试模型处理复杂参数的能力"
+    }
+  ]
+}

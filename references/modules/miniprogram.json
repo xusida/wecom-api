@@ -1,0 +1,34 @@
+[
+  {
+    "path": "/cgi-bin/miniprogram/transfer_session",
+    "method": "POST",
+    "summary": "获取下级/下游企业小程序session",
+    "description": "上级/上游企业通过该接口转换为下级/下游企业的小程序session\n\n**权限说明**:\n- 必须使用下级/下游企业的 access_token，见[获取下级/下游企业的access_token](https://open.work.weixin.qq.com/api/doc/90000/90135/24919)，且access_token对应的下级/下游企业应用，必须是session_key对应的上级/上游企业应用分享而来",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。下级/下游企业的 access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "通过code2Session接口获取到的加密的userid 不多于64字节"
+      },
+      {
+        "name": "session_key",
+        "type": "string",
+        "required": true,
+        "description": "通过code2Session接口获取到的属于上级/上游企业的会话密钥- 不多于64字节"
+      }
+    ],
+    "need_auth": true
+  }
+]

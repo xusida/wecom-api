@@ -1,0 +1,212 @@
+[
+  {
+    "path": "/cgi-bin/externalcontact/group_welcome_template/add",
+    "method": "POST",
+    "summary": "入群欢迎语素材管理-添加",
+    "description": "企业可通过此API向企业的入群欢迎语素材库中添加素材。每个企业的入群欢迎语素材库中，最多容纳100个素材。\n\n\n> text中支持配置多个**%NICKNAME%**(大小写敏感)形式的欢迎语，当配置了欢迎语占位符后，发送给客户时会自动替换为客户的昵称;\n> text、image、link、miniprogram、file、video不能全部为空；\n> text与其它消息类型可以同时发送，此时将会以两条消息的形式触达客户\n> text以外的消息类型，只能有一个，如果三者同时填，则按image、link、miniprogram、file、video的优先顺序取参。例如：image与link同时传值，则只有image生效。\n> 图片消息中，media_id和pic_url只需填写一个，两者同时填写时使用media_id，二者不可同时为空。\n\n \n\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/93438#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/93438#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/93438#10013/第三步：获取access_token)）。\n- 第三方应用需具有“企业客户权限->客户联系->配置入群欢迎语素材”权限\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "text",
+        "type": "object",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "image",
+        "type": "object",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "link",
+        "type": "object",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "miniprogram",
+        "type": "object",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "file",
+        "type": "object",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "video",
+        "type": "object",
+        "required": true,
+        "description": ""
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      },
+      {
+        "name": "notify",
+        "type": "integer",
+        "required": false,
+        "description": "是否通知成员将这条入群欢迎语应用到客户群中，0-不通知，1-通知， 不填则通知"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/group_welcome_template/edit",
+    "method": "POST",
+    "summary": "入群欢迎语素材管理-编辑",
+    "description": "企业可通过此API编辑入群欢迎语素材库中的素材，且仅能够编辑调用方自己创建的入群欢迎语素材。\n\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/93438#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/93438#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/93438#10013/第三步：获取access_token)）。\n- 第三方应用需具有“企业客户权限->客户联系->配置入群欢迎语素材”权限\n- 仅可编辑本应用创建的入群欢迎语素材",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "image",
+        "type": "",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      },
+      {
+        "name": "file",
+        "type": "",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "link",
+        "type": "",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "template_id",
+        "type": "string",
+        "required": true,
+        "description": "欢迎语素材id"
+      },
+      {
+        "name": "text",
+        "type": "",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "video",
+        "type": "",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "miniprogram",
+        "type": "",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/group_welcome_template/get",
+    "method": "POST",
+    "summary": "入群欢迎语素材管理-获取",
+    "description": "企业可通过此API获取入群欢迎语素材。\n\n**权限说明**:\n\n- 企业需要使用[“客户联系”secret](https://developer.work.weixin.qq.com/document/path/93438#13473/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/93438#13473/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/93438#10013/第三步：获取access_token)）。\n- 第三方应用需具有“企业客户权限->客户联系->配置入群欢迎语素材”权限\n\n ",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "template_id",
+        "type": "string",
+        "required": true,
+        "description": "群欢迎语的素材id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/externalcontact/group_welcome_template/del",
+    "method": "POST",
+    "summary": "入群欢迎语素材管理-删除",
+    "description": "企业可通过此API删除入群欢迎语素材，且仅能删除调用方自己创建的入群欢迎语素材。\n\n权限说明:\n\n企业需要使用“客户联系”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。\n第三方应用需具有“企业客户权限->客户联系->配置入群欢迎语素材”权限\n仅可删除本应用创建的入群欢迎语素材\n\n文档ID: 19635\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92366\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93438\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      },
+      {
+        "name": "template_id",
+        "type": "string",
+        "required": true,
+        "description": "群欢迎语的素材id"
+      }
+    ],
+    "need_auth": true
+  }
+]

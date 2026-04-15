@@ -1,0 +1,1300 @@
+[
+  {
+    "path": "/cgi-bin/school/agent/get_allow_scope",
+    "method": "GET",
+    "summary": "获取可使用的家长范围",
+    "description": "获取可在微信「学校通知-学校应用」使用该应用的家长范围，以学生或部门列表的形式返回。应用只能给该列表下的家长发送「学校通知」。注意该范围只能由学校的系统管理员在「管理端-家校沟通-配置」配置。\n\n权限说明：学校需要使用“家校沟通”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。 第三方应用需拥有「家校沟通」使用权限。\n\n文档ID: 32243\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94895\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94960\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "agentid",
+        "in": "query",
+        "required": true,
+        "description": "应用id",
+        "example": "{{agentid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/getuserinfo",
+    "method": "GET",
+    "summary": "获取家校访问用户身份",
+    "description": "该接口用于根据code获取家长或者学生信息\n\n**权限说明：**\n跳转的域名须完全匹配access_token对应应用的可信域名，否则会返回50001错误。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      },
+      {
+        "name": "code",
+        "in": "query",
+        "required": false,
+        "description": "通过成员授权获取到的code，最大为512字节。每次成员授权带上的code将不一样，code只能使用一次，5分钟未被使用自动过期。",
+        "example": "CODE"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/school/user/create_student",
+    "method": "POST",
+    "summary": "创建学生",
+    "description": "> 当参数字段超过长度限制，那么整个请求会被拦掉。\n\n**权限说明：**\n\n- 学校需要使用[“家校沟通”secret](https://developer.work.weixin.qq.com/document/path/92035#90001/90143/92313/开始开发)所获取的accesstoken来调用（[accesstoken如何获取？](https://work.weixin.qq.com/api/doc#10013/第三步：获取access_token)",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "student_userid",
+        "type": "string",
+        "required": true,
+        "description": "学生UserID。学校内必须唯一，可以与企业通讯录内成员UserID相同。不区分大小写，长度为1~64个字节。只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母。"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "学生姓名，长度为1~32个字符"
+      },
+      {
+        "name": "to_invite\t",
+        "type": "string",
+        "required": false,
+        "description": "是否发起邀请，默认为true，仅验证的学校才能发起邀请。"
+      },
+      {
+        "name": "mobile\t",
+        "type": "string",
+        "required": false,
+        "description": "学生手机号"
+      },
+      {
+        "name": "department",
+        "type": "array",
+        "required": true,
+        "description": "学生所在的班级id列表,不超过20个"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/delete_student",
+    "method": "GET",
+    "summary": "删除学生",
+    "description": "> 注意，如果学生还有家长，则不允许删除学生，必须先把家长删除\n\n**权限说明：**\n\n- 学校需要使用[“家校沟通”secret](https://developer.work.weixin.qq.com/document/path/92039#16678/开始开发)所获取的accesstoken来调用（[accesstoken如何获取？](https://work.weixin.qq.com/api/doc#10013/第三步：获取access_token)）；\n- 第三方应用需拥有「家校沟通」使用和编辑权限。",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "userid",
+        "in": "query",
+        "required": true,
+        "description": "家校通信录中学生的userid",
+        "example": "{{userid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/update_student",
+    "method": "POST",
+    "summary": "更新学生",
+    "description": "> 当参数字段超过长度限制，那么整个请求会被拦掉。\n\n**权限说明：**\n\n- 学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？\n\n  > 注意，每个班级下学生总数不能超过3万个。建议保证创建department对应的部门和创建成员是串行化处理。",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "student_userid",
+        "type": "string",
+        "required": true,
+        "description": "学生UserID。学校内必须唯一。不区分大小写，长度为1~64个字节。只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母。"
+      },
+      {
+        "name": "new_student_userid",
+        "type": "string",
+        "required": false,
+        "description": "要变更的学生UserID,不能与已存在的UserID相同。每个学生仅能修改一次。"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "学生姓名，长度为1~32个字符"
+      },
+      {
+        "name": "mobile",
+        "type": "string",
+        "required": false,
+        "description": "学生手机号"
+      },
+      {
+        "name": "department",
+        "type": "array",
+        "required": false,
+        "description": "学生所在的班级id列表,不超过20个"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/batch_create_student",
+    "method": "POST",
+    "summary": "批量创建学生",
+    "description": "当参数字段超过长度限制，那么整个请求会被拦掉。\n\n注意，每个班级下学生总数不能超过3万个。建议保证创建department对应的部门和创建成员是串行化处理。\n\n\n\n权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 18904\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92037\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92328\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "students",
+        "type": "array",
+        "required": true,
+        "description": "学生列表，每次最多100个学生"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/batch_delete_student",
+    "method": "POST",
+    "summary": "批量删除学生",
+    "description": "注意，如果学生还有家长，则不允许删除学生，必须先把家长删除\n\n权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 18834\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92040\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92329\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "useridlist",
+        "type": "array",
+        "required": true,
+        "description": "学生的userid列表，每次最多100个"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/batch_update_student",
+    "method": "POST",
+    "summary": "批量更新学生",
+    "description": "> 当参数字段超过长度限制，那么整个请求会被拦掉。\n\n**权限说明：**\n\n- 学校需要使用[“家校沟通”secret](https://developer.work.weixin.qq.com/document/path/92042#90001/90143/92313/开始开发)所获取的accesstoken来调用（[accesstoken如何获取？](https://work.weixin.qq.com/api/doc#10013/第三步：获取access_token)）；\n- 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n> 注意，每个班级下学生总数不能超过3万个。建议保证创建department对应的部门和创建成员是串行化处理。",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "students",
+        "type": "array",
+        "required": false,
+        "description": "学生列表，每次最多100个"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/create_parent",
+    "method": "POST",
+    "summary": "创建家长",
+    "description": "权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 19143\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92077\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92331\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "parent_userid",
+        "type": "string",
+        "required": true,
+        "description": "家长UserID。学校内必须唯一，可以与企业通讯录内成员UserID相同。不区分大小写，长度为1~64个字节。只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母。"
+      },
+      {
+        "name": "children",
+        "type": "array",
+        "required": true,
+        "description": "家长的孩子列表，最多10"
+      },
+      {
+        "name": "mobile",
+        "type": "string",
+        "required": true,
+        "description": "家长手机号"
+      },
+      {
+        "name": "to_invite",
+        "type": "boolean",
+        "required": false,
+        "description": "是否发起邀请，默认为true，仅验证的学校才能发起邀请。"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/delete_parent",
+    "method": "GET",
+    "summary": "删除家长",
+    "description": "权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 19151\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92079\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92332\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "userid",
+        "in": "query",
+        "required": true,
+        "description": "家校通信录中家长的userid",
+        "example": "{{userid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/update_parent",
+    "method": "POST",
+    "summary": "更新家长",
+    "description": "权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 19181\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92081\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92333\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "parent_userid",
+        "type": "string",
+        "required": true,
+        "description": "家长UserID。学校内必须唯一。不区分大小写，长度为1~64个字节。只能由数字、字母和“_-@.”四种字符组成，且第一个字符必须是数字或字母。"
+      },
+      {
+        "name": "children",
+        "type": "array",
+        "required": false,
+        "description": "家长的孩子列表，该字段是全量更新，如果孩子列表为空则忽略该字段，最多10个"
+      },
+      {
+        "name": "mobile",
+        "type": "string",
+        "required": false,
+        "description": "家长手机号"
+      },
+      {
+        "name": "new_parent_userid",
+        "type": "string",
+        "required": false,
+        "description": "更新的家长UserID。不能与已经存在的家长UserID相同。每个家长仅能更新一次。"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/batch_create_parent",
+    "method": "POST",
+    "summary": "批量创建家长",
+    "description": "权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 19145\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92078\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92334\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "parents",
+        "type": "array",
+        "required": true,
+        "description": "家长列表，每次最多100个"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/batch_delete_parent",
+    "method": "POST",
+    "summary": "批量删除家长",
+    "description": "权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 19153\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92080\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92335\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "useridlist",
+        "type": "array",
+        "required": true,
+        "description": "家长的userid列表，每次最多100个"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/batch_update_parent",
+    "method": "POST",
+    "summary": "批量更新家长",
+    "description": "权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n注意，每个班级下学生总数不能超过3万个。建议保证创建department对应的部门和创建成员是串行化处理。\n\n文档ID: 19149\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92082\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92336\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "parents",
+        "type": "array",
+        "required": true,
+        "description": "家长列表，每次最多100个"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/get",
+    "method": "GET",
+    "summary": "读取学生或家长",
+    "description": "权限说明：学校需要使用“家校沟通”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。 第三方应用需拥有「家校沟通」使用权限。\n\n文档ID: 18819\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92038\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92337\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "userid",
+        "in": "query",
+        "required": true,
+        "description": "家校通讯录的userid，家长或者学生的userid。不区分大小写，长度为1~64个字节",
+        "example": "userid"
+      },
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{access_token}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/list",
+    "method": "GET",
+    "summary": "获取部门成员详情",
+    "description": "> 如需获取该部门及其子部门的所有学生，需先获取该部门下的子部门，然后再获取子部门下的学生，逐层递归获取。\n\n \n\n**权限说明：**\n\n- 学校需要使用[“家校沟通”secret](https://developer.work.weixin.qq.com/document/path/92043#90001/90143/92313/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/92043#29996/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/92043#10013/第三步：获取access_token)）。\n- 第三方应用需拥有「家校沟通」使用权限。",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "department_id",
+        "in": "query",
+        "required": true,
+        "description": "获取的部门id",
+        "example": "{{department_id}}"
+      },
+      {
+        "name": "fetch_child",
+        "in": "query",
+        "required": false,
+        "description": "1/0：是否递归获取子部门下面的成员",
+        "example": "{{fetch_child}}"
+      },
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{access_token}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/set_arch_sync_mode",
+    "method": "POST",
+    "summary": "设置家校通讯录自动同步模式",
+    "description": "权限说明：企业需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 19139\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92083\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92345\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "arch_sync_mode",
+        "type": "integer",
+        "required": true,
+        "description": "家校通讯录同步模式：1-禁止将标签同步至家校通讯录，2-禁止将家校通讯录同步至标签，3-禁止家校通讯录和标签相互同步"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/list_parent",
+    "method": "GET",
+    "summary": "获取部门家长详情",
+    "description": "> 如需获取该部门及其子部门的所有家长，需先获取该部门下的子部门，然后再获取子部门下的家长，逐层递归获取。\n\n- 学校需要使用[“家校沟通”secret](https://developer.work.weixin.qq.com/document/path/92627#90001/90143/92313/开始开发)或配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/92627#29996/开始开发)”列表中的自建应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/92627#10013/第三步：获取access_token)）。\n- 第三方应用需拥有「家校沟通」使用权限。",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{access_token}}"
+      },
+      {
+        "name": "department_id",
+        "in": "query",
+        "required": true,
+        "description": "获取的部门id",
+        "example": "{{department_id}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/department/create",
+    "method": "POST",
+    "summary": "创建部门",
+    "description": ">注意，班级的父部门必须是年级，也就是说type为1的部门的父部门type值必须是2。如果创建的标准年级为小学二年级，当前为2019年，则系统默认的入学年份为2018年，依次类推。管理员类型须与部门类型保持一致，即校区负责人只能配置到校区部门，班主任和任课老师只能设置到班级。\n\n权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 18816\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92296\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92340\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "register_year",
+        "type": "integer",
+        "required": false,
+        "description": "入学年份，32位整型，格式为YYYY，输入范围为1970～2100，仅当部门类型为年级（2）时生效，如果在创建标准年级时不填此参数，则由系统自动计算出入学年份"
+      },
+      {
+        "name": "standard_grade",
+        "type": "integer",
+        "required": false,
+        "description": "标准年级，32位整型，参数值含义详见标准年级对照表，仅当部门类型为年级（2）时生效"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "部门名称。长度限制为1~32个字符，字符不能包括-\\:*?”<>/，*，当设置了入学年份和标准年级时，该参数将被忽略"
+      },
+      {
+        "name": "department_admins",
+        "type": "array",
+        "required": false,
+        "description": "部门管理员列表"
+      },
+      {
+        "name": "id",
+        "type": "integer",
+        "required": false,
+        "description": "部门id，32位整型，指定时必须大于1。若不填该参数，将自动生成id"
+      },
+      {
+        "name": "type",
+        "type": "integer",
+        "required": true,
+        "description": "部门类型，32位整型，1表示班级，2表示年级，3表示学段，4表示校区"
+      },
+      {
+        "name": "parentid",
+        "type": "integer",
+        "required": true,
+        "description": "父部门id，32位整型"
+      },
+      {
+        "name": "order",
+        "type": "integer",
+        "required": false,
+        "description": "在父部门中的次序值。order值大的排序靠前。有效的值范围是[0, 2^32)"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/department/update",
+    "method": "POST",
+    "summary": "更新部门",
+    "description": ">注意，班级的父部门必须是年级，也就是说type为1的部门的父部门type值必须是2。\n当传入的standard_grade为0时，表示将此部门转换为非标准年级。\n管理员类型须与部门类型保持一致，即校区负责人只能配置到校区部门，班主任和任课老师只能设置到班级。\n权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 18837\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92297\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92341\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "register_year",
+        "type": "integer",
+        "required": false,
+        "description": "入学年份，32位整型，格式为YYYY，输入范围为1970～2100，仅当部门类型为年级（2）时生效"
+      },
+      {
+        "name": "standard_grade",
+        "type": "integer",
+        "required": false,
+        "description": "标准年级，32位整型，参数值含义详见标准年级对照表，仅当部门类型为年级（2）时生效"
+      },
+      {
+        "name": "new_id",
+        "type": "integer",
+        "required": false,
+        "description": "修改为新的id"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "部门名称，如果部门为标准年级则忽略该字段。长度限制为1~32个字符，字符不能包括-\\:*?”<>/，*"
+      },
+      {
+        "name": "department_admins",
+        "type": "array",
+        "required": false,
+        "description": "部门管理员列表"
+      },
+      {
+        "name": "id",
+        "type": "integer",
+        "required": true,
+        "description": "部门id，32位整型，必须大于0。"
+      },
+      {
+        "name": "parentid",
+        "type": "integer",
+        "required": false,
+        "description": "父部门id，32位整型"
+      },
+      {
+        "name": "order",
+        "type": "integer",
+        "required": false,
+        "description": "在父部门中的次序值。order值大的排序靠前。有效的值范围是[0, 2^32)"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/department/delete",
+    "method": "GET",
+    "summary": "删除部门",
+    "description": "权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 18839\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92298\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92342\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": true,
+        "description": "部门id。（注：不能删除根部门；不能删除含有子部门、成员的部门）",
+        "example": "{{id}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/department/list",
+    "method": "GET",
+    "summary": "获取部门列表",
+    "description": "权限说明：学校需要使用“家校沟通”secret或配置到“可调用应用”列表中的自建应用secret所获取的accesstoken来调用（accesstoken如何获取？）。 第三方应用需拥有「家校沟通」使用权限。\n\n文档ID: 18840\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92299\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92343\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "id",
+        "in": "query",
+        "required": true,
+        "description": "部门id。（注：不能删除根部门；不能删除含有子部门、成员的部门）",
+        "example": "{{id}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/set_upgrade_info",
+    "method": "POST",
+    "summary": "修改自动升年级的配置",
+    "description": "权限说明：学校需要使用“家校沟通”secret所获取的accesstoken来调用（accesstoken如何获取？）； 第三方应用需拥有「家校沟通」使用和编辑权限。\n\n文档ID: 23095\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/92949\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92950\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "upgrade_time",
+        "type": "integer",
+        "required": false,
+        "description": "自动升年级的时间，该时间戳只有月和日有效，不传则默认为传0，代表的1月1号"
+      },
+      {
+        "name": "upgrade_switch",
+        "type": "integer",
+        "required": false,
+        "description": "开启或关闭自动升年级。0：表示关闭，1：表示开启，不传默认关闭，传所有非1的值也视为关闭"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/get_teacher_customize_health_info",
+    "method": "POST",
+    "summary": "获取老师健康信息",
+    "description": "权限说明：仅复学码应用可以调用\n\n文档ID: 22016\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93744\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "date",
+        "type": "string",
+        "required": true,
+        "description": "具体某天的健康信息，最久只能拉取当前时间起13天前的数据"
+      },
+      {
+        "name": "next_key",
+        "type": "string",
+        "required": false,
+        "description": "上一次调用时返回的next_key，初次调用可以不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "每次拉取的数据量，默认值和最大值都为100"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/get_student_customize_health_info",
+    "method": "POST",
+    "summary": "获取学生健康信息",
+    "description": "权限说明：仅复学码应用可以调用\n\n文档ID: 22014\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93745\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "date",
+        "type": "string",
+        "required": true,
+        "description": "具体某天的健康信息，最久只能拉取当前时间起13天前的数据"
+      },
+      {
+        "name": "next_key",
+        "type": "string",
+        "required": false,
+        "description": "上一次调用时返回的next_key，初次调用可以不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "每次拉取的数据量，默认值和最大值都为100"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/user/get_health_qrcode",
+    "method": "POST",
+    "summary": "获取师生健康码",
+    "description": "权限说明：仅复学码应用可以调用\n\n文档ID: 22271\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93746\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userids",
+        "type": "array",
+        "required": true,
+        "description": "老师或者学生的userid列表，最大支持100个"
+      },
+      {
+        "name": "type",
+        "type": "integer",
+        "required": true,
+        "description": "userid类型。1表示老师，2表示学生"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/living/get_living_info",
+    "method": "GET",
+    "summary": "获取直播详情",
+    "description": "权限说明：「上课直播」应用可以获取用户所有的直播 第三方应用必须有直播权限和家校沟通权限 自建应用必须通知配置到「上课直播」和家长可以使用的应用中 自建应用和第三方应用只能获取本应用创建的直播\n\n文档ID: 21636\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93740\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93857\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "livingid",
+        "in": "query",
+        "required": true,
+        "description": "直播ID",
+        "example": "{{livingid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/living/get_watch_stat",
+    "method": "POST",
+    "summary": "获取观看直播统计",
+    "description": "权限说明：「上课直播」应用可以获取用户所有的直播 第三方应用必须有直播权限和家校沟通权限 自建应用必须通知配置到「上课直播」和家长可以使用的应用中 自建应用和第三方应用只能获取本应用创建的直播\n\n文档ID: 21657\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93741\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93858\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "livingid",
+        "type": "string",
+        "required": true,
+        "description": "直播的id"
+      },
+      {
+        "name": "next_key",
+        "type": "string",
+        "required": false,
+        "description": "上一次调用时返回的next_key，初次调用可以填”0”"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/living/get_unwatch_stat",
+    "method": "POST",
+    "summary": "获取未观看直播统计",
+    "description": "通过该接口可以获取未观看直播的学生统计，学生的家长必须是已经关注「学校通知」才会纳入统计范围。\n\n权限说明：「上课直播」应用可以获取用户所有的直播 第三方应用必须有直播权限和家校沟通权限 自建应用必须通知配置到「上课直播」和家长可以使用的应用中 自建应用和第三方应用只能获取本应用创建的直播\n\n文档ID: 21653\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93742\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93859\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "livingid",
+        "type": "string",
+        "required": true,
+        "description": "直播id"
+      },
+      {
+        "name": "next_key",
+        "type": "string",
+        "required": false,
+        "description": "上一次调用时返回的next_key，初次调用可以填”0”"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/living/get_watch_stat_v2",
+    "method": "POST",
+    "summary": "获取观看直播统计V2",
+    "description": "通过该接口可以获取所有观看直播的人员统计\n**权限说明：**\n\n- 「上课直播」应用可以获取用户所有的直播\n- 第三方应用必须有直播权限和家校沟通权限\n- 自建应用必须通知配置到「上课直播」和家长可以使用的应用中\n- 自建应用和第三方应用只能获取本应用创建的直播\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "livingid",
+        "type": "string",
+        "required": true,
+        "description": "直播的id"
+      },
+      {
+        "name": "next_cursor",
+        "type": "string",
+        "required": true,
+        "description": "上一次调用时返回的next_cursor，初次调用可以填\"0\""
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/school/living/get_unwatch_stat_v2",
+    "method": "GET",
+    "summary": "获取未观看直播统计V2",
+    "description": "通过该接口可以获取未观看直播的学生和家长统计，学生和学生的家长必须是已经关注「学校通知」才会纳入统计范围。\n\n**权限说明：**\n\n- 「上课直播」应用可以获取用户所有的直播\n- 第三方应用必须有直播权限和家校沟通权限\n- 自建应用必须通知配置到「上课直播」和家长可以使用的应用中\n- 自建应用和第三方应用只能获取本应用创建的直播",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "livingid",
+        "type": "string",
+        "required": true,
+        "description": "直播id"
+      },
+      {
+        "name": "next_cursor",
+        "type": "string",
+        "required": true,
+        "description": "上一次调用时返回的next_cursor，初次调用可以填\"0\""
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/school/living/get_unwatch_stat_v2",
+    "method": "POST",
+    "summary": "获取未观看直播统计V2",
+    "description": "通过该接口可以获取未观看直播的学生和家长统计，学生和学生的家长必须是已经关注「学校通知」才会纳入统计范围。\n\n**权限说明：**\n\n- 「上课直播」应用可以获取用户所有的直播\n- 第三方应用必须有直播权限和家校沟通权限\n- 自建应用必须通知配置到「上课直播」和家长可以使用的应用中\n- 自建应用和第三方应用只能获取本应用创建的直播",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "livingid",
+        "type": "string",
+        "required": true,
+        "description": "直播id"
+      },
+      {
+        "name": "next_cursor",
+        "type": "string",
+        "required": true,
+        "description": "上一次调用时返回的next_cursor，初次调用可以填\"0\""
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/school/get_payment_result",
+    "method": "POST",
+    "summary": "获取学生付款结果",
+    "description": "权限说明：只允许获取由应用本身创建的收款项目详情\n\n文档ID: 30127\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94470\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94553\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "payment_id",
+        "type": "string",
+        "required": true,
+        "description": "收款项目id，由jssdk的发起班级收款接口 或者小程序的发起班级收款接口返回"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/get_trade",
+    "method": "POST",
+    "summary": "获取订单详情",
+    "description": "权限说明：只允许获取由应用本身创建的收款项目的订单详情\n\n文档ID: 30132\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94471\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94554\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "payment_id",
+        "type": "string",
+        "required": true,
+        "description": "收款项目id，由发起班级收款接口返回"
+      },
+      {
+        "name": "trade_no",
+        "type": "string",
+        "required": true,
+        "description": "订单号，由获取学生付款结果返回"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/set_teacher_view_mode",
+    "method": "POST",
+    "summary": "管理「老师可查看班级」模式-设置「老师可查看班级」的模式",
+    "description": "\n文档ID: 21004\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92652\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "view_mode",
+        "type": "integer",
+        "required": true,
+        "description": "查看模式, 1-全部班级, 2-仅负责范围内的班级"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/school/get_teacher_view_mode",
+    "method": "GET",
+    "summary": "管理「老师可查看班级」模式-获取「老师可查看班级」的模式",
+    "description": "可通过此接口获取教师查看班级的模式：“全部班级”或“仅负责范围内的班级”。\n文档ID: 21004\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92652\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  }
+]

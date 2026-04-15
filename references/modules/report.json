@@ -1,0 +1,800 @@
+[
+  {
+    "path": "/cgi-bin/report/grid/add",
+    "method": "POST",
+    "summary": "添加网格",
+    "description": "权限说明：“居民联系” secret默认可使用网格接口 自建应用需要配置在“居民联系” 的“可调用接口的应用”中\n\n文档ID: 30068\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94478\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "grid_member",
+        "type": "array",
+        "required": false,
+        "description": "该节点的成员列表，不能超过100个"
+      },
+      {
+        "name": "grid_admin",
+        "type": "array",
+        "required": true,
+        "description": "网格「负责人」userid列表，每个网格至少1个，最多20个负责人"
+      },
+      {
+        "name": "grid_parent_id",
+        "type": "string",
+        "required": true,
+        "description": "父节点的id，网格结构层级最多支持10层"
+      },
+      {
+        "name": "grid_name",
+        "type": "string",
+        "required": true,
+        "description": "网格名称，不能超过30个字，同一个目标网格下，不能存在同名的同级子网格"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/grid/update",
+    "method": "POST",
+    "summary": "编辑网格",
+    "description": "权限说明：“居民联系” secret默认可使用网格接口 自建应用需要配置在“居民联系” 的“可调用接口的应用”中\n\n文档ID: 30078\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94479\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "grid_member",
+        "type": "array",
+        "required": false,
+        "description": "该节点的成员列表，不能超过100个，为空则表示清空所有的成员"
+      },
+      {
+        "name": "grid_id",
+        "type": "string",
+        "required": true,
+        "description": "网格id"
+      },
+      {
+        "name": "grid_admin",
+        "type": "array",
+        "required": true,
+        "description": "网格「负责人」userid列表，每个网格至少1个，最多20个负责人"
+      },
+      {
+        "name": "grid_parent_id",
+        "type": "string",
+        "required": true,
+        "description": "父节点的id，网格结构层级最多支持10层"
+      },
+      {
+        "name": "grid_name",
+        "type": "string",
+        "required": true,
+        "description": "网格名称，不能超过30个字，同一个目标网格下，不能存在同名的同级子网格"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/grid/delete",
+    "method": "POST",
+    "summary": "删除网格",
+    "description": "权限说明：“居民联系” secret默认可使用网格接口 自建应用需要配置在“居民联系” 的“可调用接口的应用”中\n\n文档ID: 30079\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94480\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "grid_id",
+        "type": "string",
+        "required": true,
+        "description": "网格id，根节点可以填空"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/grid/list",
+    "method": "POST",
+    "summary": "获取网格列表",
+    "description": "权限说明：“居民联系” secret默认可使用网格接口 自建应用需要配置在“居民联系” 的“可调用接口的应用”中\n\n文档ID: 30080\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94481\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "grid_id",
+        "type": "string",
+        "required": false,
+        "description": "网格id，不填则表示拉取根节点及其儿子节点"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/grid/get_user_grid_info",
+    "method": "POST",
+    "summary": "获取用户负责及参与的网格列表",
+    "description": "权限说明：“居民联系” secret默认可使用网格接口 自建应用需要配置在“居民联系” 的“可调用接口的应用”中\n\n文档ID: 30081\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94482\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "需要查询的成员userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/grid/add_cata",
+    "method": "POST",
+    "summary": "添加事件类别",
+    "description": "权限说明：“居民联系” secret默认可使用网格接口 自建应用需要配置在“居民联系” 的“可调用接口的应用”中\n\n文档ID: 30082\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94536\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "parent_category_id",
+        "type": "string",
+        "required": false,
+        "description": "所属的一级分类的id，level为2的话必传"
+      },
+      {
+        "name": "category_name",
+        "type": "string",
+        "required": true,
+        "description": "分类名称，不能超过30个字,同一一级分类下的二级分类名字不能一样"
+      },
+      {
+        "name": "level",
+        "type": "integer",
+        "required": true,
+        "description": "分类层级，这里只能传1或者2"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/grid/update_cata",
+    "method": "POST",
+    "summary": "修改事件类别",
+    "description": "权限说明：“居民联系” secret默认可使用网格接口 自建应用需要配置在“居民联系” 的“可调用接口的应用”中\n\n文档ID: 30083\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94537\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "parent_category_id",
+        "type": "string",
+        "required": false,
+        "description": "所属的一级分类的id，level为2的话必传"
+      },
+      {
+        "name": "category_name",
+        "type": "string",
+        "required": true,
+        "description": "分类名称，不能超过30个字,同一一级分类下的二级分类名字不能一样"
+      },
+      {
+        "name": "category_id",
+        "type": "string",
+        "required": true,
+        "description": "分类id"
+      },
+      {
+        "name": "level",
+        "type": "integer",
+        "required": true,
+        "description": "分类层级，这里只能传1或者2"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/grid/delete_cata",
+    "method": "POST",
+    "summary": "删除事件类别",
+    "description": "权限说明：“居民联系” secret默认可使用网格接口 自建应用需要配置在“居民联系” 的“可调用接口的应用”中\n\n文档ID: 30084\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94538\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "category_id",
+        "type": "string",
+        "required": true,
+        "description": "分类id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/grid/list_cata",
+    "method": "POST",
+    "summary": "获取事件类别列表",
+    "description": "权限说明：“居民联系” secret默认可使用网格接口 自建应用需要配置在“居民联系” 的“可调用接口的应用”中\n\n文档ID: 30455\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/94540\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/patrol/get_grid_info",
+    "method": "GET",
+    "summary": "获取配置的网格及网格负责人",
+    "description": "权限说明：系统应用「巡查上报」默认可使用巡查上报接口 自建应用需要配置在“可调用接口的应用”里\n\n文档ID: 25653\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93531\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/patrol/get_corp_status",
+    "method": "POST",
+    "summary": "获取单位巡查上报数据统计",
+    "description": "权限说明：系统应用「巡查上报」默认可使用巡查上报接口 自建应用需要配置在“可调用接口的应用”里\n\n文档ID: 25652\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93532\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "grid_id",
+        "type": "string",
+        "required": false,
+        "description": "网格id，不传的话获取整个企业的概况"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/patrol/get_user_status",
+    "method": "POST",
+    "summary": "获取个人巡查上报数据统计",
+    "description": "权限说明：系统应用「巡查上报」默认可使用巡查上报接口 自建应用需要配置在“可调用接口的应用”里 成员必须在应用可见范围内\n\n文档ID: 25650\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93533\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "成员的userId"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/patrol/category_statistic",
+    "method": "POST",
+    "summary": "获取上报事件分类统计",
+    "description": "权限说明：系统应用「巡查上报」默认可使用巡查上报接口 自建应用需要配置在“可调用接口的应用”里\n\n文档ID: 25649\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93534\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "category_id",
+        "type": "string",
+        "required": false,
+        "description": "分类ID，不传此字段，能拉取到所有一级分类的数据，然后传一级分类的category_id能拉取到该一级分类下的所有二级分类的数据"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/patrol/get_order_list",
+    "method": "POST",
+    "summary": "获取巡查上报事件列表",
+    "description": "权限说明：系统应用「巡查上报」默认可使用巡查上报接口 自建应用需要配置在“可调用接口的应用”里\n\n文档ID: 25914\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93536\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "翻页参数，首次查询为空，如果查询条件有变更，需要将这个字段置空"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "单页单数，如果不填，默认20条，最大50"
+      },
+      {
+        "name": "begin_create_time",
+        "type": "integer",
+        "required": false,
+        "description": "时间戳，筛选返回begin_create_time之后新创建的上报"
+      },
+      {
+        "name": "begin_modify_time",
+        "type": "integer",
+        "required": false,
+        "description": "时间戳，筛选返回begin_modify_time之后新修改的上报"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/patrol/get_order_info",
+    "method": "POST",
+    "summary": "获取巡查上报的事件详情信息",
+    "description": "权限说明：系统应用「巡查上报」默认可使用巡查上报接口 自建应用需要配置在“可调用接口的应用”里\n\n文档ID: 25651\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93535\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "order_id",
+        "type": "string",
+        "required": true,
+        "description": "工单id，支持通过工单id直接查询某工单，此参数不为空的话，其他参数无效"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/resident/get_grid_info",
+    "method": "GET",
+    "summary": "获取配置的网格及网格负责人",
+    "description": "权限说明：系统应用「居民上报」默认可使用居民上报接口 自建应用需要配置在“可调用接口的应用”里\n\n文档ID: 25638\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93514\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/resident/get_corp_status",
+    "method": "POST",
+    "summary": "获取单位居民上报数据统计",
+    "description": "权限说明：系统应用「居民上报」默认可使用居民上报接口 自建应用需要配置在“可调用接口的应用”里\n\n文档ID: 25637\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93515\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "grid_id",
+        "type": "string",
+        "required": false,
+        "description": "网格id，不传的话获取整个企业的概况"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/resident/get_user_status",
+    "method": "POST",
+    "summary": "获取个人居民上报数据统计",
+    "description": "权限说明：系统应用「居民上报」默认可使用居民上报接口 自建应用需要配置在“可调用接口的应用”里 成员必须在应用可见范围内\n\n文档ID: 25635\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93516\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "成员的userId"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/resident/category_statistic",
+    "method": "POST",
+    "summary": "获取上报事件分类统计",
+    "description": "权限说明：系统应用「居民上报」默认可使用居民上报接口 自建应用需要配置在“可调用接口的应用”里\n\n文档ID: 25634\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93517\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "category_id",
+        "type": "string",
+        "required": false,
+        "description": "分类ID，不传此字段，能拉取到所有一级分类的数据，然后传一级分类的category_id能拉取到该一级分类下的所有二级分类的数据"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/resident/get_order_list",
+    "method": "POST",
+    "summary": "获取居民上报事件列表",
+    "description": "权限说明：系统应用「居民上报」默认可使用居民上报接口 自建应用需要配置在“可调用接口的应用”里\n\n文档ID: 25908\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93518\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "翻页参数，首次查询为空，如果查询条件有变更，需要将这个字段置空"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "单页单数，如果不填，默认20条，最大50"
+      },
+      {
+        "name": "begin_create_time",
+        "type": "integer",
+        "required": false,
+        "description": "时间戳，筛选返回begin_create_time之后新创建的上报"
+      },
+      {
+        "name": "begin_modify_time",
+        "type": "integer",
+        "required": false,
+        "description": "时间戳，筛选返回begin_modify_time之后新修改的上报"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/resident/get_order_info",
+    "method": "POST",
+    "summary": "获取居民上报的事件详情信息",
+    "description": "权限说明：系统应用「居民上报」默认可使用居民上报接口 自建应用需要配置在“可调用接口的应用”里\n\n文档ID: 25636\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93519\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "order_id",
+        "type": "string",
+        "required": true,
+        "description": "工单id，支持通过工单id直接查询某工单，此参数不为空的话，其他参数无效"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/sitecode/list",
+    "method": "POST",
+    "summary": "获取场所码列表",
+    "description": "",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证。",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": true,
+        "description": "上一次调用时返回的next_cursor，初次调用可以不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": true,
+        "description": "每次拉取的数据量，默认值和最大值都为100"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/report/sitecode/get_site_report_info",
+    "method": "GET",
+    "summary": "获取场所码上报问卷",
+    "description": "**权限说明：**\n\n- 仅防疫场所码应用可以调用",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      },
+      {
+        "name": "siteid\t",
+        "in": "query",
+        "required": true,
+        "description": "场所码id",
+        "example": ""
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/report/sitecode/get_report_answer",
+    "method": "POST",
+    "summary": "获取场所码上报明细",
+    "description": "**权限说明：**\n\n- 仅防疫场所码应用可以调用",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "siteid",
+        "type": "string",
+        "required": true,
+        "description": "场所码ID"
+      },
+      {
+        "name": "date",
+        "type": "string",
+        "required": true,
+        "description": "具体某天任务的填写答案"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": true,
+        "description": "上一次调用时返回的next_cursor，初次调用可以不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": true,
+        "description": "拉取的数据量"
+      }
+    ],
+    "need_auth": false
+  }
+]

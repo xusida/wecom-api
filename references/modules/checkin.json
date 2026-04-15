@@ -1,0 +1,361 @@
+[
+  {
+    "path": "/cgi-bin/checkin/getcorpcheckinoption",
+    "method": "POST",
+    "summary": "获取企业所有打卡规则",
+    "description": "调用频率:\n接口调用频率限制为60次/分钟。\n\n文档ID: 25765\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93384\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/checkin/getcheckinoption",
+    "method": "POST",
+    "summary": "获取员工打卡规则",
+    "description": "企业可通过打卡应用Secret获取的token，获取指定员工指定日期的打卡规则。\n第三方应用可获取应用可见范围内指定员工指定日期的打卡规则。\n\n\n用户列表不超过100个，若用户超过100个，请分批获取。\n用户在不同日期的规则不一定相同，请按天获取。\n\n\n文档ID: 14631\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90263\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94204\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。必须使用打卡应用的Secret获取access_token，获取方式参考：文档-获取access_token",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "datetime",
+        "type": "integer",
+        "required": true,
+        "description": "需要获取规则的日期当天0点的Unix时间戳"
+      },
+      {
+        "name": "useridlist",
+        "type": "array",
+        "required": true,
+        "description": "需要获取打卡规则的用户列表"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/checkin/getcheckindata",
+    "method": "POST",
+    "summary": "获取打卡记录数据",
+    "description": "企业可通过打卡应用Secret调用本接口，获取指定员工指定时间段内的打卡记录数据。\n第三方应用可获取应用可见范围内指定员工指定日期的打卡记录数据。\n\n说明：\n1. 获取记录时间跨度不超过30天\n2. 用户列表不超过100个。若用户超过100个，请分批获取\n3. 有打卡记录即可获取打卡数据，与当前”打卡应用”是否开启无关\n4. 标准打卡时间只对于固定排班和自定义排班两种类型有效\n5. 接口调用频率限制为600次/分钟\n\n文档ID: 14630\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/90262\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94205\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。必须使用打卡应用的secret获取，获取方式参考：文档-获取access_token",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "useridlist",
+        "type": "array",
+        "required": true,
+        "description": "需要获取打卡记录的用户列表"
+      },
+      {
+        "name": "endtime",
+        "type": "integer",
+        "required": true,
+        "description": "获取打卡记录的结束时间。Unix时间戳"
+      },
+      {
+        "name": "opencheckindatatype",
+        "type": "integer",
+        "required": true,
+        "description": "打卡类型。1：上下班打卡；2：外出打卡；3：全部打卡"
+      },
+      {
+        "name": "starttime",
+        "type": "integer",
+        "required": true,
+        "description": "获取打卡记录的开始时间。Unix时间戳"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/checkin/getcheckin_daydata",
+    "method": "POST",
+    "summary": "获取打卡日报数据",
+    "description": "企业可通过打卡应用Secret调用本接口，获取指定员工指定时间段内的打卡日报统计数据。\n第三方应用可获取应用可见范围内指定员工指定日期内的打卡日报统计数据。\n\n**调用频率**:\n接口调用频率限制为100次/分钟。\n\n**权限说明**:\n仅允许通过打卡应用的secret获取到的access_token调用。\n\n\n\n文档ID: 25689\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93374\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94206\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证，必须使用打卡应用的Secret获取access_token，获取方式参考：文档-获取access_token。",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "useridlist",
+        "type": "array",
+        "required": false,
+        "description": "string[]\t获取日报的userid列表。 单个userid不少于1字节，不多于64字节 可填充个数：1 ~ 100"
+      },
+      {
+        "name": "endtime",
+        "type": "integer",
+        "required": false,
+        "description": "获取日报的结束时间。0点Unix时间戳"
+      },
+      {
+        "name": "starttime",
+        "type": "integer",
+        "required": false,
+        "description": "获取日报的开始时间。0点Unix时间戳"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/checkin/getcheckin_monthdata",
+    "method": "POST",
+    "summary": "获取打卡月报数据",
+    "description": "企业可通过打卡应用Secret调用本接口，获取指定员工指定时间段内的打卡月报统计数据。\n第三方应用可获取应用可见范围内指定员工指定日期内的打卡月报统计数据。\n\n权限说明:\n仅允许通过打卡应用的secret获取到的access_token调用。\n\n调用频率:\n接口调用频率限制为60次/分钟。\n文档ID: 25798\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93387\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94207\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证，必须使用打卡应用的Secret获取access_token，获取方式参考：[文档-获取access_token](https://work.weixin.qq.com/api/doc#90000/90135/91039)",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "useridlist",
+        "type": "array",
+        "required": false,
+        "description": "获取月报的userid列表。 单个userid不少于1字节，不多于64字节 可填充个数：1 ~ 100"
+      },
+      {
+        "name": "endtime",
+        "type": "integer",
+        "required": false,
+        "description": "获取月报的结束时间。0点Unix时间戳"
+      },
+      {
+        "name": "starttime",
+        "type": "integer",
+        "required": false,
+        "description": "获取月报的开始时间。0点Unix时间戳"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/checkin/getcheckinschedulist",
+    "method": "POST",
+    "summary": "获取打卡人员排班信息",
+    "description": "企业可通过打卡应用Secret调用本接口，获取打卡规则为“按班次上下班”规则的指定员工指定时间段内的排班信息。\n第三方应用获取应用可见范围内、打卡规则为“按班次上下班”规则的指定员工指定时间段内的排班信息。\n\n权限说明: (无特殊权限)\n\n调用频率:\n接口调用频率限制为60次/分钟。\n**错误说明**:\n\n| 错误码 | 说明                 |\n| :----- | :------------------- |\n| 301021 | userid错误           |\n| 301070 | 系统错误，请稍后再试 |\n| 301075 | 输入参数错误         |\n\n\n\n文档ID: 25721\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93380\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94208\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "useridlist",
+        "type": "array",
+        "required": false,
+        "description": "string[]\t获取排班信息的userid列表。 单个userid不少于1字节，不多于64字节 可填充个数：1 ~ 100"
+      },
+      {
+        "name": "endtime",
+        "type": "integer",
+        "required": false,
+        "description": "获取排班信息的结束时间。0点Unix时间戳"
+      },
+      {
+        "name": "starttime",
+        "type": "integer",
+        "required": false,
+        "description": "获取排班信息的开始时间。0点Unix时间戳"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/checkin/setcheckinschedulist",
+    "method": "POST",
+    "summary": "为打卡人员排班",
+    "description": "企业可通过打卡应用Secret调用本接口，获取打卡规则为“按班次上下班”规则的指定员工指定时间段内的排班信息。\n第三方应用获取应用可见范围内、打卡规则为“按班次上下班”规则的指定员工指定时间段内的排班信息。\n权限说明: (无特殊权限)\n仅支持为打卡规则为“按班次上下班”\n\n调用频率:\n接口调用频率限制为60次/分钟。\n\n\n\n文档ID: 25766\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93385\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94209\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "groupid",
+        "type": "integer",
+        "required": false,
+        "description": "打卡规则的规则id，可通过“获取打卡规则”、“获取打卡数据”、“获取打卡人员排班信息”等相关接口获取"
+      },
+      {
+        "name": "yearmonth",
+        "type": "integer",
+        "required": false,
+        "description": "排班表月份，格式为年月，如202011"
+      },
+      {
+        "name": "items",
+        "type": "array",
+        "required": false,
+        "description": "排班表信息"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/checkin/addcheckinuserface",
+    "method": "POST",
+    "summary": "录入打卡人员人脸信息",
+    "description": "企业可通过打卡应用Secret调用本接口，为企业打卡人员录入人脸信息，人脸信息仅用于人脸打卡。\n> 注意：对于已有人脸的用户，使用此接口将使用传入的人脸覆盖原有人脸，请谨慎操作。\n\n**权限说明**: (无特殊权限)\n\n**调用频率**:\n接口调用频率限制为10次/分钟。\n\n**错误说明**:\n\n| 错误码 | 说明                                                   |\n| :----- | :----------------------------------------------------- |\n| 301021 | 输入参数错误                                           |\n| 301069 | 输入userid无对应成员                                   |\n| 301070 | 系统错误，请稍后再试                                   |\n| 301071 | 企业内有其他人员有相似人脸，此情况下人脸仍然会录入成功 |\n| 301072 | 人脸图像数据错误请更换图片                             |\n\n**上传图片大小限制**:\n图片数据不超过1M\n\n文档ID: 25718\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93378\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": false,
+        "description": "需要录入的用户id"
+      },
+      {
+        "name": "userface",
+        "type": "string",
+        "required": false,
+        "description": "需要录入的人脸图片数据，需要将图片数据base64处理后填入，对已录入的人脸会进行更新处理"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/checkin/punch_correction",
+    "method": "POST",
+    "summary": "为打卡人员补卡",
+    "description": "**权限说明**:\n\n- 企业需要使用“打卡”secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95803#10013/第三步：获取access_token)）。\n- 暂不支持第三方调用\n\n**调用频率**:\n接口调用频率限制为600次/分钟",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "需要补卡的成员userid"
+      },
+      {
+        "name": "schedule_date_time",
+        "type": "integer",
+        "required": true,
+        "description": "应打卡日期，为当天0点的Unix时间戳。"
+      },
+      {
+        "name": "schedule_checkin_time",
+        "type": "integer",
+        "required": false,
+        "description": "应打卡时间点，相对应打卡日期0点的偏移秒数，如9点整则为32400。可通过[获取员工打卡规则](https://developer.work.weixin.qq.com/document/path/95803#14631)获取对应的规则打卡时间点，如work_sec/off_work_sec。 对于没有规则对应的打卡时间点，如休息日打卡、无规则打卡、自由上下班，该参数不用填。"
+      },
+      {
+        "name": "checkin_time",
+        "type": "integer",
+        "required": true,
+        "description": "实际打卡时间，Unix时间戳。相对于schedule_checkin_time的实际打卡时间，具体可以表现为正常/迟到/早退"
+      },
+      {
+        "name": "remark",
+        "type": "string",
+        "required": true,
+        "description": "备注信息 不超过512字节"
+      }
+    ],
+    "need_auth": false
+  }
+]

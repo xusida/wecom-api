@@ -1,0 +1,747 @@
+[
+  {
+    "path": "/cgi-bin/exmail/app/compose_send",
+    "method": "POST",
+    "summary": "发送会议邮件",
+    "description": "应用可以通过该接口发送会议邮件。\n\n**关于自定义重复的说明:**\nis_custom_repeat 如果为0，那么系统会根据 start_time 和 repeat_type 来自动计算下一次重复的时间，例如：\n\n> start_time 为本周周三8点整，repeat_type 为每周重复，那么每周三8点整重复；\n> start_time 为本月3号10点整，repeat_type 为每月重复，那么每月3号10点整重复；\n\n如果 is_custom_repeat 指定为1，那么可以配合 repeat_day_of_week 或 repeat_day_of_month 特别指定周几或几号重复，且可以使用 repeat_interval 指定重复间隔\n\n \n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97868#13473/开始开发)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97868#10013/第三步：获取access_token)）\n- 第三方应用需具有“邮件”权限\n- 代开发自建应用需具有“邮件”权限\n- 发送会议邮件，应用还需具有“日程”和“会议”权限",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "to",
+        "type": "object",
+        "required": true,
+        "description": "收件人，to.emails 和 to.userids 至少传一个"
+      },
+      {
+        "name": "cc",
+        "type": "object",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "bcc",
+        "type": "object",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "subject",
+        "type": "string",
+        "required": true,
+        "description": "邮件标题，同时也是会议标题"
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "required": true,
+        "description": "邮件正文，同时是会议描述"
+      },
+      {
+        "name": "attachment_list",
+        "type": "object",
+        "required": false,
+        "description": "附件相关"
+      },
+      {
+        "name": "content_type\t",
+        "type": "string",
+        "required": false,
+        "description": "内容类型 html，text（默认是html）"
+      },
+      {
+        "name": "schedule",
+        "type": "object",
+        "required": true,
+        "description": "会议相关数据，发会议邮件都必须带上这个字段"
+      },
+      {
+        "name": "meeting",
+        "type": "object",
+        "required": false,
+        "description": "会议相关，会议邮件必填，且必须同时带上schedule，会议的基本设置放在schedule里"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/app/get_mail_list",
+    "method": "POST",
+    "summary": "获取收件箱邮件列表",
+    "description": "由于用户可向应用所绑定的邮箱回复邮件，故支持应用获取应用收件箱的邮件列表。\n该接口用于分页获取收件箱下，指定时间范围内的邮件id列表。\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97516#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97516#10013/第三步：获取access_token)）\n- 第三方应用需具有“邮件”权限\n- 代开发自建应用需具有“邮件”权限",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "begin_time",
+        "type": "integer",
+        "required": true,
+        "description": "开始时间，unix时间戳"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "结束时间，unix时间戳"
+      },
+      {
+        "name": "cursor",
+        "type": "string",
+        "required": false,
+        "description": "上一次调用时返回的next_cursor，第一次拉取可以不填"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "期望请求的数据量，默认值为100，最大值为1000"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/app/read_mail",
+    "method": "POST",
+    "summary": "获取邮件内容",
+    "description": "支持应用获取邮件内容。指定单个邮件id，获取邮件eml数据。\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97983#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97983#10013/第三步：获取access_token)）\n- 第三方应用需具有“邮件”权限\n- 代开发自建应用需具有“邮件”权限\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "mail_id",
+        "type": "string",
+        "required": true,
+        "description": "邮件id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/app/update_email_alias",
+    "method": "POST",
+    "summary": "更新应用邮箱帐号",
+    "description": "应用调用此接口，可以更新应用邮箱帐号，原有的应用邮箱帐号将会作为别名邮箱，具有收信能力\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97514#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97514#10013/第三步：获取access_token)）",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "new_email",
+        "type": "string",
+        "required": true,
+        "description": "修改后的应用邮箱帐号"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/app/get_email_alias",
+    "method": "POST",
+    "summary": "查询应用邮箱帐号",
+    "description": "应用调用此接口，可以查询自己的应用邮箱帐号及别名邮箱\n不需要请求包体\n\n\n权限说明\n\n自建应用需配置到“可调用应用”列表中的应用secret所获取的accesstoken来调用（accesstoken如何获取？）",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/group/create",
+    "method": "POST",
+    "summary": "创建邮件群组",
+    "description": "该接口用于创建新邮件群组，可以指定群组成员，定义群组使用权限范围。\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95510#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95510#10013/第三步：获取access_token)）\n- 应用调用接口只能访问自身创建的邮件群组",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "groupid",
+        "type": "string",
+        "required": true,
+        "description": "邮件群组ID，邮箱格式"
+      },
+      {
+        "name": "groupname",
+        "type": "string",
+        "required": true,
+        "description": "邮件群组名称，不能与其他群组重名，长度限定64字节"
+      },
+      {
+        "name": "email_list",
+        "type": "object",
+        "required": false,
+        "description": "群组内成员邮箱地址，读取成员的[biz_mail](https://developer.work.weixin.qq.com/document/path/90196)字段，email_list，group_list，department_list，tag_list至少填写一个，不可同时为空。成员由email_list，group_list，department_list，tag_list共同组成"
+      },
+      {
+        "name": "tag_list",
+        "type": "object",
+        "required": false,
+        "description": "群组内包含的[标签ID](https://developer.work.weixin.qq.com/document/path/90216)"
+      },
+      {
+        "name": "department_list",
+        "type": "object",
+        "required": false,
+        "description": "群组内包含的[部门ID](https://developer.work.weixin.qq.com/document/path/90208)"
+      },
+      {
+        "name": "group_list",
+        "type": "object",
+        "required": false,
+        "description": "群组内包含的群组邮箱"
+      },
+      {
+        "name": "allow_type",
+        "type": "integer",
+        "required": false,
+        "description": "群组使用权限。0: 企业成员, 1任何人， 2:组内成员，3:自定义成员。当值为0、1、2时，不得传入allow_emaillist，allow_departmentlist，allow_taglist。当值为3时，必须传入allow_emaillist，allow_departmentlist，allow_taglist至少一项"
+      },
+      {
+        "name": "allow_emaillist",
+        "type": "object",
+        "required": false,
+        "description": "允许使用群组群发的成员邮箱地址，读取成员的[biz_mail](https://developer.work.weixin.qq.com/document/path/90196)字段"
+      },
+      {
+        "name": "allow_departmentlist",
+        "type": "object",
+        "required": false,
+        "description": "允许使用群组群发的部门ID"
+      },
+      {
+        "name": "allow_taglist",
+        "type": "object",
+        "required": false,
+        "description": "允许使用群组群发的标签ID"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/group/update",
+    "method": "POST",
+    "summary": "更新邮件群组",
+    "description": "该接口用于更新邮件群组，可以修改群组名称、群组成员、群组使用权限等。需要注意的是Json数组类型传空值将会清空其内容，不传则保持不变。\n例如清空email_list:\n\n```json\n{\n  \"groupid\": \"zhangsangroup@gzdev.com\",\n  \"groupname\": \"zhangsangroup\",\n  \"email_list\" : {\"list\" : []}\n  // 省略\n}\n```\n\n若需保持不变则不传即可:\n\n```json\n{\n  \"groupid\": \"zhangsangroup@gzdev.com\",\n  \"groupname\": \"zhangsangroup\"\n  // 省略\n}\n```\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97995#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97995#10013/第三步：获取access_token)）\n- 应用调用接口只能访问自身创建的邮件群组",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "groupid",
+        "type": "string",
+        "required": true,
+        "description": "邮件群组ID，邮箱格式"
+      },
+      {
+        "name": "groupname",
+        "type": "string",
+        "required": true,
+        "description": "邮件群组名称，不能与其他群组重名，长度限定64字节"
+      },
+      {
+        "name": "email_list",
+        "type": "object",
+        "required": false,
+        "description": "群组内成员邮箱地址，读取成员的[biz_mail](https://developer.work.weixin.qq.com/document/path/90196)字段，不传则不变，传空则清空。成员由email_list，group_list，department_list，tag_list共同组成，不允许全部清空"
+      },
+      {
+        "name": "tag_list",
+        "type": "object",
+        "required": false,
+        "description": "群组内包含的[标签ID](https://developer.work.weixin.qq.com/document/path/90216)，不传则不变，传空为清空"
+      },
+      {
+        "name": "department_list",
+        "type": "object",
+        "required": false,
+        "description": "群组内包含的[部门ID](https://developer.work.weixin.qq.com/document/path/90208)，不传则不变，传空为清空"
+      },
+      {
+        "name": "group_list",
+        "type": "object",
+        "required": false,
+        "description": "群组内包含的群组邮箱ID，不传则不变，传空为清空"
+      },
+      {
+        "name": "allow_type",
+        "type": "integer",
+        "required": false,
+        "description": "群组使用权限。0: 企业成员, 1任何人， 2:组内成员，3:自定义成员。当值为0、1、2时，不得传入allow_emaillist，allow_departmentlist，allow_taglist。当值为3时，必须传入allow_emaillist，allow_departmentlist，allow_taglist至少一项。若不需更新则不传入参数。"
+      },
+      {
+        "name": "allow_emaillist",
+        "type": "object",
+        "required": false,
+        "description": "允许使用群组群发的成员邮箱地址，不传则不变，传空为清空"
+      },
+      {
+        "name": "allow_departmentlist",
+        "type": "object",
+        "required": false,
+        "description": "允许使用群组群发的部门ID，不传则不变，传空为清空"
+      },
+      {
+        "name": "allow_taglist",
+        "type": "object",
+        "required": false,
+        "description": "允许使用群组群发的标签ID，不传则不变，传空为清空"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/group/delete",
+    "method": "POST",
+    "summary": "删除邮件群组",
+    "description": "该接口用于删除已有的邮件群组。\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97996#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97996#10013/第三步：获取access_token)）\n- 应用调用接口只能访问自身创建的邮件群组",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "groupid",
+        "type": "string",
+        "required": true,
+        "description": "邮件群组ID，邮箱格式"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/group/get",
+    "method": "GET",
+    "summary": "获取邮件群组详情",
+    "description": "该接口用于获取邮件群组详细信息，包含群组名称、群组成员、群组使用权限等。\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97997#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97997#10013/第三步：获取access_token)）\n- 应用调用接口只能访问自身创建的邮件群组",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "groupid\t",
+        "type": "string",
+        "required": true,
+        "description": "邮件群组ID，邮箱格式"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/group/search",
+    "method": "GET",
+    "summary": "模糊搜索邮件群组",
+    "description": "该接口用于通过群组ID模糊搜索邮件群组。\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/97998#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/97998#10013/第三步：获取access_token)）\n- 应用调用接口只能访问自身创建的邮件群组",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "fuzzy",
+        "type": "integer",
+        "required": true,
+        "description": "1开启模糊搜索，0获取全部邮件群组"
+      },
+      {
+        "name": "groupid\t",
+        "type": "string",
+        "required": false,
+        "description": "邮件群组ID，邮箱格式"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/publicmail/create",
+    "method": "POST",
+    "summary": "创建业务邮箱",
+    "description": "该接口用于创建业务邮箱，指定业务邮箱使用权限。\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95511#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95511#10013/第三步：获取access_token)）\n- 应用调用接口只能访问自身创建的业务邮箱",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "email",
+        "type": "string",
+        "required": true,
+        "description": "业务邮箱地址"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "业务邮箱名称，不多于64个字符或32个汉字，不得与其他业务邮箱重名"
+      },
+      {
+        "name": "userid_list",
+        "type": "object",
+        "required": false,
+        "description": "有权限使用业务邮箱的成员[UserID](https://developer.work.weixin.qq.com/document/path/90196)列表。userid_list、department_list、taglist不能同时为空"
+      },
+      {
+        "name": "department_list",
+        "type": "object",
+        "required": false,
+        "description": "有权限使用业务邮箱的[部门ID](https://developer.work.weixin.qq.com/document/path/90208)列表"
+      },
+      {
+        "name": "tag_list",
+        "type": "object",
+        "required": false,
+        "description": "有权限使用业务邮箱的[标签ID](https://developer.work.weixin.qq.com/document/path/90216)列表"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/publicmail/update",
+    "method": "POST",
+    "summary": "更新业务邮箱",
+    "description": "该接口用于更新业务邮箱，支持更新名称、使用权限。需要注意的是Json数组类型传空值将会清空其内容，不传则保持不变。\n例如清空userid_list:\n\n```json\n{\n  \"id\": 1,\n  \"name\": \"apitest\",\n  \"userid_list\" : {\"list\" : []}\n  // 省略\n}\n```\n\n若需保持不变则不传即可:\n\n```json\n{\n  \"id\": 1,\n  \"name\": \"apitest\"\n  // 省略\n}\n```\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": true,
+        "description": "业务邮箱ID"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "业务邮箱名称，不多于64个字符或32个汉字，不得与其他业务邮箱重名"
+      },
+      {
+        "name": "userid_list",
+        "type": "object",
+        "required": false,
+        "description": "有权限使用业务邮箱的成员[UserID](https://developer.work.weixin.qq.com/document/path/90196)列表，不传则不变，传空为清空。userid_list、department_list、taglist不能同时为空，(使用成员不允许全部清空)"
+      },
+      {
+        "name": "department_list",
+        "type": "object",
+        "required": false,
+        "description": "有权限使用业务邮箱的部门列表，不传则不变，传空为清空"
+      },
+      {
+        "name": "tag_list",
+        "type": "object",
+        "required": false,
+        "description": "有权限使用业务邮箱的标签列表，不传则不变，传空为清空"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/publicmail/delete",
+    "method": "POST",
+    "summary": "删除业务邮箱",
+    "description": "该接口用于删除已有的业务邮箱。\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/98001#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/98001#10013/第三步：获取access_token)）\n- 应用调用接口只能访问自身创建的业务邮箱",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "id",
+        "type": "integer",
+        "required": true,
+        "description": "业务邮箱ID"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/publicmail/get",
+    "method": "POST",
+    "summary": "获取业务邮箱详情",
+    "description": "该接口用于获取业务邮箱详细信息，包含业务邮箱名称、权限信息。\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/98002#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/98002#10013/第三步：获取access_token)）\n- 应用调用接口只能访问自身创建的业务邮箱",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "id_list",
+        "type": "array",
+        "required": true,
+        "description": "业务邮箱ID列表"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/publicmail/search",
+    "method": "GET",
+    "summary": "模糊搜索业务邮箱",
+    "description": "该接口用于模糊搜索业务邮箱，可匹配邮箱名也可匹配邮箱地址。\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/98003#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/98003#10013/第三步：获取access_token)）\n- 应用调用接口只能访问自身创建的业务邮箱",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "fuzzy\t",
+        "type": "integer",
+        "required": true,
+        "description": "1开启模糊搜索，0获取全部业务邮箱"
+      },
+      {
+        "name": "email\t",
+        "type": "string",
+        "required": false,
+        "description": "业务邮箱名称或邮箱地址"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/useroption/get",
+    "method": "POST",
+    "summary": "获取用户功能属性",
+    "description": "**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95513#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95513#10013/第三步：获取access_token)）",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "用户[UserID](https://developer.work.weixin.qq.com/document/path/90196)"
+      },
+      {
+        "name": "type",
+        "type": "array",
+        "required": true,
+        "description": "功能设置属性类型 1: 强制启用安全登录 2: IMAP/SMTP服务 3: POP/SMTP服务 4: 是否启用安全登录"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/useroption/update",
+    "method": "POST",
+    "summary": "更改用户功能属性",
+    "description": "该接口用于更新用户的功能属性\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/98008#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/98008#10013/第三步：获取access_token)）",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "用户[UserID](https://developer.work.weixin.qq.com/document/path/90196)"
+      },
+      {
+        "name": "option",
+        "type": "object",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/account/act_email",
+    "method": "POST",
+    "summary": "禁用/启用邮箱帐号",
+    "description": "禁用或启用邮箱，可以操作成员邮箱和业务邮箱\n\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95512#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95512#10013/第三步：获取access_token)）\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "成员[UserID](https://developer.work.weixin.qq.com/document/path/90196),userid与publicemail_id至少应该传一项，同时传则只操作userid。不可禁用超管与企业创建人"
+      },
+      {
+        "name": "publicemail_id",
+        "type": "integer",
+        "required": true,
+        "description": "业务邮箱ID,userid与publicemail_id至少应该传一项，同时传则只操作userid"
+      },
+      {
+        "name": "type",
+        "type": "integer",
+        "required": true,
+        "description": "1启用，2禁用"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/exmail/mail/get_newcount",
+    "method": "POST",
+    "summary": "获取邮件未读数",
+    "description": "获取指定成员邮箱当前未读邮件数量\n**权限说明**\n\n- 自建应用需配置到“[可调用应用](https://developer.work.weixin.qq.com/document/path/95514#37468)”列表中的应用secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/95514#10013/第三步：获取access_token)）\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "成员[UserID](https://developer.work.weixin.qq.com/document/path/90196)"
+      }
+    ],
+    "need_auth": false
+  }
+]

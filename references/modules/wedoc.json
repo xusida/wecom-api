@@ -1,0 +1,515 @@
+[
+  {
+    "path": "/cgi-bin/wedoc/create_doc",
+    "method": "POST",
+    "summary": "新建文档",
+    "description": "该接口用于新建文档和表格，新建收集表可前往 收集表管理 查看。\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "spaceid",
+        "type": "string",
+        "required": false,
+        "description": "空间spaceid"
+      },
+      {
+        "name": "fatherid",
+        "type": "string",
+        "required": false,
+        "description": "父目录fileid, 在根目录时为空间spaceid"
+      },
+      {
+        "name": "doc_type",
+        "type": "string",
+        "required": true,
+        "description": "文档类型, 3:文档 4:表格"
+      },
+      {
+        "name": "doc_name",
+        "type": "string",
+        "required": true,
+        "description": "文档名字（注意：文件名最多填255个字符, 超过255个字符会被截断）"
+      },
+      {
+        "name": "admin_users",
+        "type": "array",
+        "required": false,
+        "description": "管理员userid数组"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/rename_doc",
+    "method": "POST",
+    "summary": "重命名文档/收集表",
+    "description": "该接口用于对指定文档/收集表进行重命名。\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "docid",
+        "type": "string",
+        "required": false,
+        "description": "文档docid（docid、formid只能填其中一个）"
+      },
+      {
+        "name": "formid",
+        "type": "string",
+        "required": false,
+        "description": "收集表id（docid、formid只能填其中一个）"
+      },
+      {
+        "name": "new_name",
+        "type": "string",
+        "required": true,
+        "description": "重命名后的文档名 （注意：文档名最多填255个字符, 英文算1个, 汉字算2个, 超过255个字符会被截断）"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/del_doc",
+    "method": "POST",
+    "summary": "删除文档/收集表",
+    "description": "该接口用于删除指定文档/收集表。\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "docid",
+        "type": "string",
+        "required": false,
+        "description": "文档docid（docid、formid只能填其中一个）"
+      },
+      {
+        "name": "formid",
+        "type": "string",
+        "required": false,
+        "description": "收集表id（docid、formid只能填其中一个）"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/get_doc_base_info",
+    "method": "POST",
+    "summary": "获取文档基础信息",
+    "description": "该接口用于获取指定文档的基础信息。\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "docid",
+        "type": "string",
+        "required": true,
+        "description": "文档docid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/doc_share",
+    "method": "POST",
+    "summary": "分享文档",
+    "description": "该接口用于获取文档的分享链接。\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限\n只能访问该应用创建的文档",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "docid",
+        "type": "string",
+        "required": true,
+        "description": "文档id（docid、formid只能填其中一个）"
+      },
+      {
+        "name": "formid",
+        "type": "string",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/doc_get_auth",
+    "method": "POST",
+    "summary": "获取文档权限信息",
+    "description": "该接口用于获取文档的查看规则、文档通知范围及权限、安全设置信息\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限\n只能访问该应用创建的文档",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "docid",
+        "type": "string",
+        "required": true,
+        "description": "文档id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/mod_doc_join_rule",
+    "method": "POST",
+    "summary": "修改文档查看规则",
+    "description": "该接口用于修改文档查看规则。\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限\n只能操作该应用创建的文档\n ",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "docid",
+        "type": "string",
+        "required": true,
+        "description": "操作的docid"
+      },
+      {
+        "name": "enable_corp_internal",
+        "type": "boolean",
+        "required": false,
+        "description": "是否允许企业内成员浏览文档, 有值则覆盖"
+      },
+      {
+        "name": "corp_internal_auth",
+        "type": "integer",
+        "required": false,
+        "description": "企业内成员主动查看文档后获得的权限类型 1:只读, 有值则覆盖"
+      },
+      {
+        "name": "enable_corp_external",
+        "type": "boolean",
+        "required": false,
+        "description": "是否允许企业外成员浏览文档, 有值则覆盖"
+      },
+      {
+        "name": "corp_external_auth",
+        "type": "integer",
+        "required": false,
+        "description": "企业外成员主浏览文档后获得的权限类型 1:只读, 有值则覆盖"
+      },
+      {
+        "name": "corp_internal_approve_only_by_admin",
+        "type": "boolean",
+        "required": false,
+        "description": "企业内成员加入文档是否必须由管理员审批，enable_corp_internal为false时，只能为true，有值则覆盖。设置为true之前，文档需要有至少一个管理员。"
+      },
+      {
+        "name": "corp_external_approve_only_by_admin",
+        "type": "boolean",
+        "required": false,
+        "description": "企业外成员加入文档是否必须由管理员审批，enable_corp_external和ban_share_external均为false时，该参数只能为true，有值则覆盖。设置为true之前，文档需要有至少一个管理员。"
+      },
+      {
+        "name": "ban_share_external",
+        "type": "boolean",
+        "required": false,
+        "description": "是否允许企业外成员浏览, 有值则覆盖"
+      },
+      {
+        "name": "update_co_auth_list",
+        "type": "boolean",
+        "required": false,
+        "description": "是否更新文档查看权限的特定部门, true时更新特定部门列表"
+      },
+      {
+        "name": "co_auth_list",
+        "type": "array",
+        "required": false,
+        "description": "需要更新文档查看权限特定部门时, 覆盖之前部门, 特别的: 列表为空则清空"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/mod_doc_member",
+    "method": "POST",
+    "summary": "修改文档通知范围及权限",
+    "description": "该接口用于修改文档通知范围列表，可以新增文档通知范围并设置权限、修改已有范围的权限以及删除文档通知范围内的人员\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限\n只能操作该应用创建的文档",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "docid",
+        "type": "string",
+        "required": true,
+        "description": "操作的文档id"
+      },
+      {
+        "name": "update_file_member_list",
+        "type": "array",
+        "required": true,
+        "description": "更新文档通知范围的列表, 批次大小最大100"
+      },
+      {
+        "name": "del_file_member_list",
+        "type": "array",
+        "required": false,
+        "description": "删除的文档通知范围列表，批次大小最大一百"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/mod_doc_safty_setting",
+    "method": "POST",
+    "summary": "修改文档安全设置",
+    "description": "该接口用于修改文档的安全设置\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "docid",
+        "type": "string",
+        "required": true,
+        "description": "操作的文档id"
+      },
+      {
+        "name": "enable_readonly_copy",
+        "type": "boolean",
+        "required": false,
+        "description": "是否允许只读成员复制、下载文档，有值则覆盖"
+      },
+      {
+        "name": "watermark",
+        "type": "object",
+        "required": false,
+        "description": "水印设置"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/create_collect",
+    "method": "POST",
+    "summary": "创建收集表",
+    "description": "该接口用于创建收集表。\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "spaceid",
+        "type": "string",
+        "required": false,
+        "description": "空间spaceid"
+      },
+      {
+        "name": "fatherid",
+        "type": "string",
+        "required": false,
+        "description": "父目录fileid, 在根目录时为空间spaceid"
+      },
+      {
+        "name": "form_info",
+        "type": "object",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/modify_collect",
+    "method": "POST",
+    "summary": "编辑收集表",
+    "description": "该接口用于编辑收集表。\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "oper",
+        "type": "string",
+        "required": true,
+        "description": "操作类型。1：全量修改问题；2：全量修改设置"
+      },
+      {
+        "name": "formid",
+        "type": "string",
+        "required": true,
+        "description": "收集表id"
+      },
+      {
+        "name": "form_info",
+        "type": "object",
+        "required": true,
+        "description": ""
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/get_form_info",
+    "method": "POST",
+    "summary": "获取收集表信息",
+    "description": "该接口用于读取收集表的信息\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限\n只能操作该应用创建的文档",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "formid",
+        "type": "string",
+        "required": true,
+        "description": "操作的收集表ID"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/get_form_answer",
+    "method": "POST",
+    "summary": "读取收集表答案",
+    "description": "该接口用于读取收集表的答案\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限\n只能操作该应用创建的文档",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "repeated_id",
+        "type": "string",
+        "required": true,
+        "description": "操作的收集表周期id"
+      },
+      {
+        "name": "answer_ids",
+        "type": "array",
+        "required": true,
+        "description": "需要拉取的答案列表，批次大小最大100"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/wedoc/get_form_statistic",
+    "method": "POST",
+    "summary": "收集表的统计信息查询",
+    "description": "该接口用于获取收集表的统计信息、已回答成员列表和未回答成员列表\n\n权限说明\n\n第三方应用需具有“文档”权限\n代开发自建应用需具有“文档”权限\n只能操作该应用创建的文档",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  }
+]

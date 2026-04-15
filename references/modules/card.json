@@ -1,0 +1,156 @@
+[
+  {
+    "path": "/cgi-bin/card/invoice/reimburse/getinvoiceinfo",
+    "method": "POST",
+    "summary": "查询电子发票",
+    "description": "报销方在获得用户选择的电子发票标识参数后，可以通过该接口查询电子发票的结构化信息，并获取发票PDF文件。\n\n权限说明：仅认证的企业微信账号有接口权限\n\n文档ID: 11631\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90284\nhttps://open.work.weixin.qq.com/api/doc/90001/90420\nhttps://open.work.weixin.qq.com/api/doc/90002/90902\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "encrypt_code",
+        "type": "string",
+        "required": true,
+        "description": "发票id"
+      },
+      {
+        "name": "card_id",
+        "type": "string",
+        "required": true,
+        "description": "加密code"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/card/invoice/reimburse/updateinvoicestatus",
+    "method": "POST",
+    "summary": "更新发票状态",
+    "description": "接口说明：报销企业和报销服务商可以通过该接口对某一张发票进行锁定、解锁和报销操作。各操作的业务含义及在用户端的表现如下：\n锁定：电子发票进入了企业的报销流程时应该执行锁定操作，执行锁定操作后的电子发票仍然会存在于用户卡包内，但无法重复提交报销。\n解锁：当电子发票由于各种原因，无法完成报销流程时，应执行解锁操作。执行锁定操作后的电子发票将恢复可以被提交的状态。\n报销：当电子发票报销完成后，应该使用本接口执行报销操作。执行报销操作后的电子发票将从用户的卡包中移除，用户可以在卡包的消息中查看到电子发票的核销信息。注意，报销为不可逆操作，请开发者慎重调用。\n\n权限说明：仅认证的企业微信账号有接口权限\n\n文档ID: 11633\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90285\nhttps://open.work.weixin.qq.com/api/doc/90001/90421\nhttps://open.work.weixin.qq.com/api/doc/90002/90903\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "reimburse_status",
+        "type": "string",
+        "required": true,
+        "description": "发报销状态 INVOICE_REIMBURSE_INIT：发票初始状态，未锁定；INVOICE_REIMBURSE_LOCK：发票已锁定，无法重复提交报销;INVOICE_REIMBURSE_CLOSURE:发票已核销，从用户卡包中移除"
+      },
+      {
+        "name": "encrypt_code",
+        "type": "string",
+        "required": true,
+        "description": "加密code"
+      },
+      {
+        "name": "card_id",
+        "type": "string",
+        "required": true,
+        "description": "发票id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/card/invoice/reimburse/updatestatusbatch",
+    "method": "POST",
+    "summary": "批量更新发票状态",
+    "description": "接口说明：发票平台可以通过该接口对某个成员的一批发票进行锁定、解锁和报销操作。注意，报销状态为不可逆状态，请开发者慎重调用。\n\n权限说明：仅认证的企业微信账号有接口权限\n\n注：\n报销方须保证在报销、锁定、解锁后及时将状态同步至微信端，保证用户发票可以正常使用\n批量更新发票状态接口为事务性操作，如果其中一张发票更新失败，列表中的其它发票状态更新也会无法执行，恢复到接口调用前的状态\n\n文档ID: 11634\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90286\nhttps://open.work.weixin.qq.com/api/doc/90001/90422\nhttps://open.work.weixin.qq.com/api/doc/90002/90904\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "reimburse_status",
+        "type": "string",
+        "required": true,
+        "description": "发票报销状态 INVOICE_REIMBURSE_INIT：发票初始状态，未锁定；INVOICE_REIMBURSE_LOCK：发票已锁定，无法重复提交报销;INVOICE_REIMBURSE_CLOSURE:发票已核销，从用户卡包中移除"
+      },
+      {
+        "name": "invoice_list",
+        "type": "array",
+        "required": true,
+        "description": "发票列表，必须全部属于同一个openid"
+      },
+      {
+        "name": "openid",
+        "type": "string",
+        "required": true,
+        "description": "用户openid，可用“userid与openid互换接口”获取"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/card/invoice/reimburse/getinvoiceinfobatch",
+    "method": "POST",
+    "summary": "批量查询电子发票",
+    "description": "接口说明：报销方在获得用户选择的电子发票标识参数后，可以通过该接口批量查询电子发票的结构化信息。\n\n权限说明：仅认证的企业微信账号并且企业激活人数超过200的企业才有接口权限，如果认证的企业激活人数不超过200人请联系企业微信客服咨询。\n\n文档ID: 11974\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90287\nhttps://open.work.weixin.qq.com/api/doc/90001/90423\nhttps://open.work.weixin.qq.com/api/doc/90002/90905\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "item_list",
+        "type": "array",
+        "required": true,
+        "description": "发票列表"
+      }
+    ],
+    "need_auth": true
+  }
+]

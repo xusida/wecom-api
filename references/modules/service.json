@@ -1,0 +1,1020 @@
+[
+  {
+    "path": "/cgi-bin/service/corpid_to_opencorpid",
+    "method": "POST",
+    "summary": "corpid的转换",
+    "description": "用于将企业主体的明文corpid转换为服务商主体的密文corpid。\n\n权限说明：\n\n仅限第三方服务商，转换已授权企业的corpid",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用服务商的provider_access_token，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "待获取的企业ID"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/externalcontact/finish_external_userid_migration",
+    "method": "POST",
+    "summary": "设置迁移完成",
+    "description": "企业授权确认之后，且服务商完成了新旧external_userid的迁移，即可主动将该企业设置为“迁移完成”，设置之后，从该企业获取到的将是新的external_userid。注意，该接口需要使用provider_access_token来调用，对于有多个应用的服务商，可逐个应用进行external_userid的转换，最后再使用provider_access_token调用该接口完成设置。\n\n> 当该企业同时是服务商， 并对自己授权的情况，无需调用本接口。自授权应用不在此次回收范围之内。\n\n权限说明：\n\n该企业授权了该服务商第三方应用",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用提供商的provider_access_token，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "企业corpid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/externalcontact/unionid_to_external_userid_3rd",
+    "method": "POST",
+    "summary": "第三方主体unionid转换为第三方external_userid",
+    "description": "当微信用户在微信中使用第三方应用的小程序或公众号时，第三方可将获取到的unionid与openid，调用此接口转换为企业客户或学生家长的external_userid。该接口调用频次有限，每个服务商每小时仅可调用5万次，每天仅可调用24万次，应由用户的主动行为来触发查询，严禁批量进行ID转换，如有发现违规行为，将封禁服务商的接口调用权限。同时建议服务商的小程序路径或公众号页面链接带上corpid参数，如此可明确地转换出该企业对应的external_userid，以获得更好的性能。\n\n**权限说明：**\n\n> \\1. 该企业授权了该服务商第三方应用\n> \\2. 调用频率最大为5万次/小时，24万次/天\n> \\3. unionid和openid的主体需与服务商的主体一致\n> \\4. openid与unionid必须是在同一个小程序或同一个公众号获取到的\n> \\5. 相应外部成员跟进人在应用可见范围内 或 相应外部成员所属外联群群主在应用可见范围内。\n> \\6. 当微信用户为家长时，仅返回应用的可见范围内的家长。\n> \\7. 外联群场景中，本接口corpid为必填项。\n> \\8. 微信客服场景中，仅返回48小时内客服会话的external_userid。",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": false,
+        "description": "第三方应用access_token",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "unionid",
+        "type": "string",
+        "required": true,
+        "description": "微信用户的unionid"
+      },
+      {
+        "name": "openid",
+        "type": "string",
+        "required": true,
+        "description": "微信用户的openid"
+      },
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": false,
+        "description": "需要换取的企业corpid，不填则拉取所有企业"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/finish_openid_migration",
+    "method": "POST",
+    "summary": "5.1 代开发应用设置迁移完成",
+    "description": "服务商完成了代开发应用的新旧id（userid/corpid/external_userid)的迁移，即可主动将该企业设置为“迁移完成”，设置之后，该代开发应用获取到的将是升级后的id。注意，该接口需要使用provider_access_token来调用。\n\n> 注意：\n> \\1. 当该企业同时是服务商， 并对自己授权的情况，无需调用本接口。\n> \\2. 设置迁移完成后，接口不再吐出unionid。\n\n注：\n1.userid与corpid只能同时设置为升级模式，external_userid可以单独升级。\n2.此接口还可为第三方应用设置迁移完成状态，若只传入正确corpid，未传入代开发应用agentid，则视为：更新该企业下同服务商所有第三方应用的对应升级状态。\n \n\n权限说明：\n\n该企业授权了该服务商代开发应用",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": false,
+        "description": "应用提供商的provider_access_token，获取方法参见服务商的凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "企业corpid"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "企业代开发应用id"
+      },
+      {
+        "name": "openid_type",
+        "type": "array",
+        "required": true,
+        "description": "id类型：1-userid与corpid; 3-external_userid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_provider_token",
+    "method": "POST",
+    "summary": "获取服务商凭证",
+    "description": "若调用失败，会返回errcode及errmsg字段。（开发者根据errcode字段存在且值非0，可认为是调用失败）\n\n注意事项：\n开发者需要缓存provider_access_token，用于后续接口的调用（注意：不能频繁调用get_provider_token接口，否则会受到频率拦截）。当provider_access_token失效或过期时，需要重新获取。\n\nprovider_access_token的有效期通过返回的expires_in来传达，正常情况下为7200秒（2小时），有效期内重复获取返回相同结果，过期后获取会返回新的provider_access_token。\nprovider_access_token至少保留512字节的存储空间。\n企业微信可能会出于运营需要，提前使provider_access_token失效，开发者应实现provider_access_token失效时重新获取的逻辑。\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [],
+    "body_params": [
+      {
+        "name": "corpid",
+        "type": "string",
+        "required": true,
+        "description": "服务商的corpid"
+      },
+      {
+        "name": "provider_secret",
+        "type": "string",
+        "required": true,
+        "description": "服务商的secret，在服务商管理后台可见"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_app_qrcode",
+    "method": "POST",
+    "summary": "获取应用二维码",
+    "description": "用于获取第三方应用二维码。\n\n**权限说明：**\n要求第三方应用是已上线的第三方通用应用\n\n**返回结果：**\nresult_type为1时返回二维码图片buffer（和普通的http下载相同，请根据http头做相应的处理）：\n\n```javascript\n   HTTP/1.1 200 OK\n   Connection: close\n   Content-Type: image/png \n   Content-disposition: attachment; filename=\"qrcode.png\"\n   Date: Sun, 06 Jan 2013 10:20:18 GMT\n   Cache-Control: no-cache, must-revalidate\n   Content-Length: 339721\n   \n   Xxxx\n```\n\n**二维码样式说明：**\n\n- 适合于实体物料的带说明外框的二维码\n  ![img](https://wework.qpic.cn/wwpic/892834_FjeNRL8uSkaj6Ld_1641478887/0)\n- 适合于屏幕类带说明外框的二维码\n  ![img](https://wework.qpic.cn/wwpic/597181_hkBX9NH0RNC2pwk_1641478913/0)\n\n不带说明的二维码，有三种不同尺寸\n\n| 分辨率 |           | 最佳扫描距离 | 适用场景         |\n| ------ | --------- | ------------ | ---------------- |\n| 小尺寸 | 312×384   | 0.5m         | 屏幕类、宣传册等 |\n| 中尺寸 | 624×768   | 1m           | 海报、展架等     |\n| 大尺寸 | 1996×2456 | 2.5m         | 幕布、大型广告等 |\n\n![img](https://wework.qpic.cn/wwpic/270328_fDeSGLA5STqJrQj_1641478904/0)",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": false,
+        "description": "第三方应用access_token，获取方法参见 获取第三方应用凭证",
+        "example": "SUITE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "suite_id",
+        "type": "string",
+        "required": true,
+        "description": "第三方应用id（即ww或wx开头的suiteid）"
+      },
+      {
+        "name": "appid",
+        "type": "integer",
+        "required": false,
+        "description": "第三方应用id，单应用不需要该参数，多应用旧套件才需要传该参数。若不传默认为1"
+      },
+      {
+        "name": "state",
+        "type": "string",
+        "required": false,
+        "description": "state值，用于区分不同的安装渠道，可以填写a-zA-Z0-9，长度不可超过32个字节，默认为空。扫应用带参二维码授权安装后，[获取企业永久授权码](https://developer.work.weixin.qq.com/document/path/95430#14942)接口会返回该state值"
+      },
+      {
+        "name": "style",
+        "type": "integer",
+        "required": false,
+        "description": "二维码样式选项，默认为不带说明外框小尺寸。0：带说明外框的二维码，适合于实体物料，1：带说明外框的二维码，适合于屏幕类，2：不带说明外框（小尺寸），3：不带说明外框（中尺寸），4：不带说明外框（大尺寸）。具体样式与服务商管理端获取到的应用二维码样式一一对应，参见下文二维码样式说明"
+      },
+      {
+        "name": "result_type",
+        "type": "integer",
+        "required": false,
+        "description": "结果返回方式，默认为返回二维码图片buffer。1：二维码图片buffer，2：二维码图片url"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_suite_token",
+    "method": "POST",
+    "summary": "获取第三方应用凭证",
+    "description": "该API用于获取第三方应用凭证（suite_access_token）。\n\n> 由于第三方服务商可能托管了大量的企业，其安全问题造成的影响会更加严重，故API中除了合法来源IP校验之外，还额外增加了suite_ticket作为安全凭证。\n> 获取suite_access_token时，需要suite_ticket参数。suite_ticket由企业微信后台定时推送给“指令回调URL”，每十分钟更新一次，见[推送suite_ticket](https://developer.work.weixin.qq.com/document/path/90600#10982/推送suite_ticket)。\n> suite_ticket实际有效期为30分钟，可以容错连续两次获取suite_ticket失败的情况，但是请永远使用最新接收到的suite_ticket。\n> 通过本接口获取的suite_access_token有效期为2小时，开发者需要进行缓存，不可频繁获取。\n\n注意：因历史原因，该接口在调用失败时才返回errcode。没返回errcode视为调用成功\n\n",
+    "tags": [
+      "服务端API",
+      "智慧硬件开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [],
+    "body_params": [
+      {
+        "name": "suite_ticket",
+        "type": "string",
+        "required": true,
+        "description": "企业微信后台推送的ticket"
+      },
+      {
+        "name": "suite_secret",
+        "type": "string",
+        "required": true,
+        "description": "应用secret"
+      },
+      {
+        "name": "suite_id",
+        "type": "string",
+        "required": true,
+        "description": "以ww或wx开头应用id（对应于旧的以tj开头的套件id）"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_pre_auth_code",
+    "method": "GET",
+    "summary": "获取预授权码",
+    "description": "该API用于获取预授权码。预授权码用于企业授权时的第三方服务商安全验证。\n\n",
+    "tags": [
+      "服务端API",
+      "智慧硬件开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": true,
+        "description": "第三方应用access_token,最长为512字节",
+        "example": "suite_access_token"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/set_session_info",
+    "method": "POST",
+    "summary": "设置授权配置",
+    "description": "\n文档ID: 14941\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90602\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90787\n",
+    "tags": [
+      "服务端API",
+      "智慧硬件开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "path",
+        "required": true,
+        "description": "第三方应用access_token",
+        "example": "suite_access_token"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "session_info",
+        "type": "object",
+        "required": true,
+        "description": "本次授权过程中需要用到的会话信息"
+      },
+      {
+        "name": "pre_auth_code",
+        "type": "string",
+        "required": true,
+        "description": "预授权码"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_permanent_code",
+    "method": "POST",
+    "summary": "获取企业永久授权码",
+    "description": "该API用于通过永久授权码换取企业微信的授权信息。\n\n> 注：接口与 [应用授权 - 接口调用 - 获取企业永久授权码](https://developer.work.weixin.qq.com/document/path/91911#14942) 为同一接口。不同点是，若应用接入付费策略，则会额外返回字段，这里仅对额外返回的字段进行说明。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "SUITE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "auth_code",
+        "type": "string",
+        "required": true,
+        "description": "临时授权码，会在授权成功时附加在redirect_uri中跳转回第三方服务商网站，或通过回调推送给服务商。长度为64至512个字节"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_auth_info",
+    "method": "POST",
+    "summary": "获取企业授权信息",
+    "description": "该API用于通过永久授权码换取企业微信的授权信息。\n\n> 注：接口与 [应用授权 - 接口调用 - 获取企业授权信息](https://developer.work.weixin.qq.com/document/path/91912#14943) 为同一接口。不同点是，若应用接入付费策略，则会额外返回字段，这里仅对额外返回的字段进行说明。\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "SUITE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "auth_corpid",
+        "type": "string",
+        "required": true,
+        "description": "授权方corpid"
+      },
+      {
+        "name": "permanent_code",
+        "type": "string",
+        "required": true,
+        "description": "永久授权码，通过get_permanent_code获取"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_corp_token",
+    "method": "POST",
+    "summary": "获取企业凭证",
+    "description": "\n文档ID: 14944\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90605\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90790\n",
+    "tags": [
+      "服务端API",
+      "智慧硬件开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": true,
+        "description": "",
+        "example": "suite_access_token"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "auth_corpid",
+        "type": "string",
+        "required": true,
+        "description": "授权方corpid"
+      },
+      {
+        "name": "permanent_code",
+        "type": "string",
+        "required": true,
+        "description": "永久授权码，通过get_permanent_code获取"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_admin_list",
+    "method": "POST",
+    "summary": "获取应用的管理员列表",
+    "description": "\n文档ID: 14945\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90606\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90791\n",
+    "tags": [
+      "服务端API",
+      "智慧硬件开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": true,
+        "description": "",
+        "example": "suite_access_token"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "授权方安装的应用agentid"
+      },
+      {
+        "name": "auth_corpid",
+        "type": "string",
+        "required": true,
+        "description": "授权方corpid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_order",
+    "method": "POST",
+    "summary": "获取订单详情",
+    "description": "",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "SUITE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "orderid",
+        "type": "string",
+        "required": true,
+        "description": "订单号"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_order_list",
+    "method": "POST",
+    "summary": "获取订单列表",
+    "description": "",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "SUITE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "start_time",
+        "type": "integer",
+        "required": true,
+        "description": "起始时间，UNIX时间戳"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "终止时间，UNIX时间戳"
+      },
+      {
+        "name": "test_mode",
+        "type": "integer",
+        "required": false,
+        "description": "指定拉取正式或测试授权的订单。默认值为0，其中 0-正式授权，1-测试授权。"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/prolong_try",
+    "method": "POST",
+    "summary": "延长试用期",
+    "description": "**注意:**\n\n1. 一个应用可以多次延长试用，但是试用总天数不能超过60天\n2. 仅限时试用或试用过期状态下的应用可以延长试用期",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "SUITE_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "buyer_corpid",
+        "type": "string",
+        "required": true,
+        "description": "购买方corpid"
+      },
+      {
+        "name": "prolong_days",
+        "type": "integer",
+        "required": true,
+        "description": "延长天数"
+      },
+      {
+        "name": "appid",
+        "type": "integer",
+        "required": false,
+        "description": "仅旧套件需要填此参数"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_register_code",
+    "method": "POST",
+    "summary": "获取注册码",
+    "description": "该API用于根据注册推广包生成注册码（register_code）。调用若传递corp_name/admin_name/admin_mobile参数，则在进入注册企业填写信息时，相应的值会自动填到表格中。\n\n文档ID: 14934\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90581\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90805\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": true,
+        "description": "应用提供商的provider_access_token，获取方法参见服务商的凭证",
+        "example": "{{provider_access_token}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "follow_user",
+        "type": "string",
+        "required": false,
+        "description": "跟进人的userid，必须是服务商所在企业的成员。若配置该值，则由该注册码创建的企业，在服务商管理后台，该企业的报备记录会自动标注跟进人员为指定成员"
+      },
+      {
+        "name": "template_id",
+        "type": "string",
+        "required": true,
+        "description": "推广包ID，最长为128个字节。在“服务商管理端-应用管理-推广二维码”，创建的推广码详情可查看。"
+      },
+      {
+        "name": "admin_mobile",
+        "type": "string",
+        "required": false,
+        "description": "管理员手机号"
+      },
+      {
+        "name": "admin_name",
+        "type": "string",
+        "required": false,
+        "description": "管理员姓名"
+      },
+      {
+        "name": "state",
+        "type": "string",
+        "required": false,
+        "description": "用户自定义的状态值。只支持英文字母和数字，最长为128字节。若指定该参数， 接口 查询注册状态 及 注册完成回调事件 会相应返回该字段值"
+      },
+      {
+        "name": "corp_name",
+        "type": "string",
+        "required": false,
+        "description": "企业名称"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_register_info",
+    "method": "POST",
+    "summary": "查询注册状态",
+    "description": "该API用于查询通过注册定制化新创建的企业注册状态，企业注册成功返回注册信息。\n文档ID: 14935\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/90582\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/90806\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": true,
+        "description": "应用提供商的provider_access_token，获取方法参见服务商的凭证",
+        "example": "{{provider_access_token}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "register_code",
+        "type": "string",
+        "required": true,
+        "description": "查询的注册码，register_code生成后的查询有效期为24小时。仅支持 注册完成回调事件或者获取注册码返回的register_code调用"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/contact/search",
+    "method": "POST",
+    "summary": "通讯录搜索-通讯录单个搜索",
+    "description": "权限说明：\n\nagentid为0则返回该服务商授权通讯录权限范围内的用户信息或者部门信息，否则返回指定agentid应用可见范围内的信息。\n查询范围包含离职用户时，将查询一年内的所有离职用户。\n\n注意：由于查询结果会过滤掉不在应用可见范围的成员与部门，所以每次返回的记录数可能小于limit。此时，如果is_last为false，则说明后续还有匹配的记录，服务商需要继续调用该接口进行查询。",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": true,
+        "description": "应用提供商的provider_access_token，获取方法参见服务商的凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "应用id，若非0则只返回应用可见范围内的用户或者部门信息"
+      },
+      {
+        "name": "offset",
+        "type": "integer",
+        "required": false,
+        "description": "查询的偏移量，每次调用的offset在上一次offset基础上加上limit"
+      },
+      {
+        "name": "full_match_field",
+        "type": "integer",
+        "required": false,
+        "description": "精确匹配的字段。1：匹配用户名称或者部门名称 2：匹配用户英文名。不填则为模糊匹配"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "查询返回的最大数量，默认为50，最多为200，查询返回的数量可能小于limit指定的值"
+      },
+      {
+        "name": "auth_corpid",
+        "type": "string",
+        "required": true,
+        "description": "查询的企业corpid"
+      },
+      {
+        "name": "query_word",
+        "type": "string",
+        "required": true,
+        "description": "搜索关键词。当查询用户时应为用户名称、名称拼音或者英文名；当查询部门时应为部门名称或者部门名称拼音"
+      },
+      {
+        "name": "query_type",
+        "type": "integer",
+        "required": false,
+        "description": "查询类型 1：查询用户，返回用户userid列表 2：查询部门，返回部门id列表。 不填该字段或者填0代表同时查询部门跟用户"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/contact/batchsearch",
+    "method": "POST",
+    "summary": "通讯录搜索-通讯录批量搜索",
+    "description": "权限说明：\n\nagentid为0则返回该服务商授权通讯录权限范围内的用户信息或者部门信息，否则返回指定agentid应用可见范围内的信息。\n查询范围包含离职用户时，将查询一年内的所有离职用户。",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": true,
+        "description": "应用提供商的provider_access_token，获取方法参见服务商的凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "auth_corpid",
+        "type": "string",
+        "required": true,
+        "description": "查询的企业corpid"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "应用id，若非0则只返回应用可见范围内的用户或者部门信息"
+      },
+      {
+        "name": "query_request_list",
+        "type": "array",
+        "required": true,
+        "description": "搜索请求列表,每次搜索列表数量不超过50"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/media/upload",
+    "method": "POST",
+    "summary": "上传需要转译的文件",
+    "description": "使用multipart/form-data POST上传文件， 文件标识名为\"media\"\n\nPOST的请求包中，form-data中媒体文件标识，应包含有 **filename**、filelength、content-type等信息\n\n> filename标识文件展示的名称。\n\n> 注：如果转义时要进行 ZIP 压缩，则需要保证上传的每个文件具有合法的 ZIP 档案文件名：\n> \\1. 不能以正斜线（/）开始\n> \\2. 不能包含反斜线（\\）和冒号（:）\n\n**调用示例**\ncurl -F media=@test.csv \"https://qyapi.weixin.qq.com/cgi-bin/service/media/upload?provider_access_token=ACCESS_TOKEN&type=TYPE\"\n\n## **上传的媒体文件限制**\n\n所有文件size必须大于5个字节\n\n- 图片（image）：2MB，支持JPG,PNG格式\n- 语音（voice） ：2MB，播放长度不超过60s，**仅支持**AMR格式\n- 视频（video） ：10MB，支持MP4格式\n- 普通文件（file）：20MB",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": true,
+        "description": "服务商provider_access_token，获取方法参见服务商的凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "type",
+        "in": "query",
+        "required": true,
+        "description": "媒体文件类型，分别有图片（image）、语音（voice）、视频（video），普通文件（file）",
+        "example": "{{type}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/contact/id_translate",
+    "method": "POST",
+    "summary": "异步通讯录id转译",
+    "description": "> 注：若生成的文件不需要压缩，则 media_id_list列表只能指定一项，同时 output_file_name 不需要传值\n\n**权限说明：**\n\n只替换服务商通讯录权限范围内的用户userid跟部门id。\n\n**常见问题：**\n\n1. 使用 NodeJs 第三方库 exceljs 生成的 excel 文件，文件内容看上去正常，但是转义不成功\n\n   原因：exceljs 在不开启 sharedString 的情况下，会默认使用 formula string 进行文件内容写入，这种行为不合规范，导致转义失败\n\n   解决方法：查看 exceljs 文档，强制开启 useSharedStrings 选项\n\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": true,
+        "description": "服务商provider_access_token，获取方法参见服务商的凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "output_file_name",
+        "type": "string",
+        "required": false,
+        "description": "转译完打包的文件名，不需带后缀。企业微信后台会打包成zip压缩文件，并自动拼接上.zip后缀。若media_id_list中文件个数大于1，则该字段必填。若media_id_list中文件个数等于1，且未填该字段，则转译完不打包成压缩文件。支持id转译，参见模版语法"
+      },
+      {
+        "name": "media_id_list",
+        "type": "array",
+        "required": true,
+        "description": "需要转译的文件的media_id列表，只支持xls/xlsx，doc/docx，csv，txt文件。不超过20个文件，获取方式参考 上传需要转译的文件"
+      },
+      {
+        "name": "auth_corpid",
+        "type": "string",
+        "required": true,
+        "description": "授权企业corpid"
+      },
+      {
+        "name": "output_file_format",
+        "type": "string",
+        "required": false,
+        "description": "当前仅支持输出文件为pdf格式。若media_ id_ list中文件存在相同前缀名的文件，则输出文件命名规则为：文件前缀名_ 文件格式后缀.pdf，例如：20200901_ xlsx.pdf"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/batch/getresult",
+    "method": "GET",
+    "summary": "获取异步任务结果",
+    "description": "权限说明：只能查询已经提交过的历史任务。\n\n> 注：返回的url参数，开发者在使用时以a标签引用，download属性不可指定（浏览器兼容性问题）\n\n\n\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": true,
+        "description": "服务商provider_access_token，获取方法参见服务商的凭证",
+        "example": "{{accesstoken}}"
+      },
+      {
+        "name": "jobid",
+        "in": "query",
+        "required": true,
+        "description": "异步任务id，最大长度为64字节",
+        "example": "{{jobid}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/contact/sort",
+    "method": "POST",
+    "summary": "通讯录userid排序",
+    "description": "权限说明：useridlist中的userid必须为该服务商授权通讯录权限范围内的用户\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "provider_access_token",
+        "in": "query",
+        "required": true,
+        "description": "应用提供商的provider_access_token，获取方法参见服务商的凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "auth_corpid",
+        "type": "string",
+        "required": true,
+        "description": "查询的企业corpid"
+      },
+      {
+        "name": "useridlist",
+        "type": "array",
+        "required": true,
+        "description": "要排序的userid列表，最多支持1000个"
+      },
+      {
+        "name": "sort_options",
+        "type": "array",
+        "required": false,
+        "description": "排序选项列表。如果指定多个，将根据优先级排序。如示例参数，先根据姓名拼音降序排列，如果姓名拼音相同，再根据别名升序排列"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/auth/getuserinfo3rd",
+    "method": "GET",
+    "summary": "获取访问用户身份",
+    "description": "权限说明：\n跳转的域名须完全匹配suite_access_token 对应第三方应用的可信域名，否则会返回50001错误。\n文档ID: 15122\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/91121\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/91155\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "code",
+        "in": "query",
+        "required": true,
+        "description": "通过成员授权获取到的code，最大为512字节。每次成员授权带上的code将不一样，code只能使用一次，5分钟未被使用自动过期。",
+        "example": "{{code}}"
+      },
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": true,
+        "description": "第三方应用的suite_access_token，参见“获取第三方应用凭证”",
+        "example": "{{suite_access_token}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/getuserdetail3rd",
+    "method": "POST",
+    "summary": "获取访问用户敏感信息",
+    "description": "权限说明：\n成员必须在授权应用的可见范围内。\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": false,
+        "description": "第三方应用的suite_access_token，参见“获取第三方应用凭证”",
+        "example": "{{SUITE_ACCESS_TOKEN}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "user_ticket",
+        "type": "string",
+        "required": true,
+        "description": "成员票据"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/get_login_info",
+    "method": "POST",
+    "summary": "获取登录用户信息",
+    "description": "第三方可通过如下接口，获取登录用户的信息。建议用户以返回信息中的corpid及userid为主键匹配用户。\n\n注意：因历史原因，该接口在调用失败时才返回errcode。没返回errcode视为调用成功\n\n文档ID: 14957\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/91125\nhttps://open.work.weixin.qq.com/api/doc/90002/90151/91158\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发",
+      "智慧硬件开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "授权登录服务商的网站时，使用应用提供商的provider_access_token，获取方法参见服务商的凭证",
+        "example": "PROVIDER_ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "auth_code",
+        "type": "string",
+        "required": true,
+        "description": "oauth2.0授权企业微信管理员登录产生的code，最长为512字节。只能使用一次，5分钟未被使用自动过期"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/service/school/getuserinfo3rd",
+    "method": "GET",
+    "summary": "获取家校访问用户身份",
+    "description": "权限说明：\n跳转的域名须完全匹配access_token对应第三方应用的可信域名，否则会返回50001错误。\n\n ",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "suite_access_token",
+        "in": "query",
+        "required": false,
+        "description": "第三方应用的suite_access_token，参见“获取第三方应用凭证”",
+        "example": "SUITE_ACCESS_TOKEN"
+      },
+      {
+        "name": "code",
+        "in": "query",
+        "required": false,
+        "description": "通过成员授权获取到的code，最大为512字节。每次成员授权带上的code将不一样，code只能使用一次，5分钟未被使用自动过期。",
+        "example": "CODE"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/service/getuserinfo3rd",
+    "method": "GET",
+    "summary": "获取访问用户身份",
+    "description": "权限说明：跳转的域名须完全匹配access_token对应第三方应用的可信域名，否则会返回50001错误。\n\n\n文档ID: 16882\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/91711\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": " suite_access_token",
+        "in": "query",
+        "required": true,
+        "description": "第三方应用的suite_access_token，",
+        "example": "SUITE_ACCESS_TOKEN"
+      },
+      {
+        "name": "code",
+        "in": "query",
+        "required": true,
+        "description": "通过成员授权获取到的code，最大为512字节。每次成员授权带上的code将不一样，code只能使用一次，5分钟未被使用自动过期。",
+        "example": "CODE"
+      }
+    ],
+    "body_params": [],
+    "need_auth": false
+  }
+]

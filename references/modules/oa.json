@@ -1,0 +1,1365 @@
+[
+  {
+    "path": "/cgi-bin/oa/gettemplatedetail",
+    "method": "POST",
+    "summary": "获取审批模板详情",
+    "description": "企业可通过审批应用或自建应用Secret调用本接口，获取企业微信“审批应用”内指定审批模板的详情。\n较早时间创建的模板，id为类似“1910324946027731_1688852032423522_1808577376_15111111111”的数字串。\n\n1.审批应用的Secret可获取企业自建模板及第三方服务商添加的模板详情；自建应用的Secret可获取企业自建模板的模板详情。\n2.接口调用频率限制为600次/分钟。\n\n\n### **附录**\n\n**附1：Date控件（日期/日期+时间控件）config说明：**\n\n```\n{    \"date\": {        \"type\": \"day\"    }}\n```\n\n| 参数   | 说明                                               |\n| ------ | -------------------------------------------------- |\n| date   | 类型标志，日期/日期+时间控件的config中会包含此参数 |\n| └ type | 时间展示类型：day-日期；hour-日期+时间             |\n\n**附2：Selector控件（单选/多选控件）config说明：**\n\n```\n{    \"selector\": {        \"type\": \"single\",        \"options\": [            {                \"key\": \"option-15111111111\",                \"value\": [                    {                        \"text\": \"选项1\",                        \"lang\": \"zh_CN\"                    }                ]            },            {                \"key\": \"option-15222222222\",                \"value\": [                    {                        \"text\": \"选项2\",                        \"lang\": \"zh_CN\"                    }                ]            }        ]    }}\n```\n\n| 参数      | 说明                                                         |\n| --------- | ------------------------------------------------------------ |\n| selector  | 类型标志，单选/多选控件的config中会包含此参数                |\n| └ type    | 选择类型：single-单选；multi-多选                            |\n| └ options | 选项，包含单选/多选控件中的所有选项，可能有多个              |\n| └ └ key   | 选项key，选项的唯一id，可用于发起审批申请，为单选/多选控件赋值 |\n| └ └ value | 选项值，若配置了多语言则会包含中英文的选项值，默认为zh_CN中文 |\n\n**附3：Contact控件（成员/部门控件）config说明：**\n\n```\n{    \"contact\": {        \"type\": \"multi\",        \"mode\": \"department\"    }}\n```\n\n| 参数    | 说明                                          |\n| ------- | --------------------------------------------- |\n| contact | 类型标志，单选/多选控件的config中会包含此参数 |\n| └ type  | 选择方式：single-单选；multi-多选             |\n| └ mode  | 选择对象：user-成员；department-部门          |\n\n**附4：Table（明细控件）config说明：**\n\n```\n{    \"table\": {        \"children\": [            {                \"property\": {                    \"control\": \"Text\",                    \"id\": \"Text-15111111111\",                    \"title\": [                        {                            \"text\": \"明细内文本控件\",                            \"lang\": \"zh_CN\"                        }                    ],                    \"placeholder\": [                        {                            \"text\": \"这是明细内文本控件的说明\",                            \"lang\": \"zh_CN\"                        }                    ],                    \"require\": 0,                    \"un_print\": 0                }            }        ],        \"stat_field\": []    }}\n```\n\n| 参数       | 说明                                     |\n| ---------- | ---------------------------------------- |\n| table      | 类型标志，明细控件的config中会包含此参数 |\n| └ children | 明细内的子控件，内部结构同controls       |\n\n**附5：Attendance控件（假勤控件）config说明：**\n说明:【出差】【加班】【外出】模板特有的控件\n\n```\n{    \"attendance\": {        \"date_range\": {            \"type\": \"hour\"        },        \"type\": 3    }}\n```\n\n| 参数         | 说明                                         |\n| ------------ | -------------------------------------------- |\n| attendance   | 类型标志，假勤控件的config中会包含此参数     |\n| └ date_range | 假期控件属性                                 |\n| └└ type      | 时间刻度：hour-精确到分钟, halfday—上午/下午 |\n| └ type       | 假勤控件类型：1-请假，3-出差，4-外出，5-加班 |\n\n**附6：Vacation控件（假勤控件）说明：**\n说明:【请假】模板特有控件, 请假类型强关联审批应用中的假期管理。\n\n```\n{    \"vacation_list\": {        \"item\": [{            \"id\": 1,            \"name\": [{                \"text\": \"年假\",                \"lang\": \"zh_CN\"            }]        }, {            \"id\": 2,            \"name\": [{                \"text\": \"事假\",                \"lang\": \"zh_CN\"            }]        }        ...//省略         ]    }}\n```\n\n| 参数          | 说明                            |\n| ------------- | ------------------------------- |\n| vacation_list | 假期类型数组                    |\n| └ item        | 单个假期类型属性                |\n| └└ id         | 假期类型标识id                  |\n| └└ name       | 假期类型名称，默认zh_CN中文名称 |\n\n------\n\n### **错误说明**\n\n| 错误码 | 说明                                 |\n| ------ | ------------------------------------ |\n| 301025 | 参数错误，请求template_id非法        |\n| 301026 | 通用错误码，拉取审批模板内部接口失败 |\n\n\n\n\n文档ID: 18596\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/91982\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92631\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。必须使用审批应用或企业内自建应用的secret获取",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "template_id",
+        "type": "string",
+        "required": true,
+        "description": "模板的唯一标识id。可在“获取审批单据详情”、“审批状态变化回调通知”中获得，也可在审批模板的模板编辑页面浏览器Url链接中获得。"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/applyevent",
+    "method": "POST",
+    "summary": "提交审批申请",
+    "description": "服务商可通过第三方应用Secret调用本接口，代应用可见范围内员工在企业微信“审批应用”内提交由此应用添加的审批类型对应的审批申请。\n\n> 接口频率限制 60次/分钟\n> 当模板的控件为必填属性时，表单中对应的控件必须有值。\n\n------\n\n### **附录：各控件apply_data/contents/value参数介绍**\n\n**附1 文本/多行文本控件（control参数为Text或Textarea）**\n\n```\n{    \"text\": \"文本填写的内容\"}\n```\n\n| 参数 | 说明                                        |\n| ---- | ------------------------------------------- |\n| text | 文本内容，在此填写文本/多行文本控件的输入值 |\n\n**附2 数字控件（control参数为Number）**\n\n```\n{    \"new_number\": \"700\"}\n```\n\n| 参数       | 说明                               |\n| ---------- | ---------------------------------- |\n| new_number | 数字内容，在此填写数字控件的输入值 |\n\n**附3 金额控件（control参数为Money）**\n\n```\n{    \"new_money\": \"700\"}\n```\n\n| 参数      | 说明                               |\n| --------- | ---------------------------------- |\n| new_money | 金额内容，在此填写金额控件的输入值 |\n\n**附4 日期/日期+时间控件（control参数为Date）**\n\n```\n{    \"date\": {        \"type\": \"day\",        \"s_timestamp\": \"1569859200\"    }}\n```\n\n| 参数          | 说明                                                         |\n| ------------- | ------------------------------------------------------------ |\n| date          | 日期/日期+时间内容                                           |\n| └ type        | 时间展示类型：day-日期；hour-日期+时间 ，和对应模板控件属性一致 |\n| └ s_timestamp | 时间戳-字符串类型，在此填写日期/日期+时间控件的选择值，以此为准 |\n\n**附5 单选/多选控件（control参数为Selector）**\n\n```\n{    \"selector\": {        \"type\": \"multi\",        \"options\": [            {                \"key\": \"option-15111111111\",            },            {                \"key\": \"option-15222222222\",            }        ]    }}\n```\n\n| 参数      | 说明                                         |\n| --------- | -------------------------------------------- |\n| selector  | 选择控件内容，即申请人在此控件选择的选项内容 |\n| └ type    | 选择方式：single-单选；multi-多选            |\n| └ options | 多选选项，多选属性的选择控件允许输入多个     |\n| └ └ key   | 选项key，可通过“获取审批模板详情”接口获得    |\n\n**附6 成员控件（control参数为Contact，且value参数为members）**\n\n```\n{    \"members\": [        {            \"userid\": \"WuJunJie\",            \"name\": \"Jackie\"        },        {            \"userid\": \"WangXiaoMing\"            \"name\": \"Tom\"        }    ]}\n```\n\n| 参数     | 说明                                                         |\n| -------- | ------------------------------------------------------------ |\n| members  | 所选成员内容，即申请人在此控件选择的成员，多选模式下可以有多个 |\n| └ userid | 所选成员的userid                                             |\n| └ name   | 成员名                                                       |\n\n**附7 部门控件（control参数为Contact，且value参数为departments）**\n\n```\n{    \"departments\": [        {            \"openapi_id\": \"2\",            \"name\": \"销售部\",        },        {            \"openapi_id\": \"3\",            \"name\": \"生产部\",        }    ]}\n```\n\n| 参数         | 说明                                                         |\n| ------------ | ------------------------------------------------------------ |\n| departments  | 所选部门内容，即申请人在此控件选择的部门，多选模式下可能有多个 |\n| └ openapi_id | 所选部门id                                                   |\n| └ name       | 所选部门名                                                   |\n\n**附8 说明文字控件（control参数为Tips）**\n此控件不显示在审批详情中，故value为空\n\n**附9 附件控件（control参数为File，且value参数为files）**\n\n```\n{    \"files\": [        {            \"file_id\": \"1G6nrLmr5EC3MMb_-zK1dDdzmd0p7cNliYu9V5w7o8K1aaa\"        }    ]}\n```\n\n| 参数      | 说明                                                         |\n| --------- | ------------------------------------------------------------ |\n| files     | 附件列表                                                     |\n| └ file_id | 文件id，该id为临时素材上传接口返回的的media_id，注：提单后将作为单据内容转换为长期文件存储；目前一个审批申请单，全局仅支持上传6个附件，否则将失败。 |\n\n**附10 明细控件（control参数为Table）**\n\n```\n{    \"children\": [        {            \"list\": [                {                    \"control\": \"Text\",                    \"id\": \"Text-15111111111\",                    \"title\": [                        {                            \"text\": \"明细内文本控件\",                            \"lang\": \"zh_CN\"                        }                    ],                    \"value\": {                        \"text\": \"明细文本\"                    }                }            ]        }    ]}\n```\n\n| 参数     | 说明                                                         |\n| -------- | ------------------------------------------------------------ |\n| children | 明细内容，一个明细控件可能包含多个子明细                     |\n| └ list   | 子明细列表，在此填写子明细的所有子控件的值，子控件的数据结构同一般控件 |\n\n**附11 假勤组件-请假组件（control参数为Vacation）**\n\n```\n{    \"vacation\": {        \"selector\": {            \"type\": \"single\",            \"options\": [                {                    \"key\": \"3\",                    \"value\": [                        {                            \"text\": \"病假\",                            \"lang\": \"zh_CN\"                        }                    ]                }            ],            \"exp_type\": 0        },        \"attendance\": {            \"date_range\": {                \"type\": \"hour\",                \"new_begin\": 1568077200,                \"new_end\": 1568368800,                \"new_duration\": 291600            },            \"type\": 1        }    }}\n```\n\n| 参数               | 说明                                                         |\n| ------------------ | ------------------------------------------------------------ |\n| vacation           | 请假内容，即申请人在此组件内选择的请假信息                   |\n| └ selector         | 请假类型，所选选项与假期管理关联，为假期管理中的假期类型     |\n| └ └ type           | 选择方式：single-单选；multi-多选，在假勤控件中固定为单选    |\n| └ └ options        | 用户所选选项                                                 |\n| └ └ └ key          | 选项key，选项的唯一id，可通过“获取审批模板详情”接口获得vacation_list中item的id值 |\n| └ └ └ value        | 选项值，若配置了多语言则会包含中英文的选项值                 |\n| └ attendance       | 假勤组件                                                     |\n| └ └ date_range     | 假勤组件时间选择范围                                         |\n| └ └ └ type         | 时间展示类型：day-日期；hour-日期+时间                       |\n| └ └ └ new_begin    | 开始时间戳                                                   |\n| └ └ └ new_end      | 结束时间戳                                                   |\n| └ └ └ new_duration | 请假时长，单位秒                                             |\n| └ └ type           | 假勤组件类型：1-请假；3-出差；4-外出；5-加班                 |\n\n**附12 假勤组件-出差/外出/加班组件（control参数为Attendance）**\n\n```\n{    \"attendance\": {        \"date_range\": {            \"type\": \"halfday\",            \"new_begin\": 1570550400,            \"new_end\": 1570593600,            \"new_duration\": 86400        },        \"type\": 4    }}\n```\n\n| 参数             | 说明                                         |\n| ---------------- | -------------------------------------------- |\n| attendance       | 假勤内容，即申请人在此组件内选择的假勤信息   |\n| └ date_range     | 假勤组件时间选择范围                         |\n| └ └ type         | 时间展示类型：day-日期；hour-日期+时间       |\n| └ └ new_begin    | 开始时间戳，                                 |\n| └ └ new_end      | 结束时间戳                                   |\n| └ └ new_duration | 请假时长，单位秒                             |\n| └ type           | 假勤组件类型：1-请假；3-出差；4-外出；5-加班 |\n\n------\n\n### **错误说明**\n\n| 错误码 | 说明                                                     |\n| ------ | -------------------------------------------------------- |\n| 301055 | 无审批应用权限,或者提单者不在审批应用/自建应用的可见范围 |\n| 301056 | 审批应用已停用                                           |\n| 301025 | 提交审批单请求参数错误                                   |\n| 301057 | 通用错误码，提交审批单内部接口失败                       |\n\n\n\n文档ID: 20912\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92632\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{ACCESS_TOKEN}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "approver",
+        "type": "array",
+        "required": true,
+        "description": "审批流程信息，用于指定审批申请的审批流程，支持单人审批、多人会签、多人或签，可能有多个审批节点，仅use_template_approver为0时生效。"
+      },
+      {
+        "name": "notify_type",
+        "type": "integer",
+        "required": false,
+        "description": "抄送方式：1-提单时抄送（默认值）； 2-单据通过后抄送；3-提单和单据通过后抄送。仅use_template_approver为0时生效。"
+      },
+      {
+        "name": "apply_data",
+        "type": "object",
+        "required": true,
+        "description": "审批申请数据，可定义审批申请中各个控件的值，其中必填项必须有值，选填项可为空，数据结构同“获取审批申请详情”接口返回值中同名参数“apply_data”"
+      },
+      {
+        "name": "notifyer",
+        "type": "array",
+        "required": false,
+        "description": "抄送人节点userid列表，仅use_template_approver为0时生效。"
+      },
+      {
+        "name": "creator_userid",
+        "type": "string",
+        "required": true,
+        "description": "申请人userid，此审批申请将以此员工身份提交，申请人需在应用可见范围内"
+      },
+      {
+        "name": "template_id",
+        "type": "string",
+        "required": true,
+        "description": "模板的唯一标识id。可在“获取审批单据详情”、“审批状态变化回调通知”中获得，也可在使用“复制/更新模板到企业”接口回调中获得。注：此id为企业内模板的实例id，非服务商后台对应模板的id。暂不支持通过接口提交[打卡补卡][调班]模板审批单。"
+      },
+      {
+        "name": "summary_list",
+        "type": "array",
+        "required": true,
+        "description": "摘要信息，用于显示在审批通知卡片、审批列表的摘要信息，最多3行"
+      },
+      {
+        "name": "use_template_approver",
+        "type": "integer",
+        "required": true,
+        "description": "审批人模式：0-通过接口指定审批人、抄送人（此时approver、notifyer等参数可用）; 1-使用此模板在管理后台设置的审批流程，支持条件审批。"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/getapprovalinfo",
+    "method": "POST",
+    "summary": "批量获取审批单号",
+    "description": "审批应用及有权限的自建应用，可通过Secret调用本接口，以获取企业一段时间内企业微信“审批应用”单据的审批编号，支持按模板类型、申请人、部门、申请单审批状态等条件筛选。\n自建应用调用此接口，需在“管理后台-应用管理-审批-API-审批数据权限”中，授权应用允许提交审批单据。\n\n第三方应用开发者可通过安装在企业的第三方应用的AccessToken调用此接口，以获取授权企业一段时间内企业微信“审批应用”单据的审批编号，支持按模板类型、申请人、部门、申请单审批状态等条件筛选。第三方应用必须开启授权审批接口权限。\n----------\n一次拉取调用最多拉取100个审批记录，可以通过多次拉取的方式来满足需求，但调用频率不可超过600次/分。\n\n推荐使用此接口获取审批数据，旧接口后续将不再维护。\n1 接口频率限制 600次/分钟\n2 请求的参数endtime需要大于startime， 起始时间跨度不能超过31天；\n\n**错误说明：**\n\n| 错误码 | 说明                       |\n| ------ | -------------------------- |\n| 301055 | 无审批应用数据拉取权限     |\n| 301025 | 请求参数错误               |\n| 301026 | 批量拉取审批单内部接口失败 |\n\n\n文档ID: 17676\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/91816\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。必须使用审批应用或企业内自建应用的secret获取",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "integer",
+        "required": true,
+        "description": "分页查询游标，默认为0，后续使用返回的next_cursor进行分页拉取"
+      },
+      {
+        "name": "size",
+        "type": "integer",
+        "required": true,
+        "description": "一次请求拉取审批单数量，默认值为100，上限值为100。若accesstoken为自建应用，仅允许获取在应用可见范围内申请人提交的表单，返回的sp_no_list个数可能和size不一致，开发者需用next_cursor判断表单记录是否拉取完"
+      },
+      {
+        "name": "endtime",
+        "type": "string",
+        "required": true,
+        "description": "审批单提交的时间范围，结束时间，Unix时间戳"
+      },
+      {
+        "name": "starttime",
+        "type": "string",
+        "required": true,
+        "description": "审批单提交的时间范围，开始时间，UNix时间戳"
+      },
+      {
+        "name": "filters",
+        "type": "array",
+        "required": false,
+        "description": "筛选条件，可对批量拉取的审批申请设置约束条件，支持设置多个条件"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/getapprovaldetail",
+    "method": "POST",
+    "summary": "获取审批申请详情",
+    "description": "企业可通过审批应用或自建应用Secret调用本接口，根据审批单号查询企业微信“审批应用”的审批申请详情。\n服务商可通过第三方应用Secret调用本接口，根据审批单号查询企业微信“审批应用”中，由第三方应用添加模板所提交的审批申请详情。\n\n接口频率限制 600次/分钟\n\n### **附录：各控件apply_data/contents/value参数介绍**\n\n**附1 文本/多行文本控件（control参数为Text或Textarea）**\n\n```\n{    \"text\": \"文本填写的内容\"}\n```\n\n| 参数 | 说明                                     |\n| ---- | ---------------------------------------- |\n| text | 文本内容，即申请人在此控件填写的文本内容 |\n\n**附2 数字控件（control参数为Number）**\n\n```\n{    \"new_number\": \"700\"}\n```\n\n| 参数       | 说明                                     |\n| ---------- | ---------------------------------------- |\n| new_number | 数字内容，即申请人在此控件填写的数字内容 |\n\n**附3 金额控件（control参数为Money）**\n\n```\n{    \"new_money\": \"700\"}\n```\n\n| 参数      | 说明                                     |\n| --------- | ---------------------------------------- |\n| new_money | 金额内容，即申请人在此控件填写的金额内容 |\n\n**附4 日期/日期+时间控件（control参数为Date）**\n\n```\n{    \"date\": {        \"type\": \"day\",        \"s_timestamp\": \"1569859200\"    }}\n```\n\n| 参数          | 说明                                                         |\n| ------------- | ------------------------------------------------------------ |\n| date          | 日期/日期+时间内容，即申请人在此控件选择的 日期/日期+时间内容 |\n| └ type        | 时间展示类型：day-日期；hour-日期+时间                       |\n| └ s_timestamp | 时间戳，字符串类型                                           |\n\n**附5 单选/多选控件（control参数为Selector）**\n\n```\n{    \"selector\": {        \"type\": \"multi\",        \"options\": [            {                \"key\": \"option-15111111111\",                \"value\": [                    {                        \"text\": \"选项1\",                        \"lang\": \"zh_CN\"                    }                ]            },            {                \"key\": \"option-15222222222\",                \"value\": [                    {                        \"text\": \"选项2\",                        \"lang\": \"zh_CN\"                    }                ]            }        ]    }}\n```\n\n| 参数      | 说明                                                         |\n| --------- | ------------------------------------------------------------ |\n| selector  | 选择内容，即申请人在此控件选择的选项内容                     |\n| └ type    | 选择类型：single-单选；multi-多选                            |\n| └ options | 申请人所选择的选项，多选情况下可能有多个（仅包含申请人说选择的选项，并非所有选项，若需要了解所有选项，需使用“获取审批模板详情”接口） |\n| └ └ key   | 选项key，选项的唯一id，可通过“获取审批模板详情”接口获得      |\n| └ └ value | 选项值，若配置了多语言则会包含中英文的选项值                 |\n\n**附6 成员控件（control参数为Contact，且value参数为members）**\n\n```\n{    \"members\": [        {            \"userid\": \"WuJunJie\",            \"name\": \"Jackie\"        },        {            \"userid\": \"WangXiaoMing\"            \"name\": \"Tom\"        }    ]}\n```\n\n| 参数     | 说明                                                       |\n| -------- | ---------------------------------------------------------- |\n| members  | 成员内容，即申请人在此控件选择的成员，多选模式下可能有多个 |\n| └ userid | 成员的userid                                               |\n| └ name   | 成员名                                                     |\n\n**附7 部门控件（control参数为Contact，且value参数为departments）**\n\n```\n{    \"departments\": [        {            \"openapi_id\": \"2\",            \"name\": \"销售部\",        },        {            \"openapi_id\": \"3\",            \"name\": \"生产部\",        }    ]}\n```\n\n| 参数         | 说明                                                       |\n| ------------ | ---------------------------------------------------------- |\n| departments  | 部门内容，即申请人在此控件选择的部门，多选模式下可能有多个 |\n| └ openapi_id | 部门id                                                     |\n| └ name       | 部门名                                                     |\n\n**附8 说明文字控件（control参数为Tips）**\n此控件不显示在审批详情中，故value为空\n\n**附9 附件控件（control参数为File）**\n\n```\n{    \"files\": [        {            \"file_id\": \"WWCISP_v2z8qZENw2qwSiNroVKykbxxMXvmI1lELzG-fo25Y9n1duozezKEu6zSIvOHPCd9_8s934AJncRz5f9G4E_nCQonUHLdiAnCLjfZQQwVaiG7krKzyGB1MpYa9ZVkk0gQ7P8HvO_SOdwzLwpyUZ3Tm2ApyoO_78nTM-iEkf_TILqXuYxKd7ByYL34wMA9Czf6Iy151tHbcYNvbNZZHTnL4UMQdohJ_MPYA2Wz00IebZb3_UuIk5MdJSH_IKlZn9Ms5\"        },        {            \"file_id\": \"WWCISP_gZ3BMg5hwI1Adi16NwzJgpi9zp6QQjMdYcuemVWBeHnmMK3QJOYiIIkHvRIh0ysZcAo6gJp069o5tx7qxVzin1Q9LKswff624E1qCCmt088ISBVPScoqEiG4YTI_Kltrqn7b0wvMTudd9lIE3ywgHatPRWKxsHNsSxEY_FuaFWlGHzxcYKNq_LIfVBXZGji-C5bXp23MwpTcCXYfWPfSEpEeXW5c5sQscY_MeW5uc0gITpeFKFXARXmKC62_u7Ln\"        }    ]}\n```\n\n| 参数      | 说明                                                         |\n| --------- | ------------------------------------------------------------ |\n| files     | 文件内容，即申请人在此控件上传的文件内容，可能有多个         |\n| └ file_id | 文件的media_id，具体使用请参考：[文档-获取临时素材](https://work.weixin.qq.com/api/doc#90000/90135/90254) |\n\n**附10 明细控件（control参数为Table）**\n\n```\n{    \"children\": [        {            \"list\": [                {                    \"control\": \"Text\",                    \"id\": \"Text-15111111111\",                    \"title\": [                        {                            \"text\": \"明细内文本控件\",                            \"lang\": \"zh_CN\"                        }                    ],                    \"value\": {                        \"text\": \"明细文本\"                    }                }            ]        }    ]}\n```\n\n| 参数     | 说明                                                         |\n| -------- | ------------------------------------------------------------ |\n| children | 明细内容，一个明细控件可能包含多个子明细                     |\n| └ list   | 子明细列表，包含了申请人在子明细的所有子控件中填写的内容，子控件的数据接口同一般控件 |\n\n**附11 假勤组件-请假组件（control参数为Vacation）**\n\n```\n{    \"vacation\": {        \"selector\": {            \"type\": \"single\",            \"options\": [                {                    \"key\": \"3\",                    \"value\": [                        {                            \"text\": \"病假\",                            \"lang\": \"zh_CN\"                        }                    ]                }            ],            \"exp_type\": 0        },        \"attendance\": {            \"date_range\": {                \"type\": \"hour\",                \"new_begin\": 1568077200,                \"new_end\": 1568368800,                \"new_duration\": 291600            },            \"type\": 1        }    }}\n```\n\n| 参数               | 说明                                                      |\n| ------------------ | --------------------------------------------------------- |\n| vacation           | 请假内容，即申请人在此组件内选择的请假信息                |\n| └ selector         | 请假类型，所选选项与假期管理关联，为假期管理中的假期类型  |\n| └ └ type           | 选择类型：single-单选；multi-多选，在假勤控件中固定为单选 |\n| └ └ options        | 用户所选选项                                              |\n| └ └ └ key          | 选项key，选项的唯一id，可通过“获取审批模板详情”接口获得   |\n| └ └ └ value        | 选项值，若配置了多语言则会包含中英文的选项值              |\n| └ attendance       | 假勤组件                                                  |\n| └ └ date_range     | 假勤组件时间选择范围                                      |\n| └ └ └ type         | 时间展示类型：day-日期；hour-日期+时间                    |\n| └ └ └ new_begin    | 开始时间                                                  |\n| └ └ └ new_end      | 结束时间                                                  |\n| └ └ └ new_duration | 请假时长                                                  |\n| └ └ type           | 假勤组件类型：1-请假；2-补卡；3-出差；4-外出；5-加班      |\n\n**附12 假勤组件-出差/外出/加班组件（control参数为Attendance）**\n\n```\n{    \"attendance\": {        \"date_range\": {            \"type\": \"halfday\",            \"new_begin\": 1570550400,            \"new_end\": 1570593600,            \"new_duration\": 86400        },        \"type\": 4    }}\n```\n\n| 参数             | 说明                                                 |\n| ---------------- | ---------------------------------------------------- |\n| attendance       | 假勤内容，即申请人在此组件内选择的假勤信息           |\n| └ date_range     | 假勤组件时间选择范围                                 |\n| └ └ type         | 时间展示类型：day-日期；hour-日期+时间               |\n| └ └ new_begin    | 开始时间，unix时间戳                                 |\n| └ └ new_end      | 结束时间，unix时间戳                                 |\n| └ └ new_duration | 出差/外出/加时长，单位秒                             |\n| └ type           | 假勤组件类型：1-请假；2-补卡；3-出差；4-外出；5-加班 |\n\n**附13 补卡组件（control参数为PunchCorrection）**\n\n```\n{    \"punch_correction\": {        \"state\":\"迟到\"，        \"time\":1570550400    }}\n```\n\n| 参数             | 说明                 |\n| ---------------- | -------------------- |\n| punch_correction | 补卡信息             |\n| └ state          | 异常状态说明         |\n| └ time           | 补卡时间，Unix时间戳 |\n\n**附14 时长组件（control参数为DateRange）**\n\n```\n{    \"date_range\": {        \"type\": \"halfday\",        \"new_begin\": 1570550400,        \"new_end\": 1570593600,        \"new_duration\": 86400    }}\n```\n\n| 参数           | 说明                                   |\n| -------------- | -------------------------------------- |\n| date_range     | 时长组件                               |\n| └ type         | 时间展示类型：day-日期；hour-日期+时间 |\n| └ new_begin    | 开始时间,unix时间戳                    |\n| └ new_end      | 结束时间，unix时间戳                   |\n| └ new_duration | 时长范围， 单位秒                      |\n\n### **错误说明**\n\n| 错误码 | 说明                         |\n| ------ | ---------------------------- |\n| 301055 | 无审批应用数据拉取权限       |\n| 301025 | 请求参数错误                 |\n| 301026 | 拉取审批申请详情内部接口失败 |\n\n文档ID: 18615\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/91983\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。必须使用审批应用或企业内自建应用的secret获取",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "sp_no",
+        "type": "string",
+        "required": true,
+        "description": "审批单编号。"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/vacation/getcorpconf",
+    "method": "GET",
+    "summary": "获取企业假期管理配置",
+    "description": "企业可通过审批应用或自建应用Secret调用本接口，获取可见范围内员工的“假期管理”配置，包括：各个假期的id、名称、请假单位、时长计算方式、发放规则等。\n第三方应用可获取应用可见范围内员工的“假期管理”配置，包括：各个假期的id、名称、请假单位、时长计算方式、发放规则等。\n\n\n> 接口频率限制 600次/分钟\n\n**错误说明：**\n\n| 错误码 | 说明         |\n| :----- | :----------- |\n| 301062 | 没有假勤权限 |\n| 301063 | 参数错误     |\n| 301064 | 内部错误     |\n\n\n\n文档ID: 25690\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93375\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94211\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。必须使用第三方应用accesstoken获取，获取方式参考：文档-获取access_token",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/vacation/getuservacationquota",
+    "method": "POST",
+    "summary": "获取成员假期余额",
+    "description": "企业可通过审批应用或自建应用Secret调用本接口，获取可见范围内各个员工的假期余额数据。\n第三方应用可获取应用可见范围内各个员工的假期余额数据。\n\n权限说明：\n审批应用可获取所有成员的假期余额，自建应用仅可获取自建应用可见范围内成员的假期余额。\n\n> 接口频率限制 600次/分钟\n> 注：余额的时长单位都为秒，如果假期时间刻度为“按天”，需要除以86400，得到真实假期余额天数；如果假期时间刻度为“按小时”，需要除以3600得到真实假期余额小时数。\n\n**错误说明：**\n\n| 错误码 | 说明         |\n| :----- | :----------- |\n| 301062 | 没有假勤权限 |\n| 301063 | 参数错误     |\n| 301064 | 内部错误     |\n\n\n\n文档ID: 25691\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93376\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94212\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "userid",
+        "type": "string",
+        "required": false,
+        "description": "需要获取假期余额的成员的userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/vacation/setoneuserquota",
+    "method": "POST",
+    "summary": "修改成员假期余额",
+    "description": "企业可通过审批应用或自建应用Secret调用本接口，修改可见范围内员工的“假期余额”。\n第三方应用可通过应本接口修改应用可见范围内指定员工的“假期余额”。\n\n\n注：余额的时长单位都为秒，如果假期时间刻度为“按天”，需要除以86400，得到真实假期余额天数；如果假期时间刻度为“按小时”，需要除以3600得到真实假期余额小时数。\n\n权限说明：\n审批应用可修改所有成员的假期余额，自建应用仅可修改自建应用可见范围内成员的假期余额。\n\n> 接口频率限制 600次/分钟\n\n**错误说明：**\n\n| 错误码 | 说明         |\n| :----- | :----------- |\n| 301062 | 没有假勤权限 |\n| 301063 | 参数错误     |\n| 301064 | 内部错误     |\n\n\n\n文档ID: 25692\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93377\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/94213\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "time_attr",
+        "type": "integer",
+        "required": true,
+        "description": "假期时间刻度：0-按天请假；1-按小时请假 主要用于校验，必须等于企业假期管理配置中设置的假期时间刻度类型"
+      },
+      {
+        "name": "vacation_id",
+        "type": "integer",
+        "required": true,
+        "description": "假期id"
+      },
+      {
+        "name": "userid",
+        "type": "string",
+        "required": true,
+        "description": "需要修改假期余额的成员的userid"
+      },
+      {
+        "name": "leftduration",
+        "type": "integer",
+        "required": true,
+        "description": "设置的假期余额,单位为秒 不能大于1000天或24000小时，当假期时间刻度为按小时请假时，必须为360整倍数，即0.1小时整倍数，按天请假时，必须为8640整倍数，即0.1天整倍数"
+      },
+      {
+        "name": "remarks",
+        "type": "string",
+        "required": false,
+        "description": "修改备注，用于显示在假期余额的修改记录当中，可对修改行为作说明，不超过200字符"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/approval/create_template",
+    "method": "POST",
+    "summary": "创建审批模板",
+    "description": "可以调用此接口创建审批模板。创建新模板后，管理后台及审批应用内将生成对应模板，并生效默认流程和规则配置。\n\n![img](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjQjM2NzFEIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik04IDNDNy40NDc3MiAzIDcgMy40NDc3MiA3IDRWOEM3IDguNTUyMjggNy40NDc3MiA5IDggOUM4LjU1MjI4IDkgOSA4LjU1MjI4IDkgOFY0QzkgMy40NDc3MiA4LjU1MjI4IDMgOCAzWk04IDExQzcuNDQ3NzIgMTEgNyAxMS40NDc3IDcgMTJDNyAxMi41NTIzIDcuNDQ3NzIgMTMgOCAxM0M4LjU1MjI4IDEzIDkgMTIuNTUyMyA5IDEyQzkgMTEuNDQ3NyA4LjU1MjI4IDExIDggMTFaIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==)权限说明\n\n• 仅『审批』系统应用、自建应用和代开发自建应用可调用。\n\n注意：\n1. 当模板的控件为必填属性时，表单中对应的控件必须有值。\n2. 一个模版中只能拥有一类假勤控件类型，Vacation-假期；Attendance-外出/出差/加班 均为假勤控件类型。\n\n\n### **附录：各控件config数介绍**\n\n**附1 文本/多行文本控件（control参数为Text或Textarea）**\n\n> **注意：文本/多行文本控件中config不需要填写**\n\n \n\n**附2 数字控件（control参数为Number）**\n\n> **注意：数字控件中config不需要填写**\n\n \n\n**附3 金额控件（control参数为Money）**\n\n> **注意：金额控件中config不需要填写**\n\n \n\n**附4 日期/日期+时间控件（control参数为Date）**\n\n```json\n{\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Date\",\n                \"id\": \"Date-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\":{\n                   \"date\":{\n                       \"type\":\"day\"\n                   }\n               }\n        }]\n    }\n}\n```\n\n| 参数   | 说明                                                         |\n| ------ | ------------------------------------------------------------ |\n| date   | 日期/日期+时间内容                                           |\n| └ type | 时间展示类型：day-日期；hour-日期+时间 ，和对应模板控件属性一致 |\n\n \n\n**附5 单选/多选控件（control参数为Selector）**\n\n```json\n{\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Selector\",\n                \"id\": \"Selector-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\":{\n                \"selector\": {\n                \"type\": \"multi\",\n                \"options\": [\n                    {\n                        \"key\": \"option-1\", \n                        \"value\":{\n                            \"text\":\"选项1\",\n                            \"lang\":\"zh_CN\"\n                        }\n                    },\n                    {\n                        \"key\": \"option-2\",\n                        \"value\":{\n                            \"text\":\"选项2\",\n                            \"lang\":\"zh_CN\"\n                        }\n                    }\n                ]\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数      | 说明                                         |\n| --------- | -------------------------------------------- |\n| selector  | 选择控件内容，即申请人在此控件选择的选项内容 |\n| └ type    | 选择方式：single-单选；multi-多选            |\n| └ options | 多选选项，多选属性的选择控件允许输入多个     |\n| └ └ key   | 选项key                                      |\n| └ └ value | 选项说明，text和lang规则同上                 |\n\n \n\n**附6 成员控件（control参数为Contact）**\n\n```json\n{\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Contact\",\n                \"id\": \"Contact-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n                \"config\":{\n                    \"contact\": {\n                        \"type\":\"single\",\n                        \"mode\":\"user\"\n                    }\n            }\n        }]\n    }\n}\n```\n\n| 参数    | 说明                       |\n| ------- | -------------------------- |\n| contact | 成员、部门控件             |\n| └ type  | single-单选、multi-多选    |\n| └ mode  | user-成员、department-部门 |\n\n \n\n**附7 说明文字控件（control参数为Tips）**\n\n> **注意：说明文字控件中config不需要填写**\n\n**附8 附件控件（control参数为File，且value参数为files）**\n\n```json\n{\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"File\",\n                \"id\": \"File-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"file\": {\n                    \"is_only_photo\": 1\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数          | 说明                          |\n| ------------- | ----------------------------- |\n| is_only_photo | 是否只允许拍照，1--是， 0--否 |\n\n \n\n**附9 明细控件（control参数为Table）**\n\n```json\n{\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Table\",\n                \"id\": \"Table-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"table\": {\n                    \"print_format\": 0,\n                    \"children\": [{\n                            \"property\": {\n                                \"control\": \"File\",\n                                \"id\": \"File-01\",\n                                \"title\": [{\n                                    \"text\": \"File控件名称\",\n                                    \"lang\": \"zh_CN\"\n                                }],\n                                \"placeholder\": [{\n                                    \"text\": \"控件说明\",\n                                    \"lang\": \"zh_CN\"\n                                }],\n                                \"require\": 0,\n                                \"un_print\": 1\n                            },\n                            \"config\": {\n                                \"file\": {\n                                    \"is_only_photo\": 1\n                                }\n                            }\n                        },\n                        {\n                            \"property\": {\n                                \"control\": \"Date\",\n                                \"id\": \"Date-01\",\n                                \"title\": [{\n                                    \"text\": \"Date控件名称\",\n                                    \"lang\": \"zh_CN\"\n                                }],\n                                \"placeholder\": [{\n                                    \"text\": \"控件说明\",\n                                    \"lang\": \"zh_CN\"\n                                }],\n                                \"require\": 0,\n                                \"un_print\": 1\n                            },\n                            \"config\": {\n                                \"date\": {\n                                    \"type\": \"day\"\n                                }\n                            }\n                        }\n                    ]\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数         | 说明                                                         |\n| ------------ | ------------------------------------------------------------ |\n| print_format | 打印格式；0-合并成一行打印，1-拆分成多行打印                 |\n| children     | 明细内容，一个明细控件可能包含多个子明细，每个子明细相当于一个控件（可参照本篇内其他控件操作） |\n\n**注意：1、不能为空数组，至少需要包含一个子明细，子明细中必须包括模板中设置的全部子控件，如果子明细为空，则需要将所有子控件的值设为空；2、明细中不能设置假勤控件、明细控件**|\n\n**附10 假勤组件-请假组件（control参数为Vacation）**\n\n> **注意：请假控件中config不需要填写**\n\n \n\n**附11 假勤组件-出差/外出/加班组件（control参数为Attendance）**\n\n```json\n{\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Attendance\",\n                \"id\": \"Attendance-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"attendance\": {\n                    \"type\": 3,\n                    \"date_range\": {\n                        \"type\": \"halfday\",\n                        \"official_holiday\": 0,\n                        \"perday_duration\": 86400\n                    }\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数                 | 说明                                           |\n| -------------------- | ---------------------------------------------- |\n| attendance           | 假勤内容，即申请人在此组件内选择的假勤信息     |\n| └ date_range         | 假勤组件时间选择范围                           |\n| └ └ type             | 时间展示类型：halfday-日期；hour-日期+时间     |\n| └ └ official_holiday | 0-自然日；1-工作日                             |\n| └ └ perday_duration  | 一天的时长（单位为秒），必须大于0小于等于86400 |\n| └ type               | 假勤组件类型：3-出差；4-外出；5-加班           |\n\n**附12 位置控件（control参数为Location）**\n\n```json\n{\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Location\",\n                \"id\": \"Location-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"location\": {\n                    \"distance\": 100\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数     | 说明                        |\n| -------- | --------------------------- |\n| distance | 距离，目前支持100、200、300 |\n\n \n\n**附13 关联审批单控件（control参数为RelatedApproval）**\n\n```json\n{\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"RelatedApproval\",\n                \"id\": \"RelatedApproval-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"related_approval\": {\n                    \"template_id\": [\"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\"]\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数        | 说明                                                         |\n| ----------- | ------------------------------------------------------------ |\n| template_id | 关联审批单的template_id ，不填时表示可以关联所有模版，该template_id可通过获取审批模版接口获取 |\n\n \n\n**附14 时长组件（control参数为DateRange）**\n\n```json\n{\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"DateRange\",\n                \"id\": \"DateRange-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"date_range\": {\n                    \"type\": \"halfday\",\n                    \"official_holiday\": 0,\n                    \"perday_duration\": 86400\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数             | 说明                                 |\n| ---------------- | ------------------------------------ |\n| type             | 按小时-hour 按天-halfday             |\n| official_holiday | 0:自然日，1:工作日                   |\n| perday_duration  | 一天时长（秒），需大于0小于等于86400 |\n\n \n\n### **错误说明**\n\n| 错误码 | 说明               |\n| ------ | ------------------ |\n| 301088 | 无审批应用权限     |\n| 301086 | 审批控件参数错误   |\n| 301087 | 企业模版数超过上限 |\n| 620004 | 服务器内部错误     |\n| -1     | 未知错误           |",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证。必须使用审批应用或企业内自建应用的secret获取，获取方式参考：[文档-获取access_token](https://work.weixin.qq.com/api/doc#90000/90135/91039)",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "template_name",
+        "type": "array",
+        "required": true,
+        "description": "模版名称数组"
+      },
+      {
+        "name": "template_content",
+        "type": "object",
+        "required": true,
+        "description": "审批模版控件设置，由多个表单控件及其内容组成，其中包含需要对控件赋值的信息"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/oa/approval/update_template",
+    "method": "POST",
+    "summary": "更新审批模板",
+    "description": "可调用本接口更新审批模板。更新模板后，管理后台及审批应用内将更新原模板的内容，已配置的审批流程和规则不变。\n\n![img](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjQjM2NzFEIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik04IDNDNy40NDc3MiAzIDcgMy40NDc3MiA3IDRWOEM3IDguNTUyMjggNy40NDc3MiA5IDggOUM4LjU1MjI4IDkgOSA4LjU1MjI4IDkgOFY0QzkgMy40NDc3MiA4LjU1MjI4IDMgOCAzWk04IDExQzcuNDQ3NzIgMTEgNyAxMS40NDc3IDcgMTJDNyAxMi41NTIzIDcuNDQ3NzIgMTMgOCAxM0M4LjU1MjI4IDEzIDkgMTIuNTUyMyA5IDEyQzkgMTEuNDQ3NyA4LjU1MjI4IDExIDggMTFaIiBmaWxsPSJ3aGl0ZSIvPjwvc3ZnPg==)权限说明\n\n• 仅『审批』系统应用，自建应用和代开发自建应用可调用\n• 所有应用都可以通过本接口更新自己的模板\n• 『审批』系统应用可以修改管理员手动创建的模板\n• 自建应用和代开发自建应用不可通过本接口更新其他应用创建的模板\n\n**注意**：\n\\1. 当模板的控件为必填属性时，表单中对应的控件必须有值。\n\\2. 一个模版中只能拥有一类假勤控件类型，Vacation-假期；Attendance-外出/出差/加班 均为假勤控件类型。\n\n### **附录：各控件config数介绍**\n\n**附1 文本/多行文本控件（control参数为Text或Textarea）**\n\n> **注意：文本/多行文本控件中config不需要填写**\n\n \n\n**附2 数字控件（control参数为Number）**\n\n> **注意：数字控件中config不需要填写**\n\n \n\n**附3 金额控件（control参数为Money）**\n\n> **注意：金额控件中config不需要填写**\n\n \n\n**附4 日期/日期+时间控件（control参数为Date）**\n\n```json\n{\n    \"template_id\": \"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\",\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Date\",\n                \"id\": \"Date-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\":{\n                   \"date\":{\n                       \"type\":\"day\"\n                   }\n               }\n        }]\n    }\n}\n```\n\n| 参数   | 说明                                                         |\n| ------ | ------------------------------------------------------------ |\n| date   | 日期/日期+时间内容                                           |\n| └ type | 时间展示类型：day-日期；hour-日期+时间 ，和对应模板控件属性一致 |\n\n \n\n**附5 单选/多选控件（control参数为Selector）**\n\n```json\n{\n    \"template_id\": \"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\",\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Selector\",\n                \"id\": \"Selector-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\":{\n                \"selector\": {\n                \"type\": \"multi\",\n                \"options\": [\n                    {\n                        \"key\": \"option-1\", \n                        \"value\":{\n                            \"text\":\"选项1\",\n                            \"lang\":\"zh_CN\"\n                        }\n                    },\n                    {\n                        \"key\": \"option-2\",\n                        \"value\":{\n                            \"text\":\"选项2\",\n                            \"lang\":\"zh_CN\"\n                        }\n                    }\n                ]\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数      | 说明                                                  |\n| --------- | ----------------------------------------------------- |\n| selector  | 选择控件内容，即申请人在此控件选择的选项内容          |\n| └ type    | 选择方式：single-单选；multi-多选                     |\n| └ options | 多选选项，多选属性的选择控件允许输入多个              |\n| └ └ key   | 选项key, 每个key的名称不能相同，也不能为空            |\n| └ └ value | 选项说明，text和lang规则同上，当设置options时不能为空 |\n\n \n\n**附6 成员控件（control参数为Contact）**\n\n```json\n{\n    \"template_id\": \"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\",\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Contact\",\n                \"id\": \"Contact-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n                \"config\":{\n                    \"contact\": {\n                        \"type\":\"single\",\n                        \"mode\":\"user\"\n                    }\n            }\n        }]\n    }\n}\n```\n\n| 参数    | 说明                       |\n| ------- | -------------------------- |\n| contact | 成员、部门控件             |\n| └ type  | single-单选、multi-多选    |\n| └ mode  | user-成员、department-部门 |\n\n \n\n**附7 说明文字控件（control参数为Tips）**\n\n> **注意：说明文字控件中config不需要填写**\n\n**附8 附件控件（control参数为File，且value参数为files）**\n\n```json\n{\n    \"template_id\": \"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\",\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"File\",\n                \"id\": \"File-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"file\": {\n                    \"is_only_photo\": 1\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数          | 说明                          |\n| ------------- | ----------------------------- |\n| is_only_photo | 是否只允许拍照，1--是， 0--否 |\n\n \n\n**附9 明细控件（control参数为Table）**\n\n```json\n{\n    \"template_id\": \"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\",\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Table\",\n                \"id\": \"Table-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"table\": {\n                    \"print_format\": 0,\n                    \"children\": [{\n                            \"property\": {\n                                \"control\": \"File\",\n                                \"id\": \"File-01\",\n                                \"title\": [{\n                                    \"text\": \"File控件名称\",\n                                    \"lang\": \"zh_CN\"\n                                }],\n                                \"placeholder\": [{\n                                    \"text\": \"控件说明\",\n                                    \"lang\": \"zh_CN\"\n                                }],\n                                \"require\": 0,\n                                \"un_print\": 1\n                            },\n                            \"config\": {\n                                \"file\": {\n                                    \"is_only_photo\": 1\n                                }\n                            }\n                        },\n                        {\n                            \"property\": {\n                                \"control\": \"Date\",\n                                \"id\": \"Date-01\",\n                                \"title\": [{\n                                    \"text\": \"Date控件名称\",\n                                    \"lang\": \"zh_CN\"\n                                }],\n                                \"placeholder\": [{\n                                    \"text\": \"控件说明\",\n                                    \"lang\": \"zh_CN\"\n                                }],\n                                \"require\": 0,\n                                \"un_print\": 1\n                            },\n                            \"config\": {\n                                \"date\": {\n                                    \"type\": \"day\"\n                                }\n                            }\n                        }\n                    ]\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数         | 说明                                                         |\n| ------------ | ------------------------------------------------------------ |\n| print_format | 打印格式；0-合并成一行打印，1-拆分成多行打印                 |\n| children     | 明细内容，一个明细控件可能包含多个子明细，每个子明细相当于一个控件（可参照本篇内其他控件操作） |\n\n**注意：1、不能为空数组，至少需要包含一个子明细，子明细中必须包括模板中设置的全部子控件，如果子明细为空，则需要将所有子控件的值设为空；2、明细中不能设置假勤控件、明细控件**|\n\n**附10 假勤组件-请假组件（control参数为Vacation）**\n\n> **注意：请假控件中config不需要填写**\n\n \n\n**附11 假勤组件-出差/外出/加班组件（control参数为Attendance）**\n\n```json\n{\n    \"template_id\": \"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\",\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Attendance\",\n                \"id\": \"Attendance-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"attendance\": {\n                    \"type\": 3,\n                    \"date_range\": {\n                        \"type\": \"halfday\",\n                        \"official_holiday\": 0,\n                        \"perday_duration\": 86400\n                    }\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数                 | 说明                                           |\n| -------------------- | ---------------------------------------------- |\n| attendance           | 假勤内容，即申请人在此组件内选择的假勤信息     |\n| └ date_range         | 假勤组件时间选择范围                           |\n| └ └ type             | 时间展示类型：halfday-日期；hour-日期+时间     |\n| └ └ official_holiday | 0-自然日；1-工作日                             |\n| └ └ perday_duration  | 一天的时长（单位为秒），必须大于0小于等于86400 |\n| └ type               | 假勤组件类型：3-出差；4-外出；5-加班           |\n\n**附12 位置控件（control参数为Location）**\n\n```json\n{\n    \"template_id\": \"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\",\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"Location\",\n                \"id\": \"Location-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"location\": {\n                    \"distance\": 100\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数     | 说明                        |\n| -------- | --------------------------- |\n| distance | 距离，目前支持100、200、300 |\n\n \n\n**附13 关联审批单控件（control参数为RelatedApproval）**\n\n```json\n{\n    \"template_id\": \"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\",\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"RelatedApproval\",\n                \"id\": \"RelatedApproval-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"related_approval\": {\n                    \"template_id\": [\"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\"]\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数        | 说明                                                         |\n| ----------- | ------------------------------------------------------------ |\n| template_id | 关联审批单的template_id ，不填时表示可以关联所有模版，该template_id可通过获取审批模版接口获取 |\n\n \n\n**附14 时长组件（control参数为DateRange）**\n\n```json\n{\n    \"template_id\": \"C4RbNKm731MCFVgk6XLq1Rs9W4aNXPJV2mmXT4qGy\",\n    \"template_name\": [{\n        \"text\": \"我的api测试模版\",\n        \"lang\": \"zh_CN\"\n    }],\n    \"template_content\": {\n        \"controls\": [{\n            \"property\": {\n                \"control\": \"DateRange\",\n                \"id\": \"DateRange-01\",\n                \"title\": [{\n                    \"text\": \"控件名称\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"placeholder\": [{\n                    \"text\": \"控件说明\",\n                    \"lang\": \"zh_CN\"\n                }],\n                \"require\": 0,\n                \"un_print\": 1\n            },\n            \"config\": {\n                \"date_range\": {\n                    \"type\": \"halfday\",\n                    \"official_holiday\": 0,\n                    \"perday_duration\": 86400\n                }\n            }\n        }]\n    }\n}\n```\n\n| 参数             | 说明                                 |\n| ---------------- | ------------------------------------ |\n| type             | 按小时-hour 按天-halfday             |\n| official_holiday | 0:自然日，1:工作日                   |\n| perday_duration  | 一天时长（秒），需大于0小于等于86400 |\n\n \n\n### **错误说明**\n\n| 错误码 | 说明               |\n| ------ | ------------------ |\n| 301088 | 无审批应用权限     |\n| 301086 | 审批控件参数错误   |\n| 301087 | 企业模版数超过上限 |\n| 620004 | 服务器内部错误     |\n| -1     | 未知错误           |",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证。必须使用审批应用或企业内自建应用的secret获取，获取方式参考：[文档-获取access_token](https://work.weixin.qq.com/api/doc#90000/90135/91039)",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "template_id",
+        "type": "string",
+        "required": true,
+        "description": "模版id"
+      },
+      {
+        "name": "template_name",
+        "type": "array",
+        "required": true,
+        "description": "模版名称数组"
+      },
+      {
+        "name": "template_content",
+        "type": "object",
+        "required": false,
+        "description": "审批模版控件设置，由多个表单控件及其内容组成，其中包含需要对控件赋值的信息"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/oa/journal/export_doc",
+    "method": "POST",
+    "summary": "生成导出任务",
+    "description": "## 概述\n\n用于将[获取汇报记录详情](https://developer.work.weixin.qq.com/document/path/96108#25845)返回的`文档控件`对应的文档进行导出。\n\n**权限说明**:\n\n- 企业需要使用“汇报”secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/96108#10013/第三步：获取access_token)）",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "journaluuid",
+        "type": "string",
+        "required": true,
+        "description": "汇报记录id"
+      },
+      {
+        "name": "docid",
+        "type": "string",
+        "required": true,
+        "description": "[获取汇报记录详情](https://developer.work.weixin.qq.com/document/path/96108#25845)中返回的控件类型为`Doc`的文档id。必须是journaluuid对应的汇报关联的docid。"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/oa/journal/get_export_doc_result",
+    "method": "POST",
+    "summary": "查询导出结果",
+    "description": "**权限说明**:\n\n- 企业需要使用“汇报”secret所获取的accesstoken来调用（[accesstoken如何获取？](https://developer.work.weixin.qq.com/document/path/96108#10013/第三步：获取access_token)）",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "jobid",
+        "type": "string",
+        "required": true,
+        "description": "[生成导出任务](https://developer.work.weixin.qq.com/document/path/96108#123/生成导出任务)返回的jobid"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/oa/journal/get_record_list",
+    "method": "POST",
+    "summary": "批量获取汇报记录单号",
+    "description": "企业可通过access_token调用本接口，以获取企业一段时间内企业微信“汇报应用”汇报记录编号，支持按汇报表单ID、申请人、部门等条件筛选。\n\n一次拉取调用最多拉取100个汇报记录，可以通过多次拉取的方式来满足需求，但调用频率不可超过600次/分。\n\n表单ID的获取方式：\n管理后台—汇报应用—某个汇报的内容设置页—点击“汇报名称”，即可获取\n![img](https://cdn3.apifox.cn/markdown-img/202110/09/153632-jfxm4O.png?imageslim)\n\n**错误说明**：\n\n| 错误码 | 说明                   |\n| :----- | :--------------------- |\n| 301065 | 无汇报应用数据拉取权限 |\n| 301066 | 请求参数错误           |\n| 301067 | 接口内部失败           |\n\n\n文档ID: 25844\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93393\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cursor",
+        "type": "integer",
+        "required": false,
+        "description": "游标首次请求传0，非首次请求携带上一次请求返回的next_cursor"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "拉取条数"
+      },
+      {
+        "name": "endtime",
+        "type": "integer",
+        "required": false,
+        "description": "结束时间,开始时间和结束时间间隔不能超过一个月"
+      },
+      {
+        "name": "starttime",
+        "type": "integer",
+        "required": false,
+        "description": "开始时间"
+      },
+      {
+        "name": "filters",
+        "type": "array",
+        "required": false,
+        "description": "过滤条件"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/journal/get_record_detail",
+    "method": "POST",
+    "summary": "获取汇报记录详情",
+    "description": " \n\n企业可通过access_token调用本接口，根据汇报记录单号查询企业微信“汇报应用”的汇报详情。\n\n### **附录：各控件apply_data/contents/value参数介绍**\n\n**附1 文本/多行文本控件（control参数为Text或Textarea）**\n\n```\n{    \"text\": \"文本填写的内容\"}\n```\n\n| 参数 | 说明                                     |\n| ---- | ---------------------------------------- |\n| text | 文本内容，即申请人在此控件填写的文本内容 |\n\n**附2 数字控件（control参数为Number）**\n\n```\n{    \"new_number\": \"700\"}\n```\n\n| 参数       | 说明                                     |\n| ---------- | ---------------------------------------- |\n| new_number | 数字内容，即申请人在此控件填写的数字内容 |\n\n**附3 金额控件（control参数为Money）**\n\n```\n{    \"new_money\": \"700\"}\n```\n\n| 参数      | 说明                                     |\n| --------- | ---------------------------------------- |\n| new_money | 金额内容，即申请人在此控件填写的金额内容 |\n\n**附4 日期/日期+时间控件（control参数为Date）**\n\n```\n{    \"date\": {        \"type\": \"day\",        \"s_timestamp\": \"1569859200\"    }}\n```\n\n| 参数          | 说明                                                         |\n| ------------- | ------------------------------------------------------------ |\n| date          | 日期/日期+时间内容，即申请人在此控件选择的 日期/日期+时间内容 |\n| └ type        | 时间展示类型：day-日期；hour-日期+时间                       |\n| └ s_timestamp | 时间戳，字符串类型                                           |\n\n**附5 单选/多选控件（control参数为Selector）**\n\n```\n{    \"selector\": {        \"type\": \"multi\",        \"options\": [            {                \"key\": \"option-15111111111\",                \"value\": [                    {                        \"text\": \"选项1\",                        \"lang\": \"zh_CN\"                    }                ]            },            {                \"key\": \"option-15222222222\",                \"value\": [                    {                        \"text\": \"选项2\",                        \"lang\": \"zh_CN\"                    }                ]            }        ]    }}\n```\n\n| 参数      | 说明                                                         |\n| --------- | ------------------------------------------------------------ |\n| selector  | 选择内容，即申请人在此控件选择的选项内容                     |\n| └ type    | 选择类型：single-单选；multi-多选                            |\n| └ options | 申请人所选择的选项，多选情况下可能有多个（仅包含申请人所选择的选项，并非所有选项，若需要了解所有选项，需使用“获取审批模板详情”接口） |\n| └ └ key   | 选项key，选项的唯一id，可通过“获取审批模板详情”接口获得      |\n| └ └ value | 选项值，若配置了多语言则会包含中英文的选项值                 |\n\n**附6 成员控件（control参数为Contact，且value参数为members）**\n\n```\n{    \"members\": [        {            \"userid\": \"WuJunJie\",            \"name\": \"Jackie\"        },        {            \"userid\": \"WangXiaoMing\"            \"name\": \"Tom\"        }    ]}\n```\n\n| 参数     | 说明                                                       |\n| -------- | ---------------------------------------------------------- |\n| members  | 成员内容，即申请人在此控件选择的成员，多选模式下可能有多个 |\n| └ userid | 成员的userid                                               |\n| └ name   | 成员名                                                     |\n\n**附7 部门控件（control参数为Contact，且value参数为departments）**\n\n```\n{    \"departments\": [        {            \"openapi_id\": \"2\",            \"name\": \"销售部\",        },        {            \"openapi_id\": \"3\",            \"name\": \"生产部\",        }    ]}\n```\n\n| 参数         | 说明                                                       |\n| ------------ | ---------------------------------------------------------- |\n| departments  | 部门内容，即申请人在此控件选择的部门，多选模式下可能有多个 |\n| └ openapi_id | 部门id                                                     |\n| └ name       | 部门名                                                     |\n\n**附8 说明文字控件（control参数为Tips）**\n此控件不显示在审批详情中，故value为空\n\n**附9 附件控件（control参数为File）**\n\n```\n{    \"files\": [        {            \"file_id\": \"WWCISP_v2z8qZENw2qwSiNroVKykbxxMXvmI1lELzG-fo25Y9n1duozezKEu6zSIvOHPCd9_8s934AJncRz5f9G4E_nCQonUHLdiAnCLjfZQQwVaiG7krKzyGB1MpYa9ZVkk0gQ7P8HvO_SOdwzLwpyUZ3Tm2ApyoO_78nTM-iEkf_TILqXuYxKd7ByYL34wMA9Czf6Iy151tHbcYNvbNZZHTnL4UMQdohJ_MPYA2Wz00IebZb3_UuIk5MdJSH_IKlZn9Ms5\"        },        {            \"file_id\": \"WWCISP_gZ3BMg5hwI1Adi16NwzJgpi9zp6QQjMdYcuemVWBeHnmMK3QJOYiIIkHvRIh0ysZcAo6gJp069o5tx7qxVzin1Q9LKswff624E1qCCmt088ISBVPScoqEiG4YTI_Kltrqn7b0wvMTudd9lIE3ywgHatPRWKxsHNsSxEY_FuaFWlGHzxcYKNq_LIfVBXZGji-C5bXp23MwpTcCXYfWPfSEpEeXW5c5sQscY_MeW5uc0gITpeFKFXARXmKC62_u7Ln\"        }    ]}\n```\n\n| 参数      | 说明                                                         |\n| --------- | ------------------------------------------------------------ |\n| files     | 文件内容，即申请人在此控件上传的文件内容，可能有多个         |\n| └ file_id | 文件的media_id，具体使用请参考：[文档-获取临时素材](https://work.weixin.qq.com/api/doc#90000/90135/90254) |\n\n**附10 明细控件（control参数为Table）**\n\n```\n{    \"children\": [        {            \"list\": [                {                    \"control\": \"Text\",                    \"id\": \"Text-15111111111\",                    \"title\": [                        {                            \"text\": \"明细内文本控件\",                            \"lang\": \"zh_CN\"                        }                    ],                    \"value\": {                        \"text\": \"明细文本\"                    }                }            ]        }    ]}\n```\n\n| 参数     | 说明                                                         |\n| -------- | ------------------------------------------------------------ |\n| children | 明细内容，一个明细控件可能包含多个子明细                     |\n| └ list   | 子明细列表，包含了申请人在子明细的所有子控件中填写的内容，子控件的数据接口同一般控件 |\n\n**附11 时长组件（control参数为DateRange）**\n\n```\n{    \"date_range\": {        \"type\": \"halfday\",        \"new_begin\": 1570550400,        \"new_end\": 1570593600,        \"new_duration\": 86400    }}\n```\n\n| 参数           | 说明                                       |\n| -------------- | ------------------------------------------ |\n| date_range     | 时长组件                                   |\n| └ type         | 时间展示类型：halfday-日期；hour-日期+时间 |\n| └ new_begin    | 开始时间,unix时间戳                        |\n| └ new_end      | 结束时间，unix时间戳                       |\n| └ new_duration | 时长范围， 单位秒                          |\n\n**附12 位置控件（control参数为Location）**\n\n```\n{    \"location\": {        \"latitude\": \"30.547239\",        \"longitude\": \"104.063291\",        \"title\": \"腾讯科技(成都)有限公司(腾讯成都大厦)\",        \"address\": \"四川省成都市武侯区天府三街198号腾讯成都大厦A座\",        \"time\": 1605690460    }}\n```\n\n| 参数      | 说明                |\n| --------- | ------------------- |\n| latitude  | 纬度，精确到6位小数 |\n| longitude | 经度，精确到6位小数 |\n| title     | 地点标题            |\n| address   | 地点详情地址        |\n| time      | 选择地点的时间      |\n\n**附13 公式控件（control参数为Formula）**\n\n```\n{   \"formula\": {        \"value\": \"5.0\"    }}\n```\n\n| 参数  | 说明     |\n| ----- | -------- |\n| value | 公式的值 |\n\n**附14 学生控件（control参数为SchoolContact，且value参数为students）**\n\n```\n{    \"students\": [        {            \"name\": \"Jackie\"        },        {            \"name\": \"Tom\"        }    ]}\n```\n\n| 参数     | 说明                                                        |\n| -------- | ----------------------------------------------------------- |\n| students | 学生内容，即申请人在此控件选择的 学生，多选模式下可能有多个 |\n| └ name   | 学生名                                                      |\n\n**附15 班级控件（control参数为SchoolContact，且value参数为classes）**\n\n```\n{    \"classes\": [        {            \"name\": \"1班\",        },        {            \"name\": \"2班\",        }    ]}\n```\n\n| 参数    | 说明                                                       |\n| ------- | ---------------------------------------------------------- |\n| classes | 班级内容，即申请人在此控件选择的班级，多选模式下可能有多个 |\n| └ name  | 班级名                                                     |\n\n## **附16 文档控件（control参数为Doc）**\n\n```json\n{\n    \"docs\": [\n        {\n            \"docid\": \"xxx_j\"\n        }\n    ]\n}\n```\n\n| 参数    | 说明                                                         |\n| ------- | ------------------------------------------------------------ |\n| docs    | 文档内容                                                     |\n| └ docid | 文档的docid，可通过[导出汇报文档](https://developer.work.weixin.qq.com/document/path/93394#41294) 接口导出文档内容 |\n\n## **附17 微盘附件控件（control参数为WedriveFile）**\n\n```json\n{\n    \"wedrive_files\": [\n        {\n            \"fileid\": \"xxxx\"\n        }\n    ]\n}\n```\n\n| 参数          | 说明                                                         |\n| ------------- | ------------------------------------------------------------ |\n| wedrive_files | 微盘文件内容                                                 |\n| └ file_id     | 微盘的file_id，可通过[微盘下载文件](https://developer.work.weixin.qq.com/document/path/93394#26913/下载文件) 接口下载文件 |\n\n**错误说明**：\n\n| 错误码 | 说明                   |\n| :----- | :--------------------- |\n| 301065 | 无汇报应用数据拉取权限 |\n| 301066 | 请求参数错误           |\n| 301067 | 接口内部失败           |\n\n\n文档ID: 25845\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93394\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "journaluuid",
+        "type": "string",
+        "required": false,
+        "description": "不多于256字节"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/journal/get_stat_list",
+    "method": "POST",
+    "summary": "获取汇报统计数据",
+    "description": "企业可通过access_token调用本接口，根据汇报表单id查询企业微信“汇报应用”的汇报统计汇总信息。该接口只能拉取到已经汇总的统计数据，对于尚未完成汇总的周期不会返回。\n\n**错误说明**：\n\n| 错误码 | 说明                   |\n| :----- | :--------------------- |\n| 301065 | 无汇报应用数据拉取权限 |\n| 301066 | 请求参数错误           |\n| 301067 | 接口内部失败           |\n\n\n文档ID: 25846\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93395\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "endtime",
+        "type": "integer",
+        "required": false,
+        "description": "结束时间，时间区间最大长度为一年"
+      },
+      {
+        "name": "template_id",
+        "type": "string",
+        "required": false,
+        "description": "汇报表单id,不多于256字节"
+      },
+      {
+        "name": "starttime",
+        "type": "integer",
+        "required": false,
+        "description": "开始时间"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/meetingroom/add",
+    "method": "POST",
+    "summary": "会议室管理-添加会议室",
+    "description": "\n文档ID: 22512\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/92793\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93619\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "coordinate",
+        "type": "object",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "city",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在城市"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "description": "会议室名称，最多30个字符"
+      },
+      {
+        "name": "equipment",
+        "type": "array",
+        "required": false,
+        "description": "会议室支持的设备列表,参数详细含义见附录"
+      },
+      {
+        "name": "floor",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在楼层"
+      },
+      {
+        "name": "building",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在楼宇"
+      },
+      {
+        "name": "capacity",
+        "type": "integer",
+        "required": true,
+        "description": "会议室所能容纳的人数"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/meetingroom/list",
+    "method": "POST",
+    "summary": "会议室管理-查询会议室",
+    "description": "企业可通过此接口查询满足条件的会议室。如果需要使用某个位置信息进行查询，则需要保证其上一级的位置信息已填写，即如需使用楼宇进行过滤，则必须同时填写城市字段。\n\n权限说明:\n调用相关接口有如下的权限要求：\n企业需要使用“会议室”secret所获取的accesstoken来调用（accesstoken如何获取？）。\n暂不支持第三方调用\n\n文档ID: 22512\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/92793\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93619\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "city",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在城市"
+      },
+      {
+        "name": "equipment",
+        "type": "array",
+        "required": false,
+        "description": "会议室支持的设备列表,参数详细含义见附录"
+      },
+      {
+        "name": "floor",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在楼层"
+      },
+      {
+        "name": "building",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在楼宇"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/meetingroom/edit",
+    "method": "POST",
+    "summary": "会议室管理-编辑会议室",
+    "description": "企业可通过此接口编辑相关会议室的基本信息。如果需要修改位置信息，请同时输入城市，楼宇和楼层三个参数，已经生成的建筑，暂不支持修改经纬度。\n\n权限说明:\n调用相关接口有如下的权限要求：\n\n企业需要使用“会议室”secret所获取的accesstoken来调用（accesstoken如何获取？）。\n暂不支持第三方调用\n\n文档ID: 22512\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/92793\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93619\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "meetingroom_id",
+        "type": "integer",
+        "required": true,
+        "description": "会议室的id"
+      },
+      {
+        "name": "coordinate",
+        "type": "object",
+        "required": false,
+        "description": ""
+      },
+      {
+        "name": "city",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在城市"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "description": "会议室名称，最多30个字符"
+      },
+      {
+        "name": "equipment",
+        "type": "array",
+        "required": false,
+        "description": "会议室支持的设备列表,参数详细含义见附录"
+      },
+      {
+        "name": "floor",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在楼层"
+      },
+      {
+        "name": "building",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在楼宇"
+      },
+      {
+        "name": "capacity",
+        "type": "integer",
+        "required": false,
+        "description": "会议室所能容纳的人数"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/meetingroom/del",
+    "method": "POST",
+    "summary": "会议室管理-删除会议室",
+    "description": "企业可通过此接口删除指定的会议室。\n\n文档ID: 22512\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/92793\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93619\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "meetingroom_id",
+        "type": "integer",
+        "required": true,
+        "description": "会议室的id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/meetingroom/get_booking_info",
+    "method": "POST",
+    "summary": "会议室预定管理 查询会议室的预定信息",
+    "description": "企业可通过此接口查询相关会议室在指定时间段的预定情况，如是否已被预定，预定者的userid等信息，不支持跨天查询。\n\n如果需要根据位置信息查询，则需要保证其上一级的位置信息已填写，即如需使用楼宇进行过滤，则必须同时填写城市字段。\n\n\n文档ID: 22517\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/92794\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93620\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "start_time",
+        "type": "integer",
+        "required": false,
+        "description": "查询预定的起始时间，默认为当前时间"
+      },
+      {
+        "name": "meetingroom_id",
+        "type": "integer",
+        "required": false,
+        "description": "会议室id"
+      },
+      {
+        "name": "city",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在城市"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": false,
+        "description": "查询预定的结束时间， 默认为明日0时"
+      },
+      {
+        "name": "floor",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在楼层"
+      },
+      {
+        "name": "building",
+        "type": "string",
+        "required": false,
+        "description": "会议室所在楼宇"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/meetingroom/book",
+    "method": "POST",
+    "summary": "会议室预定管理 预定会议室",
+    "description": "企业可通过此接口预定会议室并自动关联日程。\n开始和结束时间需要在每天的8:00~23:00之间，最小预定时间为30分钟；\n预定时间和结束时间会自动按30分钟取整，即如果传入的开始和结束时间戳分别对应时间为15:15和15:45，则预定时会自动取整为15:00和16:00；\n此API仅可预定无需审批的会议室；\n\n文档ID: 22517\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/92794\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93620\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "start_time",
+        "type": "integer",
+        "required": true,
+        "description": "预定开始时间"
+      },
+      {
+        "name": "meetingroom_id",
+        "type": "integer",
+        "required": true,
+        "description": "会议室id"
+      },
+      {
+        "name": "subject",
+        "type": "string",
+        "required": false,
+        "description": "会议主题"
+      },
+      {
+        "name": "attendees",
+        "type": "array",
+        "required": false,
+        "description": "参与人的userid列表"
+      },
+      {
+        "name": "end_time",
+        "type": "integer",
+        "required": true,
+        "description": "预定结束时间"
+      },
+      {
+        "name": "booker",
+        "type": "string",
+        "required": true,
+        "description": "预定人的userid"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/meetingroom/cancel_book",
+    "method": "POST",
+    "summary": "会议室预定管理 取消预定会议室",
+    "description": "企业可通过此接口取消会议室的预定\n文档ID: 22517\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/92794\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93620\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "keep_schedule",
+        "type": "integer",
+        "required": false,
+        "description": "是否保留日程，0-同步删除 1-保留"
+      },
+      {
+        "name": "meeting_id",
+        "type": "string",
+        "required": true,
+        "description": "会议的id"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/meetingroom/get_booking_info_by_meeting_id",
+    "method": "POST",
+    "summary": "会议室预定管理 根据会议ID查询会议室的预定信息",
+    "description": "企业可通过此接口按照会议ID查询相关会议室的预定情况\n\n企业需要使用“会议室”secret所获取的accesstoken来调用（accesstoken如何获取？）。\n暂不支持第三方调用",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "meetingroom_id",
+        "type": "integer",
+        "required": true,
+        "description": "会议室id"
+      },
+      {
+        "name": "meeting_id",
+        "type": "string",
+        "required": true,
+        "description": "会议的id"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/oa/calendar/add",
+    "method": "POST",
+    "summary": "日历接口 创建日历",
+    "description": "该接口用于通过应用在企业内创建一个日历。\n注: 企业微信需要更新到3.0.2及以上版本\n\n文档ID: 26902\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93647\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93702\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "calendar",
+        "type": "object",
+        "required": true,
+        "description": "日历信息"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": false,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/calendar/update",
+    "method": "POST",
+    "summary": "日历接口 更新日历",
+    "description": "该接口用于修改指定日历的信息。\n\n注意，更新操作是覆盖式，而不是增量式\n企业微信需要更新到3.0.2及以上版本\n\n注意, 不可更新组织者。\n\n文档ID: 26902\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93647\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93702\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "skip_public_range",
+        "type": "integer",
+        "required": false,
+        "description": "是否不更新可订阅范围。0-否；1-是。默认会为0，会更新可订阅范围"
+      },
+      {
+        "name": "calendar",
+        "type": "object",
+        "required": true,
+        "description": "日历信息"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/calendar/get",
+    "method": "POST",
+    "summary": "日历接口 获取日历详情",
+    "description": "该接口用于获取应用在企业内创建的日历信息。\n\n注: 企业微信需要更新到3.0.2及以上版本\n文档ID: 26902\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93647\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93702\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cal_id_list",
+        "type": "array",
+        "required": true,
+        "description": "日历ID列表，调用创建日历接口后获得。一次最多可获取1000条"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/calendar/del",
+    "method": "POST",
+    "summary": "日历接口 删除日历",
+    "description": "该接口用于删除指定日历。\n\n注: 企业微信需要更新到3.0.2及以上版本文档ID: 26902\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93647\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93702\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "cal_id",
+        "type": "string",
+        "required": true,
+        "description": "日历ID"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/schedule/add_attendees",
+    "method": "POST",
+    "summary": "新增日程参与者",
+    "description": "该接口用于在日历中更新指定的日程参与者列表\n\n注意，该接口是增量式\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "调用接口凭证",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "schedule_id",
+        "type": "string",
+        "required": true,
+        "description": "日程ID。创建日程时返回的ID"
+      },
+      {
+        "name": "attendees",
+        "type": "array",
+        "required": false,
+        "description": "日程参与者列表。累计最多支持300人"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/oa/schedule/del_attendees",
+    "method": "POST",
+    "summary": "删除日程参与者",
+    "description": "该接口用于在日历中更新指定的日程参与者列表\n\n注意，该接口是增量式\n\n",
+    "tags": [],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": false,
+        "description": "",
+        "example": "ACCESS_TOKEN"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "schedule_id",
+        "type": "string",
+        "required": true,
+        "description": "日程ID。创建日程时返回的ID"
+      },
+      {
+        "name": "attendees",
+        "type": "array",
+        "required": false,
+        "description": "日程参与者列表。最多支持300人"
+      }
+    ],
+    "need_auth": false
+  },
+  {
+    "path": "/cgi-bin/oa/schedule/get_by_calendar",
+    "method": "POST",
+    "summary": "日程接口 获取日历下的日程列表",
+    "description": "该接口用于获取指定的日历下的日程列表。\n仅可获取应用自己创建的日历下的日程。\n\n\n\n当日程较多时，需要使用参数是**offset**及**limit** 分页获取，注意offset是**以0为起点**，这里以图例简单说明：\n![page_size/page_index图示说明](https://p.qpic.cn/pic_wework/23479275/c4c278d43a5f745881cf2b83b6c955e1a7f0091d48fb0822/0)当获取到的 **schedule_list** 是空的时候，表示offset已经过大，此时应终止获取。若有新增日程，可在此基础上继续增量获取。",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "offset",
+        "type": "integer",
+        "required": false,
+        "description": "分页，偏移量, 默认为0"
+      },
+      {
+        "name": "cal_id",
+        "type": "string",
+        "required": true,
+        "description": "日历ID"
+      },
+      {
+        "name": "limit",
+        "type": "integer",
+        "required": false,
+        "description": "分页，预期请求的数据量，默认为500，取值范围 1 ~ 1000"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/schedule/get",
+    "method": "POST",
+    "summary": "日程接口 获取日程详情",
+    "description": "\n注意，被取消的日程也可以拉取详情，调用者需要检查 status\n\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "schedule_id_list",
+        "type": "array",
+        "required": false,
+        "description": "日程ID列表。一次最多拉取1000条"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/schedule/del",
+    "method": "POST",
+    "summary": "日程接口 取消日程",
+    "description": "\n文档ID: 26903\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93648\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93703\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "schedule_id",
+        "type": "string",
+        "required": true,
+        "description": "日程ID"
+      },
+      {
+        "name": "op_mode",
+        "type": "integer",
+        "required": false,
+        "description": "操作模式。是重复日程时有效。 0-默认删除所有日程； 1-仅删除此日程； 2-删除本次及后续日程 详见重复日程的不同操作模式"
+      },
+      {
+        "name": "op_start_time",
+        "type": "integer",
+        "required": false,
+        "description": "操作起始时间。仅当操作模式是1或2时有效。该时间必须是重复日程的某一次开始时间"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/schedule/add",
+    "method": "POST",
+    "summary": "日程接口 创建日程",
+    "description": "该接口用于在日历中创建一个日程。\n\n关于自定义重复的说明：\nis_custom_repeat 如果为0，那么系统会根据 start_time 和 repeat_type 来自动计算下一次重复的时间，例如：\n\nstart_time 为本周周三8点整，repeat_type 为每周重复，那么每周三8点整重复；\nstart_time 为本月3号10点整，repeat_type 为每月重复，那么每月3号10点整重复；\n\n如果 is_custom_repeat 指定为1，那么可以配合 repeat_day_of_week 或 repeat_day_of_month 特别指定周几或几号重复，且可以使用 repeat_interval 指定重复间隔\n\n文档ID: 26903\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93648\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93703\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "schedule",
+        "type": "object",
+        "required": true,
+        "description": "日程信息"
+      },
+      {
+        "name": "agentid",
+        "type": "integer",
+        "required": true,
+        "description": "授权方安装的应用agentid。仅旧的第三方多应用套件需要填此参数"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/schedule/update",
+    "method": "POST",
+    "summary": "日程接口更新日程",
+    "description": "该接口用于在日历中更新指定的日程。\n\n注意，更新操作是覆盖式，而不是增量式\n不可更新组织者和日程所属日历ID\n\n关于自定义重复的说明：\nis_custom_repeat 如果为0，那么系统会根据 start_time 和 repeat_type 来自动计算下一次重复的时间，例如：\n\nstart_time 为本周周三8点整，repeat_type 为每周重复，那么每周三8点整重复；\nstart_time 为本月3号10点整，repeat_type 为每月重复，那么每月3号10点整重复；\n\n如果 is_custom_repeat 指定为1，那么可以配合 repeat_day_of_week 或 repeat_day_of_month 特别指定周几或几号重复，且可以使用 repeat_interval 指定重复间隔\n\n文档ID: 26903\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90000/90135/93648\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/93703\n",
+    "tags": [
+      "服务端API",
+      "企业内部开发",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "skip_attendees ",
+        "type": "integer",
+        "required": false,
+        "description": "是否不更新参与人。0-否；1-是。默认为0"
+      },
+      {
+        "name": "op_mode",
+        "type": "integer",
+        "required": false,
+        "description": "操作模式。是重复日程时有效。 0-默认全部修改； 1-仅修改此日程； 2-修改将来的所有日程 详见重复日程的不同操作模式"
+      },
+      {
+        "name": "op_start_time",
+        "type": "integer",
+        "required": false,
+        "description": "操作起始时间。仅当操作模式是1或2时有效。该时间必须是重复日程的某一次开始时间 例如：假如日程开始时间start_time为1661990950（2022-09-01 08:09:10），且重复类型是每周，那么op_start_time可以是：1661990950（2022-09-01 08:09:10）、1662595750（2022-09-08 08:09:10）、1663200550（2022-09-15 08:09:10）......"
+      },
+      {
+        "name": "schedule",
+        "type": "object",
+        "required": true,
+        "description": "日程信息"
+      }
+    ],
+    "need_auth": true
+  },
+  {
+    "path": "/cgi-bin/oa/approval/copytemplate",
+    "method": "POST",
+    "summary": "复制/更新模板到企业",
+    "description": "第三方应用开发者可通过安装在企业的第三方应用的AccessToken调用此接口，将服务商后台创建并审核通过的审批模板，复制或更新到指定企业以便以在不同企业使用相同的审批模板进行其他接口操作。\n\n当企业之前未有此服务商模板时，将执行“复制”操作，即将服务商模板复制到企业审批应用中；当企业已有此服务商模板时，将执行“更新”操作，即将服务商模板的最新版本更新到企业审批应用中，覆盖旧版本。更新时，企业设为条件审批的控件若被删除，条件审批流程可能失效。\n\n接口调用频率限制为600次/分钟。\n\n**企业内表现：**\n调用接口后，在企业管理后台将出现“第三方模板”分类，分类下将显示服务商复制到企业的模板。\n企业可查看审批申请记录、查看（不可编辑）表单控件、设置审批规则。企业设置的审批规则，仅在服务商调用“提交审批申请”接口，且使用“复用管理后台流程”模式时生效。\n\n------\n\n### **错误说明**\n\n| 错误码 | 说明                                 |\n| ------ | ------------------------------------ |\n| 301025 | 参数错误，请求template_id非法        |\n| 301026 | 通用错误码，拉取审批模板内部接口失败 |\n\n\n文档ID: 20899\n 原文档地址：\nhttps://open.work.weixin.qq.com/api/doc/90001/90143/92630\n",
+    "tags": [
+      "服务端API",
+      "第三方应用开发"
+    ],
+    "deprecated": false,
+    "parameters": [
+      {
+        "name": "access_token",
+        "in": "query",
+        "required": true,
+        "description": "调用接口凭证。必须使用第三方应用accesstoken获取，获取方式参考：文档-获取access_token （accesstoken决定了此服务商模板复制/更新的目标企业，请务必保证准确）",
+        "example": "{{accesstoken}}"
+      }
+    ],
+    "body_params": [
+      {
+        "name": "open_template_id",
+        "type": "string",
+        "required": false,
+        "description": ""
+      }
+    ],
+    "need_auth": true
+  }
+]
