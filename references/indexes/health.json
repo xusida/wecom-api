@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/health/get_health_report_stat","m":"POST","s":"获取健康上报使用统计"},{"p":"/cgi-bin/health/get_report_jobids","m":"POST","s":"获取健康上报任务ID列表"},{"p":"/cgi-bin/health/get_report_job_info","m":"POST","s":"获取健康上报任务详情"},{"p":"/cgi-bin/health/get_report_answer","m":"POST","s":"获取用户填写答案"}]

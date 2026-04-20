@@ -48,8 +48,11 @@ def save_token(access_token, expires_in):
         'expires_at': time.time() + expires_in,
         'expires_in': expires_in
     }
-    with open(TOKEN_CACHE_PATH, 'w') as f:
-        json.dump(cache, f)
+    try:
+        with open(TOKEN_CACHE_PATH, 'w') as f:
+            json.dump(cache, f)
+    except (PermissionError, OSError) as e:
+        pass
 
 def fetch_new_token():
     config = load_config()
@@ -98,7 +101,8 @@ def call_api(path, method="GET", query_params=None, body=None):
     
     setup_proxy()
     
-    url = f"{API_BASE_URL}{path}?access_token={token}"
+    separator = "&" if "?" in path else "?"
+    url = f"{API_BASE_URL}{path}{separator}access_token={token}"
     
     if query_params:
         for key, value in query_params.items():

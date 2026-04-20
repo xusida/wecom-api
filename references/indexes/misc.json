@@ -1,0 +1,1 @@
+[{"p":"/","m":"GET","s":"概述-验证URL有效性"},{"p":"/","m":"POST","s":"概述-使用接收消息"},{"p":"/cgi-bin/getcallbackip","m":"GET","s":"概述-获取企业微信服务器的ip段"},{"p":"/cgi-bin/gettoken","m":"GET","s":"获取access_token"},{"p":"/cgi-bin/get_api_domain_ip","m":"GET","s":" 获取企业微信API域名IP段 "},{"p":"/service/receive","m":"POST","s":"异步任务回调通知"},{"p":"/suite/receive","m":"POST","s":"推送打印任务"}]

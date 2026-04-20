@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/export/simple_user","m":"POST","s":"导出成员"},{"p":"/cgi-bin/export/user","m":"POST","s":"导出成员详情"},{"p":"/cgi-bin/export/department","m":"POST","s":"导出部门"},{"p":"/cgi-bin/export/taguser","m":"POST","s":"导出标签成员"},{"p":"/cgi-bin/export/get_result","m":"GET","s":"获取导出结果"}]

@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/corp/get_join_qrcode","m":"GET","s":"获取加入企业二维码"},{"p":"/cgi-bin/corp/getopenapprovaldata","m":"POST","s":"审批流程引擎"},{"p":"/cgi-bin/corp/getapprovaldata","m":"POST","s":"获取审批数据（旧）"},{"p":"/cgi-bin/corp/get_openid_migration","m":"POST","s":"5.2 代开发应用查询迁移状态"}]

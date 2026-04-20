@@ -1,0 +1,625 @@
+[
+  {
+    "name": "external_contact",
+    "count": 90,
+    "keywords": [
+      "获取客户朋友圈企业发表的列表",
+      "获取规则组详情",
+      "add_moment_task",
+      "update_join_way",
+      "编辑企业客户标签",
+      "moment_strategy",
+      "get_new_external_userid",
+      "get_contact_way",
+      "查询客户接替状态",
+      "获取「联系客户统计」数据"
+    ]
+  },
+  {
+    "name": "school",
+    "count": 36,
+    "keywords": [
+      "create_student",
+      "批量更新家长",
+      "get_living_info",
+      "获取订单详情",
+      "create_parent",
+      "get_watch_stat_v2",
+      "获取家校访问用户身份",
+      "批量删除学生",
+      "get_teacher_customize_health_info",
+      "batch_create_parent"
+    ]
+  },
+  {
+    "name": "oa",
+    "count": 34,
+    "keywords": [
+      "日历接口 删除日历",
+      "export_doc",
+      "vacation",
+      "gettemplatedetail",
+      "获取审批申请详情",
+      "journal",
+      "get_record_detail",
+      "日程接口 取消日程",
+      "get_booking_info",
+      "删除会议室"
+    ]
+  },
+  {
+    "name": "service",
+    "count": 29,
+    "keywords": [
+      "getuserdetail3rd",
+      "获取订单列表",
+      "get_corp_token",
+      "获取订单详情",
+      "获取服务商凭证",
+      "获取企业凭证",
+      "获取注册码",
+      "获取访问用户敏感信息",
+      "corpid的转换",
+      "5.1 代开发应用设置迁移完成"
+    ]
+  },
+  {
+    "name": "kf",
+    "count": 28,
+    "keywords": [
+      "发送消息",
+      "upgrade_service",
+      "customer",
+      "list_intent",
+      "get_servicer_statistic",
+      "获取「客户数据统计」企业汇总数据",
+      "add_intent",
+      "batchget",
+      "add_contact_way",
+      "service_state"
+    ]
+  },
+  {
+    "name": "wedrive",
+    "count": 27,
+    "keywords": [
+      "space_acl_add",
+      "获取盘容量信息",
+      "file_info",
+      "文件管理 获取文件列表",
+      "space_dismiss",
+      "文件管理 上传文件",
+      "file_list",
+      "file_rename",
+      "文件管理 移动文件",
+      "文件权限 获取分享链接"
+    ]
+  },
+  {
+    "name": "report",
+    "count": 24,
+    "keywords": [
+      "修改事件类别",
+      "获取网格列表",
+      "update_cata",
+      "获取场所码列表",
+      "get_grid_info",
+      "list",
+      "获取场所码上报问卷",
+      "get_corp_status",
+      "get_order_list",
+      "get_site_report_info"
+    ]
+  },
+  {
+    "name": "openhw",
+    "count": 20,
+    "keywords": [
+      "report_temperature_data",
+      "device",
+      "report_printer_job_status",
+      "report_checkin_data",
+      "get_device_token",
+      "上报门禁通行记录",
+      "report_remote_open_result",
+      "report_access_data",
+      "获取设备调用凭证",
+      "get_userinfo_by_ids"
+    ]
+  },
+  {
+    "name": "exmail",
+    "count": 19,
+    "keywords": [
+      "compose_send",
+      "更新业务邮箱",
+      "创建业务邮箱",
+      "exmail",
+      "get_newcount",
+      "mail",
+      "模糊搜索业务邮箱",
+      "查询应用邮箱帐号",
+      "useroption",
+      "search"
+    ]
+  },
+  {
+    "name": "user",
+    "count": 19,
+    "keywords": [
+      "list_id",
+      "企业内部开发",
+      "check_member_auth",
+      "获取选人ticket对应的用户",
+      "list",
+      "删除成员",
+      "user",
+      "convert_to_openid",
+      "手机号获取userid",
+      " 邮箱获取userid "
+    ]
+  },
+  {
+    "name": "license",
+    "count": 19,
+    "keywords": [
+      "获取订单列表",
+      "获取订单详情",
+      "民生减免条件查询",
+      "create_new_order",
+      "list_order_account",
+      "获取企业的帐号列表",
+      "create_renew_order_job",
+      "查询企业的许可自动激活状态",
+      "list_order",
+      "get_active_info_by_code"
+    ]
+  },
+  {
+    "name": "corpgroup",
+    "count": 16,
+    "keywords": [
+      "list_ids",
+      "获取应用共享信息",
+      "更新对接规则",
+      "获取企业上下游通讯录分组下的企业详情列表",
+      "getresult",
+      "删除对接规则",
+      "gettoken",
+      "get_chain_group",
+      "rule",
+      "get_rule_info"
+    ]
+  },
+  {
+    "name": "wedoc",
+    "count": 14,
+    "keywords": [
+      "get_doc_base_info",
+      "modify_collect",
+      "wedoc",
+      "create_collect",
+      "del_doc",
+      "rename_doc",
+      "mod_doc_member",
+      "编辑收集表",
+      "修改文档通知范围及权限",
+      "读取收集表答案"
+    ]
+  },
+  {
+    "name": "checkin",
+    "count": 9,
+    "keywords": [
+      "getcheckinoption",
+      "获取打卡记录数据",
+      "getcheckin_daydata",
+      "获取打卡日报数据",
+      "getcheckin_monthdata",
+      "获取员工打卡规则",
+      "getcorpcheckinoption",
+      "录入打卡人员人脸信息",
+      "setcheckinschedulist",
+      "为打卡人员排班"
+    ]
+  },
+  {
+    "name": "living",
+    "count": 9,
+    "keywords": [
+      "get_living_info",
+      "获取跳转小程序商城的直播观众信息",
+      "修改预约直播",
+      "cancel",
+      "获取直播观看明细",
+      "获取成员直播ID列表",
+      "取消预约直播",
+      "创建预约直播",
+      "get_living_share_info",
+      "create"
+    ]
+  },
+  {
+    "name": "devicedata",
+    "count": 8,
+    "keywords": [
+      "add_accesscontrol_rule",
+      "获取温度检测原始数据",
+      "get_accesscontrol_data",
+      "修改门禁通行规则",
+      "get_accesscontrol_rule",
+      "获取硬件授权结果",
+      "读取门禁通行规则",
+      "del_accesscontrol_rule",
+      "get_checkin_data",
+      "mod_accesscontrol_rule"
+    ]
+  },
+  {
+    "name": "misc",
+    "count": 7,
+    "keywords": [
+      "使用接收消息",
+      "gettoken",
+      "get_api_domain_ip",
+      "异步任务回调通知",
+      "suite",
+      "概述",
+      "receive",
+      " 获取企业微信API域名IP段 ",
+      "推送打印任务",
+      "获取access_token"
+    ]
+  },
+  {
+    "name": "agent",
+    "count": 7,
+    "keywords": [
+      "设置授权应用可见范围",
+      "set_workbench_data",
+      "set",
+      "获取指定的应用详情",
+      "设置工作台自定义展示",
+      "设置应用在用户工作台展示的数据",
+      "set_scope",
+      "设置应用",
+      "get_workbench_template",
+      "get"
+    ]
+  },
+  {
+    "name": "media",
+    "count": 7,
+    "keywords": [
+      "media",
+      "get_upload_by_url_result",
+      "uploadimg",
+      "upload",
+      "查询异步任务结果",
+      "upload_by_url",
+      "上传附件资源",
+      "获取临时素材",
+      "上传图片",
+      "get"
+    ]
+  },
+  {
+    "name": "batch",
+    "count": 7,
+    "keywords": [
+      "replaceuser",
+      "replaceparty",
+      "syncuser",
+      "userid_to_openuserid",
+      "openuserid_to_userid",
+      "getresult",
+      "invite",
+      "邀请成员",
+      "userid转换",
+      "全量覆盖部门"
+    ]
+  },
+  {
+    "name": "tag",
+    "count": 7,
+    "keywords": [
+      "addtagusers",
+      "增加标签成员",
+      "tag",
+      "获取标签列表",
+      "删除标签",
+      "获取标签成员",
+      "创建标签",
+      "update",
+      "deltagusers",
+      "get"
+    ]
+  },
+  {
+    "name": "department",
+    "count": 6,
+    "keywords": [
+      "获取单个部门详情",
+      "simplelist",
+      "获取子部门ID列表",
+      "更新部门",
+      "create",
+      "update",
+      "删除部门",
+      "get",
+      "delete",
+      "获取部门列表"
+    ]
+  },
+  {
+    "name": "externalpay",
+    "count": 6,
+    "keywords": [
+      "收款商户号管理 查询商户号详情",
+      "externalpay",
+      "收款商户号管理 设置商户号使用范围",
+      "收款商户号管理 新增商户号",
+      "获取对外收款记录",
+      "get_bill_list",
+      "get_payment_info",
+      "set_mch_use_scope",
+      "addmerchant",
+      "getmerchant"
+    ]
+  },
+  {
+    "name": "linkedcorp",
+    "count": 6,
+    "keywords": [
+      "message",
+      "simplelist",
+      "send",
+      "user",
+      "get_perm_list",
+      "发送应用消息",
+      "获取互联企业部门成员详情",
+      "get",
+      "获取互联企业部门成员",
+      "agent"
+    ]
+  },
+  {
+    "name": "export",
+    "count": 5,
+    "keywords": [
+      "simple_user",
+      "taguser",
+      "export",
+      "user",
+      "导出成员",
+      "导出标签成员",
+      "获取导出结果",
+      "get_result",
+      "department",
+      "导出部门"
+    ]
+  },
+  {
+    "name": "msgaudit",
+    "count": 5,
+    "keywords": [
+      "获取会话内容 获取机器人信息",
+      "获取会话同意情况 群聊请求",
+      "get_permit_user_list",
+      "msgaudit",
+      "get_robot_info",
+      "获取会话内容存档内部群信息",
+      "获取会话内容存档开启成员列表",
+      "check_room_agree",
+      "获取会话同意情况 单聊请求",
+      "get"
+    ]
+  },
+  {
+    "name": "meeting",
+    "count": 5,
+    "keywords": [
+      "获取会议详情",
+      "修改预约会议",
+      "cancel",
+      "get_info",
+      "update",
+      "get_user_meetingid",
+      "创建预约会议",
+      "获取成员会议ID列表",
+      "取消预约会议",
+      "create"
+    ]
+  },
+  {
+    "name": "idconvert",
+    "count": 4,
+    "keywords": [
+      "idconvert",
+      "unionid_to_external_userid",
+      "external_userid查询pending_id",
+      "unionid转换为第三方external_userid",
+      "external_userid_to_pending_id",
+      "微信客服ID的转换",
+      "external_tagid",
+      "open_kfid",
+      "客户标签ID的转换",
+      "batch"
+    ]
+  },
+  {
+    "name": "health",
+    "count": 4,
+    "keywords": [
+      "获取健康上报任务详情",
+      "获取健康上报使用统计",
+      "获取健康上报任务ID列表",
+      "get_health_report_stat",
+      "get_report_job_info",
+      "health",
+      "get_report_answer",
+      "获取用户填写答案",
+      "get_report_jobids"
+    ]
+  },
+  {
+    "name": "appchat",
+    "count": 4,
+    "keywords": [
+      "appchat",
+      "应用推送消息",
+      "修改群聊会话",
+      "创建群聊会话",
+      "获取群聊会话",
+      "update",
+      "get",
+      "send",
+      "create"
+    ]
+  },
+  {
+    "name": "card",
+    "count": 4,
+    "keywords": [
+      "updatestatusbatch",
+      "批量更新发票状态",
+      "更新发票状态",
+      "getinvoiceinfobatch",
+      "card",
+      "reimburse",
+      "批量查询电子发票",
+      "updateinvoicestatus",
+      "查询电子发票",
+      "invoice"
+    ]
+  },
+  {
+    "name": "corp",
+    "count": 4,
+    "keywords": [
+      "get_openid_migration",
+      "get_join_qrcode",
+      "corp",
+      "getopenapprovaldata",
+      "getapprovaldata",
+      "获取加入企业二维码",
+      "获取审批数据（旧）",
+      "审批流程引擎",
+      "5.2 代开发应用查询迁移状态"
+    ]
+  },
+  {
+    "name": "payment",
+    "count": 4,
+    "keywords": [
+      "发放企业红包",
+      "promotion",
+      "paywwsptrans2pocket",
+      "mmpaymkttransfers",
+      "sendworkwxredpack",
+      "查询付款记录",
+      "查询红包记录",
+      "querywwsptrans2pocket",
+      "queryworkwxredpack",
+      "向员工付款"
+    ]
+  },
+  {
+    "name": "group_welcome",
+    "count": 4,
+    "keywords": [
+      "externalcontact",
+      "添加",
+      "edit",
+      "删除",
+      "add",
+      "编辑",
+      "get",
+      "获取",
+      "del",
+      "group_welcome_template"
+    ]
+  },
+  {
+    "name": "menu",
+    "count": 3,
+    "keywords": [
+      "创建菜单",
+      "获取菜单",
+      "删除菜单",
+      "menu",
+      "get",
+      "delete",
+      "create"
+    ]
+  },
+  {
+    "name": "message",
+    "count": 3,
+    "keywords": [
+      "message",
+      "update_template_card",
+      "recall",
+      "更新模版卡片消息",
+      "撤回应用消息",
+      "发送应用消息",
+      "send"
+    ]
+  },
+  {
+    "name": "pstncc",
+    "count": 2,
+    "keywords": [
+      "getstates",
+      "pstncc",
+      "发起语音电话",
+      "获取接听状态",
+      "call"
+    ]
+  },
+  {
+    "name": "dial",
+    "count": 1,
+    "keywords": [
+      "获取公费电话拨打记录",
+      "get_dial_record",
+      "dial"
+    ]
+  },
+  {
+    "name": "hardware",
+    "count": 1,
+    "keywords": [
+      "获取设备打卡数据",
+      "hardware",
+      "get_hardware_checkin_data"
+    ]
+  },
+  {
+    "name": "miniprogram",
+    "count": 1,
+    "keywords": [
+      "transfer_session",
+      "miniprogram",
+      "获取下级/下游企业小程序session"
+    ]
+  },
+  {
+    "name": "sync",
+    "count": 1,
+    "keywords": [
+      "设置通讯录同步完成",
+      "contact_sync_success",
+      "sync"
+    ]
+  },
+  {
+    "name": "auth",
+    "count": 1,
+    "keywords": [
+      "auth",
+      "获取访问用户敏感信息",
+      "getuserdetail"
+    ]
+  }
+]

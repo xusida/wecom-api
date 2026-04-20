@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/meeting/create","m":"POST","s":"创建预约会议"},{"p":"/cgi-bin/meeting/update","m":"POST","s":"修改预约会议"},{"p":"/cgi-bin/meeting/cancel","m":"POST","s":"取消预约会议"},{"p":"/cgi-bin/meeting/get_user_meetingid","m":"POST","s":"获取成员会议ID列表"},{"p":"/cgi-bin/meeting/get_info","m":"POST","s":"获取会议详情"}]

@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/message/send","m":"POST","s":"发送应用消息"},{"p":"/cgi-bin/message/update_template_card","m":"POST","s":"更新模版卡片消息"},{"p":"/cgi-bin/message/recall","m":"POST","s":"撤回应用消息"}]

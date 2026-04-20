@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/tag/create","m":"POST","s":"创建标签"},{"p":"/cgi-bin/tag/update","m":"POST","s":"更新标签名字"},{"p":"/cgi-bin/tag/delete","m":"GET","s":"删除标签"},{"p":"/cgi-bin/tag/get","m":"GET","s":"获取标签成员"},{"p":"/cgi-bin/tag/addtagusers","m":"POST","s":"增加标签成员"},{"p":"/cgi-bin/tag/deltagusers","m":"POST","s":"删除标签成员"},{"p":"/cgi-bin/tag/list","m":"GET","s":"获取标签列表"}]

@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/menu/create","m":"POST","s":"创建菜单"},{"p":"/cgi-bin/menu/get","m":"GET","s":"获取菜单"},{"p":"/cgi-bin/menu/delete","m":"GET","s":"删除菜单"}]

@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/pstncc/call","m":"POST","s":"发起语音电话"},{"p":"/cgi-bin/pstncc/getstates","m":"POST","s":"获取接听状态"}]

@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/idconvert/unionid_to_external_userid","m":"POST","s":"unionid转换为第三方external_userid"},{"p":"/cgi-bin/idconvert/batch/external_userid_to_pending_id","m":"POST","s":"external_userid查询pending_id"},{"p":"/cgi-bin/idconvert/external_tagid","m":"POST","s":"客户标签ID的转换"},{"p":"/cgi-bin/idconvert/open_kfid","m":"POST","s":"微信客服ID的转换"}]

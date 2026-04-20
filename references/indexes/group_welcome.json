@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/externalcontact/group_welcome_template/add","m":"POST","s":"入群欢迎语素材管理-添加"},{"p":"/cgi-bin/externalcontact/group_welcome_template/edit","m":"POST","s":"入群欢迎语素材管理-编辑"},{"p":"/cgi-bin/externalcontact/group_welcome_template/get","m":"POST","s":"入群欢迎语素材管理-获取"},{"p":"/cgi-bin/externalcontact/group_welcome_template/del","m":"POST","s":"入群欢迎语素材管理-删除"}]

@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/department/get","m":"GET","s":"获取单个部门详情"},{"p":"/cgi-bin/department/create","m":"POST","s":"创建部门"},{"p":"/cgi-bin/department/update","m":"POST","s":"更新部门"},{"p":"/cgi-bin/department/delete","m":"GET","s":"删除部门"},{"p":"/cgi-bin/department/list","m":"GET","s":"获取部门列表"},{"p":"/cgi-bin/department/simplelist","m":"GET","s":"获取子部门ID列表"}]

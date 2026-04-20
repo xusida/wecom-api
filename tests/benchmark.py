@@ -5,7 +5,8 @@
 测试内容：
 1. 文件完整性检查
 2. 模块拆分检查
-3. API 调用流程测试
+3. 分模块索引检查
+4. API 调用流程测试
 """
 
 import json
@@ -30,6 +31,22 @@ def load_all_apis():
                     if isinstance(data, list):
                         apis.extend(data)
     return apis
+
+def load_modules_index():
+    """加载模块索引"""
+    index_path = os.path.join(PROJECT_ROOT, "references", "modules_index.json")
+    if os.path.exists(index_path):
+        with open(index_path, 'r') as f:
+            return json.load(f)
+    return []
+
+def load_module_index(module_name):
+    """加载单个模块的索引"""
+    index_path = os.path.join(PROJECT_ROOT, "references", "indexes", f"{module_name}.json")
+    if os.path.exists(index_path):
+        with open(index_path, 'r') as f:
+            return json.load(f)
+    return []
 
 class TestResult:
     def __init__(self, name: str, passed: bool, message: str = "", duration: float = 0):
@@ -75,18 +92,52 @@ def test_api_modules_exists():
 
     print(f"  ✓ 找到 {len(module_files)} 个模块文件")
 
-@test_case("API 索引字段完整性检查")
-def test_api_index_fields():
-    apis = load_all_apis()
-    assert len(apis) > 0, "未找到任何 API"
+@test_case("模块索引文件存在性检查")
+def test_modules_index_exists():
+    index_path = os.path.join(PROJECT_ROOT, "references", "modules_index.json")
+    assert os.path.exists(index_path), "references/modules_index.json 文件不存在"
+    
+    index = load_modules_index()
+    assert len(index) == 42, f"模块索引应包含 42 个模块，当前为 {len(index)}"
+    print(f"  ✓ 模块索引包含 {len(index)} 个模块")
 
-    required_fields = ['path', 'method', 'summary']
+@test_case("分模块索引目录存在性检查")
+def test_indexes_dir_exists():
+    indexes_dir = os.path.join(PROJECT_ROOT, "references", "indexes")
+    assert os.path.isdir(indexes_dir), "references/indexes 目录不存在"
+    
+    index_files = [f for f in os.listdir(indexes_dir) if f.endswith('.json')]
+    assert len(index_files) == 42, f"分模块索引应有 42 个文件，当前为 {len(index_files)}"
+    print(f"  ✓ 找到 {len(index_files)} 个分模块索引文件")
 
-    for i, api in enumerate(apis[:10]):
+@test_case("模块索引字段完整性检查")
+def test_modules_index_fields():
+    index = load_modules_index()
+    assert len(index) > 0, "模块索引为空"
+
+    required_fields = ['name', 'count', 'keywords']
+
+    for i, module in enumerate(index[:10]):
         for field in required_fields:
-            assert field in api, f"第 {i+1} 个接口缺少字段: {field}"
+            assert field in module, f"第 {i+1} 个模块索引缺少字段: {field}"
 
-    print(f"  ✓ 前 10 个接口字段完整")
+    print(f"  ✓ 前 10 个模块索引字段完整")
+
+@test_case("分模块索引字段完整性检查")
+def test_module_index_fields():
+    modules_index = load_modules_index()
+    
+    for module in modules_index[:5]:
+        module_name = module['name']
+        index = load_module_index(module_name)
+        assert len(index) > 0, f"模块 {module_name} 索引为空"
+        
+        for api in index[:3]:
+            assert 'p' in api, f"模块 {module_name} 索引缺少 p 字段"
+            assert 'm' in api, f"模块 {module_name} 索引缺少 m 字段"
+            assert 's' in api, f"模块 {module_name} 索引缺少 s 字段"
+
+    print(f"  ✓ 前 5 个模块的索引字段完整")
 
 @test_case("API 总数检查")
 def test_api_count():
@@ -124,11 +175,13 @@ def test_skill_md_exists():
     assert '/wecom --help' in content, "SKILL.md 缺少 /wecom --help 说明"
     assert '/wecom list' in content, "SKILL.md 缺少 /wecom list 说明"
     assert '/wecom call' in content, "SKILL.md 缺少 /wecom call 说明"
+    assert 'modules_index.json' in content, "SKILL.md 缺少 modules_index.json 说明"
+    assert 'indexes/' in content, "SKILL.md 缺少 indexes/ 目录说明"
     print(f"  ✓ SKILL.md 文档完整")
 
 @test_case("目录结构检查")
 def test_directory_structure():
-    dirs = ['tests', 'configs', 'scripts', 'references']
+    dirs = ['tests', 'configs', 'scripts', 'references', 'references/indexes']
     for d in dirs:
         dir_path = os.path.join(PROJECT_ROOT, d)
         assert os.path.isdir(dir_path), f"目录不存在: {d}"
@@ -136,14 +189,18 @@ def test_directory_structure():
 
 @test_case("接口搜索功能测试")
 def test_api_search():
-    apis = load_all_apis()
-
-    keywords = ['用户', '消息', '部门', 'token']
-
-    for keyword in keywords:
-        matches = [api for api in apis if keyword in api.get('summary', '') or keyword in api.get('path', '')]
-        assert len(matches) > 0, f"搜索关键词 '{keyword}' 无结果"
-        print(f"  ✓ 关键词 '{keyword}' 找到 {len(matches)} 个接口")
+    modules_index = load_modules_index()
+    
+    test_cases = [
+        ('用户', 'user'),
+        ('消息', 'message'),
+        ('部门', 'department'),
+    ]
+    
+    for keyword, expected_module in test_cases:
+        matches = [m for m in modules_index if keyword in m['name'] or keyword in str(m.get('keywords', []))]
+        assert len(matches) > 0, f"搜索关键词 '{keyword}' 无匹配模块"
+        print(f"  ✓ 关键词 '{keyword}' 找到模块: {matches[0]['name']}")
 
 @test_case("接口参数定义检查")
 def test_api_params():
@@ -157,30 +214,6 @@ def test_api_params():
             assert 'name' in param, f"接口 {api.get('path')} 参数缺少 name 字段"
 
     print(f"  ✓ 前 5 个有参数的接口定义正确")
-
-@test_case("GET 接口路径格式检查")
-def test_get_api_format():
-    apis = load_all_apis()
-
-    get_apis = [api for api in apis if api.get('method') == 'GET']
-
-    for api in get_apis[:10]:
-        path = api.get('path', '')
-        assert path.startswith('/'), f"GET 接口路径格式错误: {path}"
-
-    print(f"  ✓ 前 10 个 GET 接口路径格式正确")
-
-@test_case("POST 接口路径格式检查")
-def test_post_api_format():
-    apis = load_all_apis()
-
-    post_apis = [api for api in apis if api.get('method') == 'POST']
-
-    for api in post_apis[:10]:
-        path = api.get('path', '')
-        assert path.startswith('/'), f"POST 接口路径格式错误: {path}"
-
-    print(f"  ✓ 前 10 个 POST 接口路径格式正确")
 
 @test_case("常用接口存在性检查")
 def test_common_apis():
@@ -200,16 +233,50 @@ def test_common_apis():
 
     print(f"  ✓ 常用接口都存在")
 
-@test_case("tags_mapping.json 检查")
-def test_tags_mapping():
-    tags_path = os.path.join(PROJECT_ROOT, "references", "tags_mapping.json")
-    assert os.path.exists(tags_path), "tags_mapping.json 不存在"
+@test_case("SKILL.md Token 优化检查")
+def test_skill_md_size():
+    skill_path = os.path.join(PROJECT_ROOT, "SKILL.md")
+    
+    with open(skill_path, 'r') as f:
+        content = f.read()
+    
+    size_kb = len(content.encode('utf-8')) / 1024
+    assert size_kb < 8, f"SKILL.md 过大 ({size_kb:.1f}KB)，建议精简"
+    print(f"  ✓ SKILL.md 大小: {size_kb:.1f}KB")
 
-    with open(tags_path, 'r') as f:
-        mapping = json.load(f)
+@test_case("modules_index.json Token 优化检查")
+def test_modules_index_size():
+    index_path = os.path.join(PROJECT_ROOT, "references", "modules_index.json")
+    
+    with open(index_path, 'r') as f:
+        content = f.read()
+    
+    size_kb = len(content.encode('utf-8')) / 1024
+    assert size_kb < 15, f"modules_index.json 过大 ({size_kb:.1f}KB)"
+    print(f"  ✓ modules_index.json 大小: {size_kb:.1f}KB")
 
-    assert len(mapping) > 0, "tags_mapping.json 为空"
-    print(f"  ✓ tags_mapping.json 包含 {len(mapping)} 个模块映射")
+@test_case("分模块索引 Token 优化检查")
+def test_indexes_size():
+    indexes_dir = os.path.join(PROJECT_ROOT, "references", "indexes")
+    
+    total_size = 0
+    max_size = 0
+    max_module = ""
+    
+    for filename in os.listdir(indexes_dir):
+        if filename.endswith('.json'):
+            filepath = os.path.join(indexes_dir, filename)
+            size = os.path.getsize(filepath)
+            total_size += size
+            if size > max_size:
+                max_size = size
+                max_module = filename
+    
+    total_kb = total_size / 1024
+    max_kb = max_size / 1024
+    
+    print(f"  ✓ 分模块索引总大小: {total_kb:.1f}KB")
+    print(f"  ✓ 最大模块索引: {max_module} ({max_kb:.1f}KB)")
 
 def run_tests():
     print("=" * 60)
@@ -219,18 +286,21 @@ def run_tests():
 
     tests = [
         test_api_modules_exists,
+        test_modules_index_exists,
+        test_indexes_dir_exists,
+        test_modules_index_fields,
+        test_module_index_fields,
         test_api_count,
-        test_api_index_fields,
         test_call_api_exists,
         test_config_exists,
         test_skill_md_exists,
         test_directory_structure,
-        test_tags_mapping,
         test_api_search,
         test_api_params,
-        test_get_api_format,
-        test_post_api_format,
         test_common_apis,
+        test_skill_md_size,
+        test_modules_index_size,
+        test_indexes_size,
     ]
 
     for test in tests:

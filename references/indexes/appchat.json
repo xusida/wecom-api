@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/appchat/create","m":"POST","s":"创建群聊会话"},{"p":"/cgi-bin/appchat/update","m":"POST","s":"修改群聊会话"},{"p":"/cgi-bin/appchat/get","m":"GET","s":"获取群聊会话"},{"p":"/cgi-bin/appchat/send","m":"POST","s":"应用推送消息"}]

@@ -1,0 +1,1 @@
+[{"p":"/cgi-bin/card/invoice/reimburse/getinvoiceinfo","m":"POST","s":"查询电子发票"},{"p":"/cgi-bin/card/invoice/reimburse/updateinvoicestatus","m":"POST","s":"更新发票状态"},{"p":"/cgi-bin/card/invoice/reimburse/updatestatusbatch","m":"POST","s":"批量更新发票状态"},{"p":"/cgi-bin/card/invoice/reimburse/getinvoiceinfobatch","m":"POST","s":"批量查询电子发票"}]

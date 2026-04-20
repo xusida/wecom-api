@@ -1,0 +1,1 @@
+[{"p":"/mmpaymkttransfers/sendworkwxredpack","m":"POST","s":"发放企业红包"},{"p":"/mmpaymkttransfers/queryworkwxredpack","m":"POST","s":"查询红包记录"},{"p":"/mmpaymkttransfers/promotion/paywwsptrans2pocket","m":"POST","s":"向员工付款"},{"p":"/mmpaymkttransfers/promotion/querywwsptrans2pocket","m":"POST","s":"查询付款记录"}]
